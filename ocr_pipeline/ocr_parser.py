@@ -10,6 +10,41 @@ client = Groq(
 )
 
 
+CBC_PARAMS = ["hemoglobin", "rbc", "wbc", "platelets", "hematocrit", "mcv", "mch", "mchc",
+              "neutrophils", "lymphocytes", "monocytes", "eosinophils", "basophils"]
+
+_NUM = {"type": ["number", "null"]}
+_STR = {"type": ["string", "null"]}
+
+# One CBC parameter: value, unit, and the reference range printed on the report (same unit as value)
+_PARAM = {
+    "type": ["object", "null"],
+    "properties": {"value": _NUM, "unit": _STR, "reference_low": _NUM, "reference_high": _NUM},
+    "required": ["value", "unit", "reference_low", "reference_high"],
+    "additionalProperties": False,
+}
+
+CBC_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "patient": {
+            "type": "object",
+            "properties": {"name": _STR, "age": _NUM, "gender": _STR},
+            "required": ["name", "age", "gender"],
+            "additionalProperties": False,
+        },
+        "cbc": {
+            "type": "object",
+            "properties": {k: _PARAM for k in CBC_PARAMS},
+            "required": CBC_PARAMS,
+            "additionalProperties": False,
+        },
+    },
+    "required": ["patient", "cbc"],
+    "additionalProperties": False,
+}
+
+
 def extract_cbc_json(extracted_text):
 
     prompt = f"""
@@ -76,6 +111,14 @@ IMPORTANT:
 The words "lakhs", "lakh", "million", "cumm", etc. may appear
 in the OCR text. Normalize the numerical value and unit correctly.
 
+REFERENCE RANGES:
+- If the report prints a reference range for a parameter, return it as
+  reference_low and reference_high, converted to the SAME unit as the value.
+  Example: platelets 3.5 lakhs/cumm with range 1.5 - 4.1 ->
+  value 350000, reference_low 150000, reference_high 410000.
+- "< 2" means reference_low 0, reference_high 2.
+- If no range is printed, return null for both. Never invent a range.
+
 OCR TEXT:
 -------------------------
 {extracted_text}
@@ -102,297 +145,7 @@ OCR TEXT:
 
         response_format={
             "type": "json_schema",
-            "json_schema": {
-                "name": "cbc_report",
-                "strict": True,
-
-                "schema": {
-
-                    "type": "object",
-
-                    "properties": {
-
-                        "patient": {
-                            "type": "object",
-                            "properties": {
-
-                                "name": {
-                                    "type": ["string", "null"]
-                                },
-
-                                "age": {
-                                    "type": ["number", "null"]
-                                },
-
-                                "gender": {
-                                    "type": ["string", "null"]
-                                }
-                            },
-
-                            "required": [
-                                "name",
-                                "age",
-                                "gender"
-                            ],
-
-                            "additionalProperties": False
-                        },
-
-                        "cbc": {
-                            "type": "object",
-
-                            "properties": {
-
-                                "hemoglobin": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "rbc": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "wbc": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "platelets": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "hematocrit": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "mcv": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "mch": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "mchc": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "neutrophils": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "lymphocytes": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "monocytes": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "eosinophils": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                },
-
-                                "basophils": {
-                                    "type": ["object", "null"],
-                                    "properties": {
-                                        "value": {
-                                            "type": ["number", "null"]
-                                        },
-                                        "unit": {
-                                            "type": ["string", "null"]
-                                        }
-                                    },
-                                    "required": [
-                                        "value",
-                                        "unit"
-                                    ],
-                                    "additionalProperties": False
-                                }
-                            },
-
-                            "required": [
-                                "hemoglobin",
-                                "rbc",
-                                "wbc",
-                                "platelets",
-                                "hematocrit",
-                                "mcv",
-                                "mch",
-                                "mchc",
-                                "neutrophils",
-                                "lymphocytes",
-                                "monocytes",
-                                "eosinophils",
-                                "basophils"
-                            ],
-
-                            "additionalProperties": False
-                        }
-                    },
-
-                    "required": [
-                        "patient",
-                        "cbc"
-                    ],
-
-                    "additionalProperties": False
-                }
-            }
+            "json_schema": {"name": "cbc_report", "strict": True, "schema": CBC_SCHEMA},
         },
 
         temperature=0

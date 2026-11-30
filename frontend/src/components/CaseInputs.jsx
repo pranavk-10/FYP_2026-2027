@@ -115,10 +115,10 @@ export default function CaseInputs({
               </select>
             </label>
             <label className="flex items-center gap-3">
-              <span className="text-muted w-40">ECG attention heatmap</span>
-              <input type="checkbox" aria-label="ECG attention heatmap" checked={options.gradcam} disabled={busy}
+              <span className="text-muted w-40">Attention heatmaps</span>
+              <input type="checkbox" aria-label="Attention heatmaps" checked={options.gradcam} disabled={busy}
                 onChange={(e) => setOptions((o) => ({ ...o, gradcam: e.target.checked }))} />
-              <span className="text-xs text-faint">Grad-CAM, adds a few seconds</span>
+              <span className="text-xs text-faint">Grad-CAM for ECG and dermoscopy, adds a few seconds</span>
             </label>
           </div>
         </details>

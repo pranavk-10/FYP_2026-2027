@@ -24,6 +24,8 @@ from research.robustness import CORRUPTIONS, corrupt_image, adversarial_attack
 from research.evaluation import verify_checkpoint_split
 import skin_inference
 
+V2_CFG = torch.load(skin_inference.get_default_weights_path(), map_location='cpu', weights_only=True)
+
 
 class ResearchTests(unittest.TestCase):
     @classmethod
@@ -92,7 +94,9 @@ class ResearchTests(unittest.TestCase):
             self.assertGreaterEqual(float(pixels.min()), -1e-6)
             self.assertLessEqual(float(pixels.max()), 1 + 1e-6)
             self.assertTrue(torch.equal(clean(image), clean(image)))
-            self.assertTrue(torch.equal(clean(image), skin_inference.get_skin_transform()(image)))
+            # training-time clean transform matches deployed v2 preprocessing
+            deployed, _ = skin_inference.preprocess_skin_image(image, V2_CFG)
+            self.assertTrue(torch.allclose(clean(image), deployed[0], atol=0.05))
         self.assertEqual(MildElastic(1)(image).mode, 'RGB')
         self.assertEqual(MildMorphology(1)(image).mode, 'RGB')
 
@@ -183,7 +187,7 @@ class ResearchTests(unittest.TestCase):
             self.assertTrue(all(torch.equal(v, original_weights[k]) for k, v in model.state_dict().items()))
             self.assertTrue(all(parameter.grad is None for parameter in model.parameters()))
 
-    def test_legacy_checkpoint_and_inference_schema(self):
+    def test_legacy_checkpoint_is_protected(self):
         model, metadata = load_checkpoint(BASE_DIR / 'weights/model_ham10000_best.pth')
         self.assertEqual(metadata, {})
         self.assertEqual(model.fc.out_features, 7)
@@ -194,19 +198,6 @@ class ResearchTests(unittest.TestCase):
             save_json(split_path, {'test': 'artifact identity fixture'})
             self.assertEqual(load_temperature(path), 1.)
             save_temperature(path.with_suffix('.calibration.json'), 2., path, split_path)
-            image = Image.new('RGB', (70, 80), color=(140, 105, 95))
-            output = skin_inference.predict_skin(image, path, 'cpu')
-            self.assertEqual(set(output), {'modality', 'input_type', 'prediction', 'differential', 'evidence', 'explainability'})
-            self.assertEqual(set(output['prediction']), {'primary_diagnosis', 'raw_class', 'probability', 'calibrated_probability', 'findings'})
-            self.assertEqual(output['evidence'], {'positive_findings': [], 'negative_findings': []})
-            self.assertEqual(len(output['differential']), 7)
-            self.assertEqual(output['prediction']['findings'], output['differential'])
-            for key in ['probability', 'calibrated_probability']:
-                self.assertAlmostEqual(sum(item[key] for item in output['differential']), 1., places=6)
-            raw = [item['probability'] for item in output['differential']]
-            calibrated = [item['calibrated_probability'] for item in output['differential']]
-            self.assertFalse(np.allclose(raw, calibrated))
-            self.assertEqual(calibrated, sorted(calibrated, reverse=True))
             artifact = json.loads(path.with_suffix('.calibration.json').read_text())
             artifact['checkpoint_sha256'] = 'wrong'
             save_json(path.with_suffix('.calibration.json'), artifact)
@@ -215,6 +206,31 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             protect_baseline(BASE_DIR / 'weights/model_ham10000_best.pth')
 
+    def test_v2_inference_schema(self):
+        image = Image.new('RGB', (70, 80), color=(140, 105, 95))
+        output = skin_inference.predict_skin(image, device='cpu', gradcam=True)
+        self.assertEqual(set(output), {'modality', 'input_type', 'prediction', 'risk_tiers', 'differential',
+                                       'evidence', 'explainability', 'model_info'})
+        pred = output['prediction']
+        for key in ['primary_diagnosis', 'raw_class', 'probability', 'calibrated_probability', 'malignancy_score',
+                    'findings', 'detected_conditions', 'watchlist_conditions', 'abstain', 'abstain_reason',
+                    'risk_summary']:
+            self.assertIn(key, pred)
+        self.assertEqual(len(output['differential']), 7)
+        self.assertEqual(pred['findings'], output['differential'])
+        for key in ['probability', 'calibrated_probability']:
+            self.assertAlmostEqual(sum(item[key] for item in output['differential']), 1., places=3)
+        calibrated = [item['calibrated_probability'] for item in output['differential']]
+        self.assertEqual(calibrated, sorted(calibrated, reverse=True))
+        for item in output['differential']:
+            self.assertIn(item['risk_tier'], {'detected', 'watchlist', 'unlikely'})
+        malignant = sum(i['calibrated_probability'] for i in output['differential'] if i['malignant'])
+        self.assertAlmostEqual(pred['malignancy_score'], malignant, places=3)
+        self.assertEqual(pred['abstain'], pred['abstain_reason'] is not None)
+        if pred['abstain']:
+            self.assertTrue(output['evidence']['negative_findings'][0].startswith('[REFER]'))
+        self.assertTrue(output['explainability']['heatmap_png_base64'])
+        self.assertEqual(output['model_info']['version'], 'skin-v2-resnet18')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

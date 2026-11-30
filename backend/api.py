@@ -277,18 +277,19 @@ async def analyze_xray_end_to_end(file: UploadFile = File(...), max_rounds: int 
         raise HTTPException(status_code=500, detail=f"End-to-End X-Ray Pipeline Error: {str(e)}")
 
 @app.post("/api/predict/skin")
-async def predict_skin_endpoint(file: UploadFile = File(...)):
+async def predict_skin_endpoint(file: UploadFile = File(...), gradcam: bool = Query(False)):
     """
     Direct image upload endpoint for dermoscopy skin lesion images.
-    Runs ResNet18 model using trained HAM10000 weights in RAM.
+    Runs the ResNet18 skin v2 model (full HAM10000) held in RAM.
     Returns standardized JSON evidence packet.
+    Pass ?gradcam=true to include a Grad-CAM heatmap.
     """
     if not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="Uploaded file must be an image (JPG, PNG, etc.).")
 
     try:
         contents = await file.read()
-        prediction_json = predict_skin(contents)
+        prediction_json = predict_skin(contents, gradcam=gradcam)
         return {
             "status": "success",
             "filename": file.filename,
@@ -298,7 +299,7 @@ async def predict_skin_endpoint(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=f"Skin Prediction Error: {str(e)}")
 
 @app.post("/api/analyze/skin")
-async def analyze_skin_end_to_end(file: UploadFile = File(...), max_rounds: int = Form(2)):
+async def analyze_skin_end_to_end(file: UploadFile = File(...), max_rounds: int = Form(2), gradcam: bool = Form(False)):
     """
     Combined End-to-End Endpoint:
     Upload Dermoscopy Image -> ResNet18 Inference -> LangGraph Debate -> Final Verdict.
@@ -309,7 +310,7 @@ async def analyze_skin_end_to_end(file: UploadFile = File(...), max_rounds: int 
     try:
         # Step 1: Run Skin CNN Model
         contents = await file.read()
-        skin_json = predict_skin(contents)
+        skin_json = predict_skin(contents, gradcam=gradcam)
 
         # Step 2: Seed LangGraph State
         initial_state = {
@@ -384,7 +385,7 @@ async def analyze_multimodal(
             if not skin_file.content_type.startswith("image/"):
                 raise HTTPException(status_code=400, detail="Skin file must be an image.")
             skin_contents = await skin_file.read()
-            skin_json = predict_skin(skin_contents)
+            skin_json = predict_skin(skin_contents, gradcam=gradcam)
             modality_results["dermoscopy"] = skin_json
 
         # Run Blood Report OCR if uploaded

@@ -1,6 +1,6 @@
 # Pending Tasks
 
-Last updated: 2026-11-01. Test status: `TEST_RESULTS_2026-11-01.md` (11/11 endpoint tests passing).
+Last updated: 2026-12-01. Test status: `TEST_RESULTS_2026-12-01.md` (skin v2 integration, 4-test case passing).
 ECG model details: `ecg_updated/docs/ECG_V3_PLAN.md` and `cnn_pipeline/ecg/notebooks/README.md`.
 
 ---
@@ -8,12 +8,10 @@ ECG model details: `ecg_updated/docs/ECG_V3_PLAN.md` and `cnn_pipeline/ecg/noteb
 ## 🔴 High priority
 
 ### 1. Commit the current work (repository hygiene)
-- The **frontend source has never been committed** (`frontend/src`, `package.json`, etc. are untracked). Commit it first.
-- Track the new ECG weights with Git LFS before committing, like the skin model:
-  `git lfs track "cnn_pipeline/ecg/weights/ecg_convnext_v3_deploy.pth"`
-- Add `stuff/`, `scratch/` and `ecg_updated/deploy/weights/` (duplicate of the ECG weights) to `.gitignore`.
-- Check that `frontend/public/samples/cbc-report-format.pdf` is a template, not a real patient's report, before pushing (it shows a patient name).
-- Suggested commits: (1) ECG v3 model, (2) debate changes, (3) frontend, (4) docs and notebooks.
+- Done 2026-12-01: `stuff/`, `scratch/` and `ecg_updated/deploy/weights/` are in `.gitignore`.
+- Remove `cnn_pipeline/skin/weights/model_ham10000_v2.pth` (134 MB training checkpoint) from the repo; inference needs only `skin_v2_deploy.pth`.
+- Removed `model_ham10000_upgraded.pth` (old skin v1, 129 MB) on 2026-12-01. Still unused: `model_ham10000_best.pth` (kept for the skin research tests) and `cnn_pipeline/ecg/weights/model_ecg_image_best.pth` (ECG v1 rollback only).
+- The old sample CBC report showed a real-looking patient name; it is replaced by a synthetic report (`testing/make_sample_cbc.py`). The old file is still in Git history.
 
 ### 2. Evaluate the debate itself (needed for the paper)
 - The CNNs are evaluated; the multi-agent debate is not. Nothing yet shows it adds value over the CNN alone.
@@ -23,46 +21,36 @@ ECG model details: `ecg_updated/docs/ECG_V3_PLAN.md` and `cnn_pipeline/ecg/noteb
 - Ablations: no Skeptic, no RAG, 1 vs 2 rounds.
 - **Files**: new script, e.g. `evaluation/debate_benchmark.py`; uses `multi_agent/graph.py`.
 
-### 3. Retrain the skin model on the full HAM10000 dataset
-- The current `model_ham10000_upgraded.pth` was trained on about 200 of 10,015 images (checkpoint: 72 optimizer steps at batch 16) and calibrated on 30 validation images; calibration made ECE worse (0.224 → 0.272).
-- Retrain on all images with lesion-level splits; refit the temperature on the full validation split; report test metrics with confidence intervals.
-- Only a new `weights/model_ham10000_upgraded.pth` + matching `weights/calibration_temperature.json` are needed; no code change.
-- **Files**: `cnn_pipeline/skin/train/train_ham10000.py`, `cnn_pipeline/skin/research/evaluation.py`
-
 ---
 
 ## 🟡 Medium priority
 
-### 4. X-ray model: validation record and evidence wording
+### 3. X-ray model: validation record and evidence wording
 - Document how the DenseNet121 was trained and tested (dataset split, per-class AUROC). No validation numbers exist in the repo.
 - Explain why `testing/xray.jpeg` changed from "No Finding" (2026-10-08) to "Cardiomegaly 72%" (2026-11-01).
 - Reword `CLINICAL_FINDINGS_MAP` so it names the class only. Example: "Enlarged cardiac silhouette exceeding normal cardiothoracic ratio on PA view" is repeated by the agents as if it were measured on the image.
 - **Files**: `cnn_pipeline/xray/xray_inference.py` (line ~66)
 
-### 5. Skin output parity with ECG and X-ray
-- Skin output has no `normality_score`, thresholds, risk tiers, `abstain` flag or evidence lines, so it can never trigger a referral and the agents get only one summary line for skin.
-- Add tiers/thresholds (fitted on validation) and a malignant-class watch-list (e.g. melanoma, BCC above a low threshold).
-- **Files**: `cnn_pipeline/skin/skin_inference.py`
-
-### 6. RAG knowledge base matching the model classes
+### 4. RAG knowledge base matching the model classes
 - Current documents: ECG → WHO HEARTS (hypertension/CVD risk), skin → WHO skin NTDs (leprosy, Buruli ulcer). Neither covers the CNN classes.
+- Skin v2 now outputs tiers and referrals, so the dermoscopy retrieval documents are the main remaining skin gap.
 - Add: Fourth Universal Definition of MI and a standard ECG interpretation reference (conduction blocks, hypertrophy criteria); dermoscopy/melanoma guidance (ABCD rule, 7-point checklist). Check licences before ingesting.
 - Make the Evidence-Checker mark each verdict as "from guidelines" or "general knowledge".
 - **Files**: `multi_agent/rag_setup.py`, `multi_agent/nodes/evidence.py`
 
-### 7. Debate improvements still open
+### 5. Debate improvements still open
 - Use a different LLM for the Skeptic (all four roles currently use `openai/gpt-oss-120b`).
 - Save each debate transcript (input, turns, verdict, model names, timestamp) as JSON for the audit trail and the paper.
 - Optional patient context in the API (age, sex, main symptom).
 - Structured outputs for Advocate / Skeptic / Evidence (formatting still drifts between runs).
 - **Files**: `multi_agent/nodes/*.py`, `backend/api.py`
 
-### 8. Grad-CAM for X-ray and skin
-- ECG heatmaps work (`?gradcam=true` on `/api/predict/ecg`, `gradcam` form field on analyze endpoints).
-- X-ray: TensorFlow Grad-CAM on DenseNet121 `conv5_block16`. Skin: PyTorch Grad-CAM on ResNet18 `layer4`.
+### 6. Grad-CAM for X-ray
+- ECG and skin heatmaps work (`?gradcam=true` on the predict endpoints, `gradcam` form field on analyze endpoints).
+- X-ray: TensorFlow Grad-CAM on DenseNet121 `conv5_block16`.
 - The frontend already shows an "Attention heatmap" toggle when `explainability.heatmap_png_base64` is present.
 
-### 9. API polish
+### 7. API polish
 - Add a lightweight `/health` endpoint that reports whether each model loaded.
 - Standardise error responses across single and multimodal endpoints.
 - **Files**: `backend/api.py`
@@ -71,14 +59,14 @@ ECG model details: `ecg_updated/docs/ECG_V3_PLAN.md` and `cnn_pipeline/ecg/noteb
 
 ## 🟢 Low priority
 
-### 10. ECG model extensions (paper extras)
+### 8. ECG model extensions (paper extras)
 - Robustness test: AUROC vs extra blur, rotation, JPEG compression and low resolution.
 - Subgroup check: AUROC by sex and age group (saved logits on Drive, no GPU needed).
 - Two more training seeds for stage 2 (mean ± SD).
 - Rhythm classes (atrial fibrillation, tachycardia, bradycardia) from PTB-XL rhythm statements.
 - Second real-paper test set: ECG-Image-Database (PhysioNet), fold-10 records only.
 
-### 11. Production deployment
+### 9. Production deployment
 - Docker containerisation.
 - Separate TensorFlow (X-ray) and PyTorch (ECG, skin) services if RAM is limited.
 - Authentication, rate limiting and HTTPS.
@@ -98,7 +86,12 @@ ECG model details: `ecg_updated/docs/ECG_V3_PLAN.md` and `cnn_pipeline/ecg/noteb
 **Other models and services**
 - [x] X-ray CNN pipeline (DenseNet121, TensorFlow), Keras version mismatch fix — `cnn_pipeline/xray/`
 - [x] Skin CNN pipeline (ResNet18, HAM10000) with research tooling — `cnn_pipeline/skin/`
+- [x] **Skin model v2** (Pranav, 2026-11-04): ResNet18 on the full HAM10000 with a lesion-level split (7,019 / 1,499 / 1,497). Test accuracy 0.782, macro-F1 0.678, macro-AUROC 0.946; temperature 1.69 (ECE 0.096 → 0.019). Deploy file `skin_v2_deploy.pth`
+- [x] Skin output parity with ECG: per-class thresholds, detected / watch-list / unlikely tiers, malignancy score, melanoma/BCC/AKIEC watch-list, referral flag, class-level evidence lines
+- [x] Skin Grad-CAM wired into the API (`gradcam` flag on all skin endpoints) and shown in the frontend with the malignancy score
 - [x] Blood report OCR: Tesseract + Groq JSON schema + reference-range flags — `ocr_pipeline/`
+- [x] All 13 CBC values flagged low / normal / high, using the reference range printed on the report (extracted and unit-converted) or a standard adult range (sex-specific for Hb, RBC, HCT); out-of-range values with their meaning go to the agents and the frontend (new Reference column)
+- [x] Sample CBC report replaced with a synthetic one (no real names); generator `testing/make_sample_cbc.py`
 - [x] FastAPI backend: predict and analyze endpoints for ECG, X-ray, skin; multimodal endpoint with blood report — `backend/api.py`
 - [x] `requirements.txt` includes `timm` and `scipy`
 
@@ -112,6 +105,7 @@ ECG model details: `ecg_updated/docs/ECG_V3_PLAN.md` and `cnn_pipeline/ecg/noteb
 - [x] Per-modality assessment with `secondary_findings` in the verdict (X-ray and skin findings no longer dropped when an ECG is present)
 - [x] Confidence capped at the model's calibrated probability; consistent verdicts for the same ECG across combinations
 - [x] Token and rate-limit optimisation, search-query extraction with `llama-3.1-8b-instant`
+- [x] Moderator output limits (2048 tokens, short audit trail, at most 4 secondary findings), one retry on invalid JSON and a referral fallback instead of a 500 error
 
 **Frontend** — `frontend/`
 - [x] React + Vite clinical-report interface: case inputs with drag-and-drop, conclusion first, results by test, collapsible panel discussion (markdown), guideline passages with sources, print layout, honest progress timer

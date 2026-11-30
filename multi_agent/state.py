@@ -119,6 +119,12 @@ def format_patient_summary(input_data: Dict[str, Any]) -> str:
                     lab_items.append(f"{k.capitalize()}: {labs[k].get('value')} {labs[k].get('unit')} ({labs[k].get('flag')})")
             if lab_items:
                 lines.append(f"• [LABS] {', '.join(lab_items)}")
+            # every out-of-range CBC value (all 13 parameters are checked in the OCR pipeline)
+            abnormal = labs.get("other_abnormalities") or []
+            if abnormal:
+                lines.append(f"   Out-of-range values: {'; '.join(abnormal[:6])}")
+            elif labs.get("flags"):
+                lines.append(f"   All {len(labs['flags'])} extracted CBC values are within their reference ranges.")
     else:
         # Single modality
         _summarize_modality(input_data.get("modality", "Unknown"), input_data, lines)

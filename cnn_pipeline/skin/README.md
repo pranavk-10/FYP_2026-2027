@@ -50,18 +50,17 @@ $env:PYTHONPATH = (Join-Path (Get-Location) '.research-deps') + ';' + (Resolve-P
 & ../../.venv/Scripts/python.exe -m unittest discover -s tests -p test_research_pipeline.py -v
 ```
 
-## Current trained model
+## Current deployed model (v2)
 
-- Weights: `weights/model_ham10000_upgraded.pth`.
-- Calibration: `weights/calibration_temperature.json` (T = 1.027985).
-- Training: `results/training_20261031/config.json`, `splits.json`, and `metrics/training_history.json`.
-- Evaluation: `results/training_20261031/clinical/`, `comparison/`, and `robustness/`.
-- Summary: `results/training_20261031/reports/experiment_summary.json`.
-- Learning curves: `results/training_20261031/plots/learning_curves.png`.
+- Deploy file: `weights/skin_v2_deploy.pth` (22 MB, fp16). It holds the weights, preprocessing settings, temperature, thresholds, referral rules and test metrics. `skin_inference.py` reads only this file.
+- Full training checkpoint: `weights/model_ham10000_v2.pth` (not needed at run time). Calibration record: `weights/calibration_temperature.json`.
+- Training: ResNet18 (ImageNet init) on the full HAM10000, lesion-level split: 7,019 train / 1,499 validation / 1,497 test; 15 epochs, best epoch 14 by validation macro-F1.
+- Test results: accuracy 0.782, macro-F1 0.678, balanced accuracy 0.680, macro-AUROC 0.946.
+- Calibration: temperature 1.69 fitted on validation; ECE 0.096 → 0.019.
+- Decisions: per-class thresholds (best F1), high-sensitivity watch thresholds for melanoma, BCC and AKIEC, and a referral flag. Output contract: [docs/inference_schema.md](docs/inference_schema.md).
+- Grad-CAM heatmap on `layer4` with `predict_skin(..., gradcam=True)`; the API passes the `gradcam` flag.
 
-The 30-epoch ImageNet-initialized run used all 189 local images: 131 training, 30 validation and 28 test. Epoch 8 was selected using validation macro-F1. Test accuracy was 75.0%, macro-F1 .7056 and macro-AUC .9386. Curves show overfitting; hair corruption reduced accuracy to 46.4%. These are limited local-subset measurements; the full 10,015-image dataset and baseline split provenance are unavailable.
-
-Class order remains `akiec, bcc, bkl, df, mel, nv, vasc`; preprocessing remains RGB 224x224 and original ImageNet normalization. Inference separates original softmax and scaled probabilities, each covering seven classes and summing to approximately one. Evidence lists stay empty because classification does not verify clinical findings. Grad-CAM target metadata remains configured; inference does not compute a heatmap.
+The earlier `model_ham10000_upgraded.pth` (trained on 189 local images) was removed on 2026-12-01; it is still in Git history (commit `036e7e6`). `model_ham10000_best.pth` is kept as the protected baseline used by the research tests. The research commands above still use their own checkpoint and calibration file names.
 
 ## Documentation and archived runs
 

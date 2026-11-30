@@ -100,6 +100,9 @@ function ModelResult({ test, data, preview }) {
             {pred.normality_score != null && (
               <p>Probability of a normal study: <span className="num text-ink">{pct(pred.normality_score)}</span></p>
             )}
+            {pred.malignancy_score != null && (
+              <p>Malignancy score (melanoma + BCC + AKIEC): <span className="num text-ink">{pct(pred.malignancy_score)}</span></p>
+            )}
             {pred.abstain && (
               <p className="text-caution">Low-confidence result: {pred.abstain_reason || 'specialist review advised.'}</p>
             )}
@@ -126,8 +129,10 @@ function LabResult({ test, data }) {
       </div>
     );
   }
-  // Flags are only computed for the three headline values
-  const flags = { hemoglobin: data.hemoglobin?.flag, wbc: data.wbc_count?.flag, platelets: data.platelets?.flag };
+  // Every value is flagged in the OCR pipeline; older responses only flagged the three headline values
+  const flags = data.flags || { hemoglobin: data.hemoglobin, wbc: data.wbc_count, platelets: data.platelets };
+  const range = (f) => (f && f.reference_low != null
+    ? `${Number(f.reference_low).toLocaleString()} – ${Number(f.reference_high).toLocaleString()}` : '—');
   const entries = Object.entries(data.cbc || {}).filter(([, v]) => v && v.value != null);
   const patient = data.patient || {};
 
@@ -149,18 +154,23 @@ function LabResult({ test, data }) {
             <th className="font-medium py-1.5 pr-3">Parameter</th>
             <th className="font-medium py-1.5 pr-3 text-right">Value</th>
             <th className="font-medium py-1.5 pr-3">Unit</th>
+            <th className="font-medium py-1.5 pr-3">Reference</th>
             <th className="font-medium py-1.5">Flag</th>
           </tr>
         </thead>
         <tbody>
           {entries.map(([key, v]) => {
-            const flag = flags[key];
+            const info = flags[key];
+            const flag = info?.flag;
             const flagClass = flag === 'high' ? 'text-alert font-medium' : flag === 'low' ? 'text-caution font-medium' : 'text-muted';
             return (
               <tr key={key} className="border-b border-line/70 last:border-b-0">
                 <td className="py-1.5 pr-3">{CBC_LABELS[key] || key}</td>
                 <td className="py-1.5 pr-3 text-right num">{Number(v.value).toLocaleString()}</td>
                 <td className="py-1.5 pr-3 text-muted">{v.unit}</td>
+                <td className="py-1.5 pr-3 text-muted num" title={info?.range_source ? `Range: ${info.range_source}` : undefined}>
+                  {range(info)}
+                </td>
                 <td className={`py-1.5 ${flagClass}`}>{flag ? flag[0].toUpperCase() + flag.slice(1) : '—'}</td>
               </tr>
             );
@@ -168,9 +178,14 @@ function LabResult({ test, data }) {
         </tbody>
       </table>
       {data.other_abnormalities?.length > 0 && (
-        <p className="mt-3 text-sm text-caution">Other abnormalities: {data.other_abnormalities.join('; ')}</p>
+        <ul className="mt-3 text-sm text-caution list-disc pl-5 space-y-0.5">
+          {data.other_abnormalities.map((a) => <li key={a}>{a}</li>)}
+        </ul>
       )}
-      <p className="mt-2 text-xs text-faint">Flags are checked for hemoglobin, WBC and platelets against standard reference ranges.</p>
+      {data.range_note && <p className="mt-2 text-xs text-caution">{data.range_note}</p>}
+      <p className="mt-2 text-xs text-faint">
+        Every value is checked against the reference range printed on the report, or a standard adult range when none is printed.
+      </p>
     </div>
   );
 }

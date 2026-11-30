@@ -16,3 +16,10 @@ __pycache__/
 # Local test files (exclude only if you don't want them in Git)
 test_ocr.py
 test_parser.py
+
+# Personal working folders (not part of the project)
+stuff/
+scratch/
+
+# Duplicate of cnn_pipeline/ecg/weights/ecg_convnext_v3_deploy.pth
+ecg_updated/deploy/weights/

@@ -106,60 +106,122 @@ def extract_text_from_bytes(file_bytes: bytes, filename: str = "report.jpg") -> 
         raise ValueError(f"Unsupported file format: {extension}")
 
 
+# Standard adult reference ranges, used when the report does not print its own range.
+# Sex-specific where they differ; "any" is used when sex is unknown.
+DEFAULT_RANGES = {
+    "hemoglobin":  {"M": (13.0, 17.0), "F": (12.0, 15.0), "any": (12.0, 17.0)},
+    "rbc":         {"M": (4.5, 5.5), "F": (3.8, 4.8), "any": (3.8, 5.5)},
+    "hematocrit":  {"M": (40.0, 50.0), "F": (36.0, 46.0), "any": (36.0, 50.0)},
+    "wbc":         {"any": (4000.0, 11000.0)},
+    "platelets":   {"any": (150000.0, 450000.0)},
+    "mcv":         {"any": (83.0, 101.0)},
+    "mch":         {"any": (27.0, 32.0)},
+    "mchc":        {"any": (31.5, 34.5)},
+    "neutrophils": {"any": (40.0, 80.0)},
+    "lymphocytes": {"any": (20.0, 40.0)},
+    "monocytes":   {"any": (2.0, 10.0)},
+    "eosinophils": {"any": (1.0, 6.0)},
+    "basophils":   {"any": (0.0, 2.0)},
+}
+DEFAULT_UNITS = {"hemoglobin": "g/dL", "rbc": "million/µL", "hematocrit": "%", "wbc": "/µL", "platelets": "/µL",
+                 "mcv": "fL", "mch": "pg", "mchc": "%"}
+
+LAB_NAMES = {"hemoglobin": "Hemoglobin", "rbc": "RBC count", "hematocrit": "Hematocrit", "wbc": "WBC count",
+             "platelets": "Platelets", "mcv": "MCV", "mch": "MCH", "mchc": "MCHC", "neutrophils": "Neutrophils",
+             "lymphocytes": "Lymphocytes", "monocytes": "Monocytes", "eosinophils": "Eosinophils",
+             "basophils": "Basophils"}
+
+# Short textbook meaning of each out-of-range result (possible causes, not a diagnosis)
+MEANING = {
+    ("hemoglobin", "low"): "anemia", ("hemoglobin", "high"): "polycythemia or dehydration",
+    ("rbc", "low"): "anemia", ("rbc", "high"): "polycythemia or dehydration",
+    ("hematocrit", "low"): "anemia", ("hematocrit", "high"): "polycythemia or dehydration",
+    ("wbc", "low"): "leukopenia", ("wbc", "high"): "leukocytosis (infection, inflammation or stress)",
+    ("platelets", "low"): "thrombocytopenia (bleeding risk)", ("platelets", "high"): "thrombocytosis",
+    ("mcv", "low"): "microcytosis (e.g. iron deficiency, thalassemia trait)",
+    ("mcv", "high"): "macrocytosis (e.g. B12/folate deficiency, liver disease)",
+    ("mch", "low"): "hypochromia", ("mch", "high"): "macrocytosis",
+    ("mchc", "low"): "hypochromia", ("mchc", "high"): "possible spherocytosis or sample artefact",
+    ("neutrophils", "low"): "neutropenia", ("neutrophils", "high"): "neutrophilia (bacterial infection, stress, steroids)",
+    ("lymphocytes", "low"): "lymphopenia (acute stress, steroids, some infections)",
+    ("lymphocytes", "high"): "lymphocytosis (often viral infection)",
+    ("monocytes", "low"): "monocytopenia (rarely significant alone)",
+    ("monocytes", "high"): "monocytosis (chronic infection or inflammation)",
+    ("eosinophils", "low"): "eosinopenia (rarely significant alone)",
+    ("eosinophils", "high"): "eosinophilia (allergy, parasitic infection)",
+    ("basophils", "low"): "low basophils (not significant)", ("basophils", "high"): "basophilia (allergy, rarely marrow disorders)",
+}
+
+
+def _sex_key(gender):
+    g = str(gender or "").strip().lower()
+    return "M" if g in ("m", "male") else "F" if g in ("f", "female") else "any"
+
+
+def _plausible_range(value, low, high):
+    """True if a printed range looks usable for this value (guards against unit mix-ups in extraction)."""
+    if low is None or high is None or low < 0 or high <= low:
+        return False
+    return high * 50 >= value and (low == 0 or low <= value * 50)
+
+
+def _flag_parameter(key, item, sex):
+    value = item.get("value")
+    if value is None:
+        return None
+    low, high = item.get("reference_low"), item.get("reference_high")
+    if _plausible_range(value, low, high):
+        source = "report"
+    else:
+        ranges = DEFAULT_RANGES[key]
+        low, high = ranges.get(sex, ranges["any"])
+        source = "standard adult range"
+    flag = "low" if value < low else "high" if value > high else "normal"
+    return {"value": value, "unit": item.get("unit") or DEFAULT_UNITS.get(key, "%"), "flag": flag,
+            "reference_low": low, "reference_high": high, "range_source": source}
+
+
 def _enrich_clinical_flags(raw_json: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Enriches raw CBC JSON with clinical flags (low/normal/high)
-    compatible with downstream Multi-Agent LangGraph debate and frontend display.
+    Flags every extracted CBC value as low / normal / high. The reference range printed on the report is
+    used when present; otherwise a standard adult range (sex-specific for Hb, RBC and HCT).
+    The output keeps the hemoglobin / wbc_count / platelets keys used by the debate and the frontend.
     """
-    cbc = raw_json.get("cbc", {})
-    abnormalities = []
+    cbc = raw_json.get("cbc", {}) or {}
+    patient = raw_json.get("patient", {}) or {}
+    sex = _sex_key(patient.get("gender"))
+    age = patient.get("age")
 
-    # Hemoglobin (Ref: ~12.0 - 17.5 g/dL)
-    hb_data = cbc.get("hemoglobin") or {}
-    hb_val = hb_data.get("value")
-    hb_unit = hb_data.get("unit") or "g/dL"
-    hb_flag = "normal"
-    if hb_val is not None:
-        if hb_val < 12.0:
-            hb_flag = "low"
-            abnormalities.append(f"Low Hemoglobin ({hb_val} {hb_unit}) — anemia / blood loss")
-        elif hb_val > 17.5:
-            hb_flag = "high"
-            abnormalities.append(f"Elevated Hemoglobin ({hb_val} {hb_unit}) — polycythemia")
+    flags, abnormalities = {}, []
+    for key in DEFAULT_RANGES:
+        result = _flag_parameter(key, cbc.get(key) or {}, sex)
+        if result is None:
+            continue
+        flags[key] = result
+        if result["flag"] != "normal":
+            fmt = lambda x: f"{x:g}"
+            abnormalities.append(
+                f"{'Low' if result['flag'] == 'low' else 'High'} {LAB_NAMES[key]} "
+                f"({fmt(result['value'])} {result['unit']}; ref {fmt(result['reference_low'])}-"
+                f"{fmt(result['reference_high'])}) - {MEANING[(key, result['flag'])]}")
 
-    # WBC (Ref: ~4,000 - 11,000 /µL)
-    wbc_data = cbc.get("wbc") or {}
-    wbc_val = wbc_data.get("value")
-    wbc_unit = wbc_data.get("unit") or "/µL"
-    wbc_flag = "normal"
-    if wbc_val is not None:
-        if wbc_val < 4000:
-            wbc_flag = "low"
-            abnormalities.append(f"Low WBC ({wbc_val} {wbc_unit}) — leukopenia")
-        elif wbc_val > 11000:
-            wbc_flag = "high"
-            abnormalities.append(f"Elevated WBC ({wbc_val} {wbc_unit}) — leukocytosis / inflammation")
+    def headline(key):
+        f = flags.get(key)
+        return {"value": f["value"], "unit": f["unit"], "flag": f["flag"]} if f else None
 
-    # Platelets (Ref: ~150,000 - 450,000 /µL)
-    plt_data = cbc.get("platelets") or {}
-    plt_val = plt_data.get("value")
-    plt_unit = plt_data.get("unit") or "/µL"
-    plt_flag = "normal"
-    if plt_val is not None:
-        if plt_val < 150000:
-            plt_flag = "low"
-            abnormalities.append(f"Low Platelets ({plt_val} {plt_unit}) — thrombocytopenia")
-        elif plt_val > 450000:
-            plt_flag = "high"
-            abnormalities.append(f"Elevated Platelets ({plt_val} {plt_unit}) — thrombocytosis")
+    note = None
+    if isinstance(age, (int, float)) and age < 18 and any(f["range_source"] != "report" for f in flags.values()):
+        note = "Patient is under 18; standard adult ranges were used where the report gave none."
 
     return {
-        "patient": raw_json.get("patient", {}),
+        "patient": patient,
         "cbc": cbc,
-        "hemoglobin": {"value": hb_val, "unit": hb_unit, "flag": hb_flag} if hb_val is not None else None,
-        "wbc_count": {"value": wbc_val, "unit": wbc_unit, "flag": wbc_flag} if wbc_val is not None else None,
-        "platelets": {"value": plt_val, "unit": plt_unit, "flag": plt_flag} if plt_val is not None else None,
-        "other_abnormalities": abnormalities
+        "flags": flags,
+        "hemoglobin": headline("hemoglobin"),
+        "wbc_count": headline("wbc"),
+        "platelets": headline("platelets"),
+        "other_abnormalities": abnormalities,
+        "range_note": note,
     }
 
 
