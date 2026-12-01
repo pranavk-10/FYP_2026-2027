@@ -48,15 +48,24 @@
 # =====================================================================
 
 import os
+import sys
 import time
+import argparse
 from dotenv import load_dotenv
 from pinecone import Pinecone, ServerlessSpec
 from langchain_pinecone import PineconeVectorStore
-from langchain_mistralai import MistralAIEmbeddings
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rag_config import INDEX_NAME, DIMENSION, EMBEDDINGS, get_embeddings
+
 load_dotenv()
+
+# Pinecone Inference (Starter plan) allows 250,000 passage tokens per minute; stay well below it.
+TOKENS_PER_MINUTE_BUDGET = 150_000
+CHARS_PER_TOKEN = 3.5   # rough estimate for English text
+
 
 def get_pdf_path():
     """Returns absolute path to the WHO guidelines PDF file."""
@@ -65,8 +74,6 @@ def get_pdf_path():
     if not os.path.exists(pdf_path):
         raise FileNotFoundError(f"WHO Guidelines PDF not found at: {pdf_path}")
     return pdf_path
-
-
 
 
 def determine_modality_and_doc(page_num_1indexed):
@@ -90,30 +97,42 @@ def determine_modality_and_doc(page_num_1indexed):
     else:
         return "xray", "WHO Consolidated TB Screening Guidelines"
 
-def setup_rag_pipeline(pdf_path=None, index_name="medical-knowledge-base", batch_size=50):
-    """
-    Loads WHO guidelines PDF, assigns page-level modality metadata (Priority 1),
-    chunks with optimal size 500 (Priority 3), embeds with Mistral Embeddings,
-    and ingests into Pinecone index.
-    """
-    pinecone_key = os.environ.get("PINECONE_API_KEY")
-    mistral_key = os.environ.get("MISTRAL_API_KEY")
 
-    if not pinecone_key:
+def _add_with_retry(vector_store, batch, ids, attempts=5):
+    """Uploads one batch; waits and retries when Pinecone returns a rate-limit error."""
+    for attempt in range(attempts):
+        try:
+            vector_store.add_documents(batch, ids=ids)
+            return
+        except Exception as e:
+            if attempt == attempts - 1 or "429" not in str(e) and "rate" not in str(e).lower():
+                raise
+            wait = 20 * (attempt + 1)
+            print(f"  rate limited, waiting {wait}s and retrying...")
+            time.sleep(wait)
+
+
+def setup_rag_pipeline(pdf_path=None, index_name=INDEX_NAME, batch_size=96, rebuild=False):
+    """
+    Loads the WHO guidelines PDF, tags every page with its modality, splits it into 500-character
+    passages, embeds them (see rag_config.py) and uploads them to the Pinecone index.
+    An existing index that already holds vectors is only cleared when rebuild=True.
+    """
+    if not os.environ.get("PINECONE_API_KEY"):
         raise ValueError("PINECONE_API_KEY is missing from environment / .env file.")
-    if not mistral_key:
-        raise ValueError("MISTRAL_API_KEY is missing from environment / .env file.")
+    if EMBEDDINGS == "mistral" and not os.environ.get("MISTRAL_API_KEY"):
+        raise ValueError("RAG_EMBEDDINGS=mistral needs MISTRAL_API_KEY in .env.")
 
     if pdf_path is None:
         pdf_path = get_pdf_path()
 
-    print(f"=== Starting Production WHO Medical Knowledge Base RAG Setup ===")
+    print("=== WHO guideline knowledge base setup ===")
+    print(f"Index: {index_name} | embeddings: {EMBEDDINGS}")
     print(f"Loading PDF from: {pdf_path}")
 
-    # 1. Load PDF pages with page-accurate modality metadata (Priority 1)
+    # 1. Load PDF pages with modality metadata
     loader = PyPDFLoader(pdf_path)
     raw_docs = []
-    print("Parsing PDF pages and attaching modality metadata...")
     for idx, doc in enumerate(loader.lazy_load()):
         page_num = idx + 1
         modality, doc_title = determine_modality_and_doc(page_num)
@@ -121,65 +140,56 @@ def setup_rag_pipeline(pdf_path=None, index_name="medical-knowledge-base", batch
         doc.metadata["modality"] = modality
         doc.metadata["document_title"] = doc_title
         raw_docs.append(doc)
-        if page_num % 25 == 0:
-            print(f"Parsed {page_num} pages...")
+    print(f"Loaded {len(raw_docs)} pages.")
 
-    print(f"Total: Loaded {len(raw_docs)} pages with modality metadata.")
-
-    # 2. Chunk text into optimal 500-character passages (Priority 3)
-    text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=500,
-        chunk_overlap=100,
-        separators=["\n\n", "\n", ". ", " ", ""]
-    )
-    chunks = text_splitter.split_documents(raw_docs)
-    print(f"Split PDF into {len(chunks)} semantic chunks (chunk_size=500, overlap=100).")
-
+    # 2. Split into 500-character passages
+    splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100,
+                                              separators=["\n\n", "\n", ". ", " ", ""])
+    chunks = splitter.split_documents(raw_docs)
     for i, chunk in enumerate(chunks):
         chunk.metadata["chunk_id"] = i
+    print(f"Split into {len(chunks)} passages.")
 
-    # 3. Connect to Pinecone and verify index
-    pc = Pinecone(api_key=pinecone_key)
-    existing_indexes = [idx.name for idx in pc.list_indexes()]
-
-    if index_name not in existing_indexes:
-        print(f"Creating Pinecone Index: '{index_name}' (dimension 1024, metric='cosine')...")
-        pc.create_index(
-            name=index_name,
-            dimension=1024,
-            metric="cosine",
-            spec=ServerlessSpec(cloud="aws", region="us-east-1")
-        )
-        while not pc.describe_index(index_name).status['ready']:
-            print("Waiting for Pinecone index to become ready...")
+    # 3. Create the index, or check that an existing one may be overwritten
+    pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
+    if index_name not in [idx.name for idx in pc.list_indexes()]:
+        print(f"Creating index '{index_name}' (dimension {DIMENSION}, cosine)...")
+        pc.create_index(name=index_name, dimension=DIMENSION, metric="cosine",
+                        spec=ServerlessSpec(cloud="aws", region="us-east-1"))
+        while not pc.describe_index(index_name).status["ready"]:
             time.sleep(2)
-        print("Pinecone index created and ready!")
     else:
-        print(f"Pinecone Index '{index_name}' already exists. Clearing old vectors for clean ingestion...")
-        index = pc.Index(index_name)
-        try:
-            index.delete(delete_all=True)
-            print("Cleared older vectors successfully.")
-        except Exception as e:
-            print(f"(Note: Index reset warning: {e})")
+        count = pc.Index(index_name).describe_index_stats().get("total_vector_count", 0)
+        if count and not rebuild:
+            raise SystemExit(f"Index '{index_name}' already holds {count} vectors. "
+                             "Run with --rebuild to clear and re-upload it.")
+        if count:
+            print(f"Clearing {count} existing vectors (--rebuild)...")
+            pc.Index(index_name).delete(delete_all=True)
 
-    index = pc.Index(index_name)
-    embeddings = MistralAIEmbeddings(model="mistral-embed")
-    vector_store = PineconeVectorStore(index=index, embedding=embeddings)
+    vector_store = PineconeVectorStore(index=pc.Index(index_name), embedding=get_embeddings())
 
-
-    # 4. Ingest chunks in batches to prevent payload overflow
-    total_chunks = len(chunks)
-    print(f"Ingesting {total_chunks} chunks into Pinecone in batches of {batch_size}...")
-
-    for i in range(0, total_chunks, batch_size):
+    # 4. Upload in batches, paced to stay under the embedding tokens-per-minute limit
+    total = len(chunks)
+    n_batches = (total + batch_size - 1) // batch_size
+    for b, i in enumerate(range(0, total, batch_size), start=1):
         batch = chunks[i:i + batch_size]
-        print(f"Uploading batch {i//batch_size + 1}/{(total_chunks + batch_size - 1)//batch_size} (Chunks {i+1} to {min(i+batch_size, total_chunks)})...")
-        vector_store.add_documents(batch)
-        time.sleep(0.5)
+        ids = [f"who-p{c.metadata['page_number']}-c{c.metadata['chunk_id']}" for c in batch]
+        started = time.time()
+        _add_with_retry(vector_store, batch, ids)
+        tokens = sum(len(c.page_content) for c in batch) / CHARS_PER_TOKEN
+        min_seconds = 60 * tokens / TOKENS_PER_MINUTE_BUDGET
+        print(f"Batch {b}/{n_batches} uploaded (~{int(tokens):,} tokens)")
+        time.sleep(max(0.0, min_seconds - (time.time() - started)))
 
-    print("\n✅ RAG Ingestion Complete!")
-    print(f"Pinecone index '{index_name}' now holds {total_chunks} modality-tagged WHO guideline passages.")
+    time.sleep(5)
+    final = pc.Index(index_name).describe_index_stats().get("total_vector_count", 0)
+    print(f"\nDone. Index '{index_name}' now holds {final} vectors (expected {total}).")
+
 
 if __name__ == "__main__":
-    setup_rag_pipeline()
+    parser = argparse.ArgumentParser(description="Build the guideline knowledge base in Pinecone.")
+    parser.add_argument("--index", default=INDEX_NAME, help=f"index name (default: {INDEX_NAME})")
+    parser.add_argument("--rebuild", action="store_true", help="clear and re-upload an index that already has vectors")
+    args = parser.parse_args()
+    setup_rag_pipeline(index_name=args.index, rebuild=args.rebuild)

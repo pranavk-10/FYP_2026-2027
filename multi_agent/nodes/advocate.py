@@ -11,7 +11,9 @@ def advocate_node(state: DiagnosticState):
     current_round = state.get("current_round", 1)
     print(f"\n--- Round {current_round} : Advocate ---")
     
-    llm = ChatGroq(model_name="openai/gpt-oss-120b", temperature=0.2, max_tokens=1024, max_retries=3)
+    # low reasoning effort: hidden reasoning tokens count against max_tokens and the 8k tokens/min limit
+    llm = ChatGroq(model_name="openai/gpt-oss-120b", temperature=0.2, max_tokens=1536, max_retries=3,
+                   reasoning_effort="low")
     
     debate_history = state.get("debate_history", [])
     patient_summary = format_patient_summary(state.get("input_data", {}))
@@ -29,6 +31,9 @@ def advocate_node(state: DiagnosticState):
             "acknowledge the study as predominantly normal while evaluating secondary signals for clinical correlation.\n"
             "3. For dermatological findings, triage benign vs. malignant concern from the predicted classes and their probabilities.\n"
             "4. Be clinically rigorous, concise (under 250 words), and justify your position with specific evidence from the data.\n"
+            "5. Use one bullet per finding, with that finding's own probability and tier. For labs, state how many values "
+            "are out of range and name them; do not call the panel normal if any value is flagged.\n"
+            "6. End with diagnostic next steps only (tests, imaging, specialist review), never treatment.\n"
             + GROUNDING_RULE
         )
         human_prompt = f"Patient Clinical Summary:\n{patient_summary}"

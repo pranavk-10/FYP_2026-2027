@@ -1,5 +1,6 @@
 from langchain_core.messages import SystemMessage, HumanMessage
-from state import ModeratorVerdict, format_patient_summary, GROUNDING_RULE
+import re
+from state import ModeratorVerdict, format_patient_summary, GROUNDING_RULE, TREATMENT_TERMS
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 
@@ -8,7 +9,8 @@ load_dotenv()
 # Enforce structured output matching the ModeratorVerdict Pydantic schema.
 # gpt-oss also spends hidden reasoning tokens from max_tokens; 1024 was too small for multimodal
 # verdicts and cut the JSON off (Groq 400 'tool_use_failed').
-llm = ChatGroq(model_name="openai/gpt-oss-120b", temperature=0, max_tokens=2048, max_retries=3).with_structured_output(ModeratorVerdict)
+llm = ChatGroq(model_name="openai/gpt-oss-120b", temperature=0, max_tokens=2048, max_retries=3,
+               reasoning_effort="low").with_structured_output(ModeratorVerdict)
 
 SHORTER = ("Your previous answer was cut off or was not valid JSON. Answer again with a shorter verdict: "
            "audit_trail at most 80 words and at most 3 secondary_findings.")
@@ -69,6 +71,13 @@ def _enforce_model_limits(verdict, input_data):
         if mod == "ecg" and key == "myocardial infarction" and "acute" in text:
             verdict.final_verdict = "Myocardial Infarction (acute or old)"
             verdict.audit_trail += " [System: the ECG model cannot distinguish acute from old MI; label adjusted.]"
+    # Safety net for the no-treatment rule: flag (not delete) any treatment the LLM still recommended
+    texts = " ".join([verdict.audit_trail or ""] + list(verdict.secondary_findings or [])).lower()
+    found = [t for t in TREATMENT_TERMS if re.search("(?<![a-z])" + re.escape(t), texts)]
+    if found:
+        verdict.audit_trail += (f" [System: treatment terms ({', '.join(found)}) are outside this tool's scope; "
+                                "the models cannot establish acuity, so treatment decisions need clinical "
+                                "confirmation.]")
     return verdict
 
 
@@ -96,7 +105,8 @@ def moderator_node(state):
          confidence in each other. Related findings (e.g. cardiac ECG and cardiac X-ray signs) may support each other.
     3. This system receives images only; missing symptoms, biomarkers or history is expected. Do not downgrade a
        strong finding to Inconclusive for that reason alone; instead list the confirmatory tests (e.g. troponin,
-       serial ECG, echocardiography, biopsy) in the audit_trail as next steps.
+       serial ECG, echocardiography, biopsy) in the audit_trail as next steps. Next steps and secondary_findings
+       follow-ups must be diagnostic only (tests, imaging, specialist review), never treatment.
     4. Set final_verdict to 'Refer to Specialist / Inconclusive' only when: the lead finding is below 0.70 or has a
        Model referral flag, two strong findings give conflicting answers about the same organ system, or there is
        no consensus at round {max_rounds}. Still fill secondary_findings in that case.

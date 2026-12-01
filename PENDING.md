@@ -35,7 +35,7 @@ ECG model details: `ecg_updated/docs/ECG_V3_PLAN.md` and `cnn_pipeline/ecg/noteb
 - Current documents: ECG → WHO HEARTS (hypertension/CVD risk), skin → WHO skin NTDs (leprosy, Buruli ulcer). Neither covers the CNN classes.
 - Skin v2 now outputs tiers and referrals, so the dermoscopy retrieval documents are the main remaining skin gap.
 - Add: Fourth Universal Definition of MI and a standard ECG interpretation reference (conduction blocks, hypertrophy criteria); dermoscopy/melanoma guidance (ABCD rule, 7-point checklist). Check licences before ingesting.
-- Make the Evidence-Checker mark each verdict as "from guidelines" or "general knowledge".
+- Retrieval works again (Pinecone embeddings), but the X-ray and skin passages are still TB / skin-NTD text; new documents need re-running `rag_setup.py --rebuild`.
 - **Files**: `multi_agent/rag_setup.py`, `multi_agent/nodes/evidence.py`
 
 ### 5. Debate improvements still open
@@ -92,6 +92,10 @@ ECG model details: `ecg_updated/docs/ECG_V3_PLAN.md` and `cnn_pipeline/ecg/noteb
 - [x] Blood report OCR: Tesseract + Groq JSON schema + reference-range flags — `ocr_pipeline/`
 - [x] All 13 CBC values flagged low / normal / high, using the reference range printed on the report (extracted and unit-converted) or a standard adult range (sex-specific for Hb, RBC, HCT); out-of-range values with their meaning go to the agents and the frontend (new Reference column)
 - [x] Sample CBC report replaced with a synthetic one (no real names); generator `testing/make_sample_cbc.py`
+- [x] **Guideline retrieval moved off Mistral** (the Mistral key returned 402 Payment Required, so retrieval had silently failed): new index `medical-knowledge-base-e5` (1,891 passages) embedded with Pinecone Inference `multilingual-e5-large`, so only `PINECONE_API_KEY` is needed. Settings in `multi_agent/rag_config.py`; the old Mistral index `medical-knowledge-base` is kept unchanged (switch back with `RAG_INDEX_NAME` / `RAG_EMBEDDINGS=mistral` in `.env`). `rag_setup.py` paces uploads under the 250k tokens/min limit and will not clear a filled index without `--rebuild`
+- [x] Evidence-Checker cites only retrieved passages; when retrieval fails it names no guidelines and says so, and the report shows "no guideline passages retrieved"
+- [x] Agent prompt fixes: diagnostic next steps only, never treatment (rule in `GROUNDING_RULE` plus a Moderator code check that flags treatment terms); Skeptic uses Higher / Similar / Lower instead of invented ratios, bases alternatives on reported findings and stays under 200 words; Advocate gives one finding per bullet and counts out-of-range labs; `reasoning_effort="low"` on all four agents
+- [x] Guideline search queries built from each model's own findings (per modality); the old `llama-3.1-8b-instant` query helper had been removed by Groq and was silently failing
 - [x] FastAPI backend: predict and analyze endpoints for ECG, X-ray, skin; multimodal endpoint with blood report — `backend/api.py`
 - [x] `requirements.txt` includes `timm` and `scipy`
 

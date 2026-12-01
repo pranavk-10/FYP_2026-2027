@@ -125,31 +125,34 @@ OCR TEXT:
 -------------------------
 """
 
-    response = client.chat.completions.create(
+    messages = [
+        {"role": "system", "content": "You extract structured laboratory data. You must follow the JSON schema exactly."},
+        {"role": "user", "content": prompt},
+    ]
 
-        model="openai/gpt-oss-20b",
-
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "You extract structured laboratory data. "
-                    "You must follow the JSON schema exactly."
-                )
-            },
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
-
-        response_format={
-            "type": "json_schema",
-            "json_schema": {"name": "cbc_report", "strict": True, "schema": CBC_SCHEMA},
-        },
-
-        temperature=0
-    )
+    # gpt-oss spends hidden reasoning tokens from the same budget, and the 13-parameter JSON with
+    # reference ranges is long; the default limit sometimes cut it off (Groq 400 json_validate_failed).
+    # Low reasoning effort + a larger budget, and one retry if the output is still invalid.
+    last_error = None
+    for _ in range(2):
+        try:
+            response = client.chat.completions.create(
+                model="openai/gpt-oss-20b",
+                messages=messages,
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": "cbc_report", "strict": True, "schema": CBC_SCHEMA},
+                },
+                temperature=0,
+                reasoning_effort="low",
+                max_completion_tokens=4096,
+            )
+            break
+        except Exception as e:
+            last_error = e
+            print(f"[OCR] CBC extraction returned invalid JSON, retrying once: {str(e)[:150]}")
+    else:
+        raise last_error
 
     result = response.choices[0].message.content
 

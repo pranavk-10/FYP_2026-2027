@@ -1,10 +1,10 @@
 import os
 from pinecone import Pinecone
 from langchain_pinecone import PineconeVectorStore
-from langchain_mistralai import MistralAIEmbeddings
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_groq import ChatGroq
 from state import DiagnosticState, clean_response, GROUNDING_RULE
+from rag_config import INDEX_NAME, RETRIEVAL_UNAVAILABLE, get_embeddings
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -48,73 +48,95 @@ def _format_docs(docs, char_budget: int, label: str = None) -> list:
     return blocks
 
 
-def build_retrieved_context(vector_store, search_query: str, modalities: list) -> str:
-    """Retrieves guideline passages separately for each modality so multimodal cases get each one's guidelines."""
+def build_retrieved_context(vector_store, queries: dict, fallback_query: str, modalities: list) -> str:
+    """Retrieves guideline passages separately for each modality, each with its own search query."""
     if not modalities:
-        docs = vector_store.as_retriever(search_kwargs={"k": 3}).invoke(search_query)
+        docs = vector_store.as_retriever(search_kwargs={"k": 3}).invoke(fallback_query)
         return "\n\n".join(_format_docs(docs, CONTEXT_CHAR_LIMIT))
     single = len(modalities) == 1
     k = 3 if single else 2
     budget = CONTEXT_CHAR_LIMIT if single else MULTIMODAL_CHAR_PER_MODALITY
     blocks = []
     for modality in modalities:
-        docs = vector_store.as_retriever(search_kwargs={"k": k, "filter": {"modality": modality}}).invoke(search_query)
+        query = queries.get(modality) or fallback_query
+        docs = vector_store.as_retriever(search_kwargs={"k": k, "filter": {"modality": modality}}).invoke(query)
         blocks.extend(_format_docs(docs, budget, label=None if single else modality))
     return "\n\n".join(blocks)
 
-def extract_clean_search_query(latest_arguments: str) -> str:
-    """
-    Extracts concise, clean medical search terms from debate history.
-    Uses llama-3.1-8b-instant (low token overhead, fast) with regex fallback
-    to prevent exhausting 120B rate limits.
-    """
-    if not latest_arguments:
-        return "clinical evaluation guidelines"
 
-    try:
-        fast_llm = ChatGroq(model_name="llama-3.1-8b-instant", temperature=0.1, max_tokens=60, max_retries=2)
-        prompt = (
-            "Extract 3 to 6 key medical search terms (diagnoses, symptoms, ECG findings, skin lesion patterns, or radiological signs) "
-            "from this debate text. Output ONLY space-separated keywords without punctuation or preamble:\n\n"
-            f"{latest_arguments[:400]}"
-        )
-        response = fast_llm.invoke([HumanMessage(content=prompt)])
-        clean_terms = clean_response(response.content).strip()
-        clean_terms = clean_terms.replace("*", "").replace("-", "").replace("`", "").replace('"', '').strip()
-        words = clean_terms.split()
-        if words:
-            return " ".join(words[:6])
-    except Exception:
-        pass
+def _labels_for(pred: dict, n: int = 3) -> list:
+    """Detected and watch-list labels of one model output, else its top findings (parentheses removed)."""
+    findings = [f for f in (pred.get("findings") or []) if isinstance(f, dict) and f.get("label")]
+    chosen = [f for f in findings if f.get("risk_tier") in ("detected", "watchlist")]
+    if not chosen:
+        chosen = sorted(findings, key=lambda f: f.get("calibrated_probability", f.get("probability", 0)) or 0,
+                        reverse=True)
+    labels = [f["label"].split("(")[0].strip() for f in chosen[:n]]
+    if not labels and pred.get("primary_diagnosis"):
+        labels = [str(pred["primary_diagnosis"]).split("(")[0].strip()]
+    return labels
 
-    # Pure Python fallback: extract key diagnostic tokens
-    fallback_words = [w for w in latest_arguments.split() if len(w) > 4 and w.isalpha()]
-    return " ".join(fallback_words[:5]) if fallback_words else "clinical diagnostic criteria"
+
+MODALITY_CONTEXT = {"ecg": "ECG diagnosis", "xray": "chest X-ray", "skin": "skin lesion"}
+
+
+def modality_search_queries(input_data: dict) -> dict:
+    """
+    One guideline search query per modality, built from that model's own findings
+    (e.g. 'Myocardial Infarction Conduction Disturbance ECG diagnosis'). Deterministic and needs no LLM call;
+    it replaced an llama-3.1-8b-instant query extractor after Groq removed that model.
+    """
+    parts = input_data.get("modalities") if isinstance(input_data.get("modalities"), dict) else {
+        input_data.get("modality", ""): input_data}
+    queries = {}
+    for name, data in parts.items():
+        mapped = MODALITY_ALIASES.get(str(name).lower())
+        if not mapped or not isinstance(data, dict):
+            continue
+        labels = _labels_for(data.get("prediction", {}) or {})
+        if labels:
+            queries[mapped] = " ".join(labels + [MODALITY_CONTEXT[mapped]])
+    return queries
 
 
 def evidence_checker_node(state: DiagnosticState):
     print("\n--- Evidence-Checker (RAG) ---")
-    llm = ChatGroq(model_name="openai/gpt-oss-120b", temperature=0.1, max_tokens=1500, max_retries=3)
+    llm = ChatGroq(model_name="openai/gpt-oss-120b", temperature=0.1, max_tokens=2048, max_retries=3,
+                   reasoning_effort="low")
     
     debate_history = state.get("debate_history", [])
     latest_arguments = "\n".join(debate_history[-2:]) if debate_history else ""
     
-    search_query = extract_clean_search_query(latest_arguments)
-    print(f"Clean Extracted RAG Query: '{search_query}'")
-
     input_data = state.get("input_data", {})
     modalities = target_modalities(input_data)
-    print(f"Guideline modalities searched: {modalities or 'all'}")
+    queries = modality_search_queries(input_data)
+    fallback_query = " ".join(queries.values()) or "clinical diagnostic criteria"
+    print(f"Guideline searches: {queries or fallback_query}")
 
     try:
-        embeddings = MistralAIEmbeddings(model="mistral-embed")
         pc = Pinecone(api_key=os.environ.get("PINECONE_API_KEY"))
-        vector_store = PineconeVectorStore(index=pc.Index("medical-knowledge-base"), embedding=embeddings)
+        vector_store = PineconeVectorStore(index=pc.Index(INDEX_NAME), embedding=get_embeddings())
         # Context is capped per modality to prevent token exhaustion
-        retrieved_context = build_retrieved_context(vector_store, search_query, modalities)
+        retrieved_context = build_retrieved_context(vector_store, queries, fallback_query, modalities)
+        if not retrieved_context.strip():
+            retrieved_context = f"{RETRIEVAL_UNAVAILABLE}: no matching passages were found."
     except Exception as e:
-        print(f"(Vector DB skipped/error: {e})")
-        retrieved_context = "No retrieved evidence available for testing."
+        # Do not fail the case, but make the failure visible to the agent and in the report
+        print(f"[Evidence-Checker] GUIDELINE RETRIEVAL FAILED: {e}")
+        retrieved_context = f"{RETRIEVAL_UNAVAILABLE}: {type(e).__name__}: {str(e)[:160]}"
+    retrieval_ok = not retrieved_context.startswith(RETRIEVAL_UNAVAILABLE)
+
+    if retrieval_ok:
+        citation_rule = (
+            "3. Cite ONLY the passages inside <context>, using their bracketed source and page exactly as written "
+            "(e.g. [WHO HEARTS CVD Management Package, Page 113]). Never name a guideline, society, year or page "
+            "that does not appear in <context>. If no passage addresses a claim, write 'Not covered by retrieved "
+            "guidelines' in the source column and judge it from general clinical knowledge.")
+    else:
+        citation_rule = (
+            "3. Guideline retrieval FAILED for this case, so you have NO guideline text. Do not cite or name any "
+            "guideline, society, year or page. Write 'None retrieved' in the source column, judge each claim from "
+            "general clinical knowledge only, and say so in one sentence under the table.")
 
     system_prompt = f"""
     You are the Evidence-Checker in a Multidisciplinary Medical Team.
@@ -127,7 +149,7 @@ def evidence_checker_node(state: DiagnosticState):
     Instructions:
     1. Select the TOP 3 most decisive clinical claims from the debate to verify.
     2. Cross-reference each claim against the context and established clinical standards (Supported, Refuted, or Inconclusive / Not in Guidelines).
-    3. Cite specific guideline source if present (e.g., [WHO HEARTS CVD Management Package, Page 113]).
+    {citation_rule}
     4. Keep evaluations concise and complete so the table closes properly without truncation.
     5. If a claim describes an image feature (ECG wave or lead, lesion border or pigment pattern, X-ray location)
        that the CNN models did not report, mark it "Unsupported by model output".

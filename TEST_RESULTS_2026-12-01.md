@@ -58,3 +58,27 @@ Neutrophils 79 % are within this report's range (40 - 80), so they are not flagg
 ## 4. Frontend
 
 `vite build` succeeds. The skin card shows the malignancy score, and the heatmap option now applies to ECG and dermoscopy.
+
+## 6. Guideline retrieval (Pinecone embeddings)
+
+All earlier runs today had **no guideline retrieval**: the Mistral embeddings API returned `402 Payment Required` and the Evidence-Checker silently fell back to "No retrieved evidence", then cited guidelines from memory (some with wrong years).
+
+- New index `medical-knowledge-base-e5`: 1,891 / 1,891 passages, `multilingual-e5-large` (Pinecone Inference), built in 20 paced batches with no rate-limit errors. Old index `medical-knowledge-base` untouched (1,891 vectors).
+- Multimodal run (HTTP 200, 47 s): 6 passages retrieved (ECG: WHO HEARTS p113, the MI definition; X-ray: TB documents p41, p229; skin: NTD guide p128, p157). Verdict unchanged (Myocardial Infarction, 0.97).
+- Evidence-Checker cited only "[ECG | WHO HEARTS CVD Management Package, Page 113]" and marked the cardiomegaly claim "Not covered by retrieved guidelines".
+- Failure test (index name pointed at a missing index): context marked `GUIDELINE_RETRIEVAL_UNAVAILABLE`, the Evidence-Checker named no guideline and wrote "None retrieved"; the frontend shows "no guideline passages retrieved".
+
+## 7. Agent prompt fixes (3 full runs, compared with 3 earlier runs)
+
+| Check | Earlier runs (3) | After fixes (3) |
+|---|---|---|
+| Treatment advice (reperfusion, anticoagulation) | 3 of 3 | 0 of 3 |
+| Invented ratios ("0.65 x the MI probability") | 1 of 3 | 0 of 3 |
+| Skeptic reply cut off mid-word | 1 of 3 (about 300 words each) | 0 of 3 (about 200 words) |
+| Labs called "all normal" despite flags | 1 of 3 | 0 of 3 |
+| Guideline citations | invented or none | retrieved pages only (WHO HEARTS p113; TB radiography p8) |
+| Lab abnormality in the final secondary findings | 1 of 3 | 2 of 3 |
+
+All runs HTTP 200; verdict Myocardial Infarction, confidence 0.97-0.978; 1 round each. Runs took 59-78 s (earlier single run 47 s); they were made back to back against the 8,000 tokens/min Groq limit.
+Guideline searches now use each model's findings, e.g. ECG: "Myocardial Infarction Conduction Disturbance Ventricular Hypertrophy ECG diagnosis".
+Remaining: the Skeptic still repeats the X-ray evidence wording ("enlarged cardiac silhouette ... PA"), see PENDING item 3; one run put the probability inside the verdict label ("Myocardial Infarction (97.8%)").

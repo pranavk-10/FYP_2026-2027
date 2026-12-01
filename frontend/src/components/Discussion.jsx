@@ -38,6 +38,8 @@ export default function Discussion({ transcript = [], retrievedContext = '' }) {
   const turns = parseTurns(transcript);
   const rounds = turns.reduce((n, t) => Math.max(n, t.round), 1);
   const passages = parsePassages(retrievedContext);
+  // The backend marks a failed or empty guideline search with this prefix (multi_agent/rag_config.py)
+  const retrievalFailed = !passages.length || retrievedContext.startsWith('GUIDELINE_RETRIEVAL_UNAVAILABLE');
 
   return (
     <section className="px-5 sm:px-6 py-5 border-b border-line">
@@ -47,7 +49,15 @@ export default function Discussion({ transcript = [], retrievedContext = '' }) {
           <span className="ml-2 text-sm text-muted">
             {turns.length} contributions over {rounds} {rounds === 1 ? 'round' : 'rounds'}
           </span>
+          {retrievalFailed && <span className="ml-2 text-sm text-caution">· no guideline passages retrieved</span>}
         </summary>
+
+        {retrievalFailed && (
+          <p className="mt-3 text-sm text-caution max-w-3xl">
+            Guideline retrieval was unavailable for this case, so the evidence check used general clinical
+            knowledge only and cites no guideline documents.
+          </p>
+        )}
 
         <p className="mt-3 text-sm text-muted max-w-3xl">
           Four language-model agents review the model outputs. They see probabilities only, not the images,
@@ -91,7 +101,7 @@ export default function Discussion({ transcript = [], retrievedContext = '' }) {
               ))}
             </ul>
             <p className="mt-2 text-xs text-faint">
-              Retrieved from WHO documents in the knowledge base. Coverage of ECG and dermoscopy classes is limited.
+              Retrieved from WHO documents in the knowledge base. Coverage of the ECG, X-ray and dermoscopy model classes is limited.
             </p>
           </details>
         )}

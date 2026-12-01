@@ -31,9 +31,18 @@ GROUNDING_RULE = (
     "or leads, lesion borders or pigment patterns, or X-ray locations or ratios. Evidence sentences from the models "
     "describe what the predicted class means, not measurements made on this image. Never state such features as "
     "observed; you may mention them only as things a clinician should check. Never make a diagnosis more specific "
-    "than the model output (for example, do not call an MI 'acute' when the model says acute or old). "
-    "Treat a 'Model referral flag' as a strong reason for caution."
+    "than the model output (for example, do not call an MI 'acute' when the model says acute or old), and do not "
+    "call a finding acute or chronic unless a model says so. "
+    "Treat a 'Model referral flag' as a strong reason for caution. "
+    "Quote each probability exactly as listed, next to its own finding. "
+    "Recommend only diagnostic next steps (laboratory tests, repeat or further imaging, specialist review). Never "
+    "recommend treatment such as reperfusion, thrombolysis, PCI, anticoagulation, antiplatelets or other drugs: "
+    "this is a decision-support tool and the models cannot establish acuity."
 )
+
+# Treatment terms the Moderator must not recommend (checked in code as a safety net)
+TREATMENT_TERMS = ("reperfusion", "thromboly", "fibrinoly", "pci", "angioplasty", "stent", "anticoagul",
+                   "antiplatelet", "heparin", "aspirin", "nitroglycerin", "beta-blocker", "statin therapy")
 
 
 def _top_differential(pred: Dict[str, Any], n: int = 3) -> List[str]:
@@ -113,18 +122,21 @@ def format_patient_summary(input_data: Dict[str, Any]) -> str:
         # Include lab values if present
         labs = modalities.get("lab_values", {})
         if labs and isinstance(labs, dict) and "error" not in labs:
+            # Lead with the out-of-range count so agents do not describe a partly abnormal panel as "all normal"
+            abnormal = labs.get("other_abnormalities") or []
+            checked = len(labs.get("flags") or {}) or None
+            if abnormal:
+                total = f" of {checked}" if checked else ""
+                lines.append(f"• [LABS] {len(abnormal)}{total} CBC values out of range: {'; '.join(abnormal[:6])}")
+            elif checked:
+                lines.append(f"• [LABS] All {checked} extracted CBC values are within their reference ranges.")
             lab_items = []
             for k in ["hemoglobin", "wbc_count", "platelets"]:
                 if k in labs and labs[k]:
                     lab_items.append(f"{k.capitalize()}: {labs[k].get('value')} {labs[k].get('unit')} ({labs[k].get('flag')})")
             if lab_items:
-                lines.append(f"• [LABS] {', '.join(lab_items)}")
-            # every out-of-range CBC value (all 13 parameters are checked in the OCR pipeline)
-            abnormal = labs.get("other_abnormalities") or []
-            if abnormal:
-                lines.append(f"   Out-of-range values: {'; '.join(abnormal[:6])}")
-            elif labs.get("flags"):
-                lines.append(f"   All {len(labs['flags'])} extracted CBC values are within their reference ranges.")
+                prefix = "   Key values" if (abnormal or checked) else "• [LABS]"
+                lines.append(f"{prefix}: {', '.join(lab_items)}")
     else:
         # Single modality
         _summarize_modality(input_data.get("modality", "Unknown"), input_data, lines)
