@@ -1,0 +1,1488 @@
+{
+ "summary": {
+  "values": 78,
+  "value_ok": 78,
+  "flag_ok": 78,
+  "abnormal": 22,
+  "abnormal_caught": 22,
+  "false_flags": 0,
+  "value_accuracy": 1.0,
+  "flag_accuracy": 1.0,
+  "abnormal_sensitivity": 1.0
+ },
+ "reports": [
+  {
+   "file": "a_iron_deficiency_F.pdf",
+   "seconds": 1.4,
+   "rows": [
+    {
+     "param": "hemoglobin",
+     "expected": {
+      "value": 8.9,
+      "flag": "low"
+     },
+     "got": {
+      "value": 8.9,
+      "flag": "low",
+      "range": [
+       12,
+       15
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "wbc",
+     "expected": {
+      "value": 7200,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 7200,
+      "flag": "normal",
+      "range": [
+       4000,
+       10000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "neutrophils",
+     "expected": {
+      "value": 62,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 62,
+      "flag": "normal",
+      "range": [
+       40,
+       80
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "lymphocytes",
+     "expected": {
+      "value": 30,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 30,
+      "flag": "normal",
+      "range": [
+       20,
+       40
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "eosinophils",
+     "expected": {
+      "value": 3,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 3,
+      "flag": "normal",
+      "range": [
+       1,
+       6
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "monocytes",
+     "expected": {
+      "value": 4,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 4,
+      "flag": "normal",
+      "range": [
+       2,
+       10
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "basophils",
+     "expected": {
+      "value": 1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 1,
+      "flag": "normal",
+      "range": [
+       0,
+       2
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "platelets",
+     "expected": {
+      "value": 460000,
+      "flag": "high"
+     },
+     "got": {
+      "value": 460000,
+      "flag": "high",
+      "range": [
+       150000,
+       410000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "rbc",
+     "expected": {
+      "value": 4.1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 4.1,
+      "flag": "normal",
+      "range": [
+       3.8,
+       4.8
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "hematocrit",
+     "expected": {
+      "value": 30,
+      "flag": "low"
+     },
+     "got": {
+      "value": 30,
+      "flag": "low",
+      "range": [
+       36,
+       46
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mcv",
+     "expected": {
+      "value": 68,
+      "flag": "low"
+     },
+     "got": {
+      "value": 68,
+      "flag": "low",
+      "range": [
+       83,
+       101
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mch",
+     "expected": {
+      "value": 21.7,
+      "flag": "low"
+     },
+     "got": {
+      "value": 21.7,
+      "flag": "low",
+      "range": [
+       27,
+       32
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mchc",
+     "expected": {
+      "value": 29.7,
+      "flag": "low"
+     },
+     "got": {
+      "value": 29.7,
+      "flag": "low",
+      "range": [
+       31.5,
+       34.5
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    }
+   ],
+   "abnormalities": [
+    "Low Hemoglobin (8.9 g/dL; ref 12-15) - anemia",
+    "Low Hematocrit (30 %; ref 36-46) - anemia",
+    "High Platelets (460000 /µL; ref 150000-410000) - thrombocytosis",
+    "Low MCV (68 fL; ref 83-101) - microcytosis (e.g. iron deficiency, thalassemia trait)",
+    "Low MCH (21.7 pg; ref 27-32) - hypochromia",
+    "Low MCHC (29.7 %; ref 31.5-34.5) - hypochromia"
+   ]
+  },
+  {
+   "file": "b_bacterial_infection_M.png",
+   "seconds": 1.7,
+   "rows": [
+    {
+     "param": "wbc",
+     "expected": {
+      "value": 18500,
+      "flag": "high"
+     },
+     "got": {
+      "value": 18500,
+      "flag": "high",
+      "range": [
+       4000,
+       11000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "neutrophils",
+     "expected": {
+      "value": 88,
+      "flag": "high"
+     },
+     "got": {
+      "value": 88,
+      "flag": "high",
+      "range": [
+       40,
+       80
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "lymphocytes",
+     "expected": {
+      "value": 8,
+      "flag": "low"
+     },
+     "got": {
+      "value": 8,
+      "flag": "low",
+      "range": [
+       20,
+       40
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "monocytes",
+     "expected": {
+      "value": 3,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 3,
+      "flag": "normal",
+      "range": [
+       2,
+       10
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "eosinophils",
+     "expected": {
+      "value": 1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 1,
+      "flag": "normal",
+      "range": [
+       1,
+       6
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "basophils",
+     "expected": {
+      "value": 0,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 0,
+      "flag": "normal",
+      "range": [
+       0,
+       2
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "hemoglobin",
+     "expected": {
+      "value": 14.2,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 14.2,
+      "flag": "normal",
+      "range": [
+       13.0,
+       17.0
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "rbc",
+     "expected": {
+      "value": 4.9,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 4.9,
+      "flag": "normal",
+      "range": [
+       4.5,
+       5.5
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "hematocrit",
+     "expected": {
+      "value": 43,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 43,
+      "flag": "normal",
+      "range": [
+       40,
+       50
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mcv",
+     "expected": {
+      "value": 88,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 88,
+      "flag": "normal",
+      "range": [
+       83,
+       101
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mch",
+     "expected": {
+      "value": 29,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 29,
+      "flag": "normal",
+      "range": [
+       27,
+       32
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mchc",
+     "expected": {
+      "value": 33,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 33,
+      "flag": "normal",
+      "range": [
+       31.5,
+       34.5
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "platelets",
+     "expected": {
+      "value": 310000,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 310000,
+      "flag": "normal",
+      "range": [
+       150000,
+       450000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    }
+   ],
+   "abnormalities": [
+    "High WBC count (18500 /µL; ref 4000-11000) - leukocytosis (infection, inflammation or stress)",
+    "High Neutrophils (88 %; ref 40-80) - neutrophilia (bacterial infection, stress, steroids)",
+    "Low Lymphocytes (8 %; ref 20-40) - lymphopenia (acute stress, steroids, some infections)"
+   ]
+  },
+  {
+   "file": "c_thrombocytopenia_SI_M.pdf",
+   "seconds": 1.0,
+   "rows": [
+    {
+     "param": "hemoglobin",
+     "expected": {
+      "value": 13.2,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 13.2,
+      "flag": "normal",
+      "range": [
+       13.0,
+       17.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "wbc",
+     "expected": {
+      "value": 3100,
+      "flag": "low"
+     },
+     "got": {
+      "value": 3100,
+      "flag": "low",
+      "range": [
+       4000.0,
+       11000.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "platelets",
+     "expected": {
+      "value": 42000,
+      "flag": "low"
+     },
+     "got": {
+      "value": 42000,
+      "flag": "low",
+      "range": [
+       150000.0,
+       450000.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "rbc",
+     "expected": {
+      "value": 4.6,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 4.6,
+      "flag": "normal",
+      "range": [
+       4.5,
+       5.5
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "hematocrit",
+     "expected": {
+      "value": 44,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 44,
+      "flag": "normal",
+      "range": [
+       40.0,
+       50.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mcv",
+     "expected": {
+      "value": 87,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 87,
+      "flag": "normal",
+      "range": [
+       83.0,
+       101.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mch",
+     "expected": {
+      "value": 28.7,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 28.7,
+      "flag": "normal",
+      "range": [
+       27.0,
+       32.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mchc",
+     "expected": {
+      "value": 33.0,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 33,
+      "flag": "normal",
+      "range": [
+       31.5,
+       34.5
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "neutrophils",
+     "expected": {
+      "value": 45,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 45,
+      "flag": "normal",
+      "range": [
+       40.0,
+       80.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "lymphocytes",
+     "expected": {
+      "value": 42,
+      "flag": "high"
+     },
+     "got": {
+      "value": 42,
+      "flag": "high",
+      "range": [
+       20.0,
+       40.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "monocytes",
+     "expected": {
+      "value": 9,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 9,
+      "flag": "normal",
+      "range": [
+       2.0,
+       10.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "eosinophils",
+     "expected": {
+      "value": 3,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 3,
+      "flag": "normal",
+      "range": [
+       1.0,
+       6.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "basophils",
+     "expected": {
+      "value": 1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 1,
+      "flag": "normal",
+      "range": [
+       0.0,
+       2.0
+      ],
+      "range_source": "standard adult range"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    }
+   ],
+   "abnormalities": [
+    "Low WBC count (3100 /µL; ref 4000-11000) - leukopenia",
+    "Low Platelets (42000 /µL; ref 150000-450000) - thrombocytopenia (bleeding risk)",
+    "High Lymphocytes (42 %; ref 20-40) - lymphocytosis (often viral infection)"
+   ]
+  },
+  {
+   "file": "d_macrocytic_photo_M.jpg",
+   "seconds": 2.2,
+   "rows": [
+    {
+     "param": "hemoglobin",
+     "expected": {
+      "value": 10.1,
+      "flag": "low"
+     },
+     "got": {
+      "value": 10.1,
+      "flag": "low",
+      "range": [
+       13,
+       17
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "rbc",
+     "expected": {
+      "value": 2.9,
+      "flag": "low"
+     },
+     "got": {
+      "value": 2.9,
+      "flag": "low",
+      "range": [
+       4.5,
+       5.5
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "hematocrit",
+     "expected": {
+      "value": 31.5,
+      "flag": "low"
+     },
+     "got": {
+      "value": 31.5,
+      "flag": "low",
+      "range": [
+       40,
+       50
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mcv",
+     "expected": {
+      "value": 108.6,
+      "flag": "high"
+     },
+     "got": {
+      "value": 108.6,
+      "flag": "high",
+      "range": [
+       83,
+       101
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mch",
+     "expected": {
+      "value": 34.8,
+      "flag": "high"
+     },
+     "got": {
+      "value": 34.8,
+      "flag": "high",
+      "range": [
+       27,
+       32
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mchc",
+     "expected": {
+      "value": 32.1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 32.1,
+      "flag": "normal",
+      "range": [
+       31.5,
+       34.5
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "wbc",
+     "expected": {
+      "value": 4100,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 4100,
+      "flag": "normal",
+      "range": [
+       4000,
+       10000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "neutrophils",
+     "expected": {
+      "value": 55,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 55,
+      "flag": "normal",
+      "range": [
+       40,
+       80
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "lymphocytes",
+     "expected": {
+      "value": 35,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 35,
+      "flag": "normal",
+      "range": [
+       20,
+       40
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "eosinophils",
+     "expected": {
+      "value": 2,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 2,
+      "flag": "normal",
+      "range": [
+       1,
+       6
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "monocytes",
+     "expected": {
+      "value": 7,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 7,
+      "flag": "normal",
+      "range": [
+       2,
+       10
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "basophils",
+     "expected": {
+      "value": 1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 1,
+      "flag": "normal",
+      "range": [
+       0,
+       2
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "platelets",
+     "expected": {
+      "value": 130000,
+      "flag": "low"
+     },
+     "got": {
+      "value": 130000,
+      "flag": "low",
+      "range": [
+       150000,
+       410000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    }
+   ],
+   "abnormalities": [
+    "Low Hemoglobin (10.1 g/dL; ref 13-17) - anemia",
+    "Low RBC count (2.9 million/µL; ref 4.5-5.5) - anemia",
+    "Low Hematocrit (31.5 %; ref 40-50) - anemia",
+    "Low Platelets (130000 /µL; ref 150000-410000) - thrombocytopenia (bleeding risk)",
+    "High MCV (108.6 fL; ref 83-101) - macrocytosis (e.g. B12/folate deficiency, liver disease)",
+    "High MCH (34.8 pg; ref 27-32) - macrocytosis"
+   ]
+  },
+  {
+   "file": "e_polycythemia_M.png",
+   "seconds": 2.3,
+   "rows": [
+    {
+     "param": "hemoglobin",
+     "expected": {
+      "value": 19.2,
+      "flag": "high"
+     },
+     "got": {
+      "value": 19.2,
+      "flag": "high",
+      "range": [
+       13,
+       17
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "rbc",
+     "expected": {
+      "value": 6.4,
+      "flag": "high"
+     },
+     "got": {
+      "value": 6.4,
+      "flag": "high",
+      "range": [
+       4.5,
+       5.5
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "hematocrit",
+     "expected": {
+      "value": 57,
+      "flag": "high"
+     },
+     "got": {
+      "value": 57,
+      "flag": "high",
+      "range": [
+       40,
+       50
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mcv",
+     "expected": {
+      "value": 89,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 89,
+      "flag": "normal",
+      "range": [
+       83,
+       101
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mch",
+     "expected": {
+      "value": 30,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 30,
+      "flag": "normal",
+      "range": [
+       27,
+       32
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mchc",
+     "expected": {
+      "value": 33.7,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 33.7,
+      "flag": "normal",
+      "range": [
+       31.5,
+       34.5
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "wbc",
+     "expected": {
+      "value": 9800,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 9800,
+      "flag": "normal",
+      "range": [
+       4000,
+       10000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "neutrophils",
+     "expected": {
+      "value": 60,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 60,
+      "flag": "normal",
+      "range": [
+       40,
+       80
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "lymphocytes",
+     "expected": {
+      "value": 25,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 25,
+      "flag": "normal",
+      "range": [
+       20,
+       40
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "eosinophils",
+     "expected": {
+      "value": 9,
+      "flag": "high"
+     },
+     "got": {
+      "value": 9,
+      "flag": "high",
+      "range": [
+       1,
+       6
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "monocytes",
+     "expected": {
+      "value": 5,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 5,
+      "flag": "normal",
+      "range": [
+       2,
+       10
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "basophils",
+     "expected": {
+      "value": 1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 1,
+      "flag": "normal",
+      "range": [
+       0,
+       2
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "platelets",
+     "expected": {
+      "value": 290000,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 290000,
+      "flag": "normal",
+      "range": [
+       150000,
+       410000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    }
+   ],
+   "abnormalities": [
+    "High Hemoglobin (19.2 g/dL; ref 13-17) - polycythemia or dehydration",
+    "High RBC count (6.4 million/µL; ref 4.5-5.5) - polycythemia or dehydration",
+    "High Hematocrit (57 %; ref 40-50) - polycythemia or dehydration",
+    "High Eosinophils (9 %; ref 1-6) - eosinophilia (allergy, parasitic infection)"
+   ]
+  },
+  {
+   "file": "f_normal_F.jpg",
+   "seconds": 2.3,
+   "rows": [
+    {
+     "param": "hemoglobin",
+     "expected": {
+      "value": 13.1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 13.1,
+      "flag": "normal",
+      "range": [
+       12,
+       15
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "rbc",
+     "expected": {
+      "value": 4.4,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 4.4,
+      "flag": "normal",
+      "range": [
+       3.8,
+       4.8
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "hematocrit",
+     "expected": {
+      "value": 39.5,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 39.5,
+      "flag": "normal",
+      "range": [
+       36,
+       46
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mcv",
+     "expected": {
+      "value": 89.8,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 89.8,
+      "flag": "normal",
+      "range": [
+       83,
+       101
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mch",
+     "expected": {
+      "value": 29.8,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 29.8,
+      "flag": "normal",
+      "range": [
+       27,
+       32
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "mchc",
+     "expected": {
+      "value": 33.2,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 33.2,
+      "flag": "normal",
+      "range": [
+       31.5,
+       34.5
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "wbc",
+     "expected": {
+      "value": 6300,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 6300,
+      "flag": "normal",
+      "range": [
+       4000,
+       10000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "neutrophils",
+     "expected": {
+      "value": 58,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 58,
+      "flag": "normal",
+      "range": [
+       40,
+       80
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "lymphocytes",
+     "expected": {
+      "value": 32,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 32,
+      "flag": "normal",
+      "range": [
+       20,
+       40
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "eosinophils",
+     "expected": {
+      "value": 3,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 3,
+      "flag": "normal",
+      "range": [
+       1,
+       6
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "monocytes",
+     "expected": {
+      "value": 6,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 6,
+      "flag": "normal",
+      "range": [
+       2,
+       10
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "basophils",
+     "expected": {
+      "value": 1,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 1,
+      "flag": "normal",
+      "range": [
+       0,
+       2
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    },
+    {
+     "param": "platelets",
+     "expected": {
+      "value": 265000,
+      "flag": "normal"
+     },
+     "got": {
+      "value": 265000,
+      "flag": "normal",
+      "range": [
+       150000,
+       410000
+      ],
+      "range_source": "report"
+     },
+     "value_ok": true,
+     "flag_ok": true
+    }
+   ],
+   "abnormalities": []
+  }
+ ]
+}

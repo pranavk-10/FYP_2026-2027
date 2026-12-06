@@ -72,10 +72,12 @@ UNIT NORMALIZATION:
 
 Hemoglobin:
 - Always return g/dL.
+- g/L -> divide by 10. Example: 132 g/L -> 13.2 g/dL
 
 RBC:
 - If the report says million/cumm, million/mm3, or million/µL,
   return million/µL.
+- x10^12/L and x10^6/µL are the same number: 4.6 x10^12/L -> 4.6 million/µL
 - Example:
   5 million/cumm -> 5 million/µL
 
@@ -83,6 +85,9 @@ WBC:
 - Always return /µL.
 - Example:
   5,100 cumm -> 5100 /µL
+- x10^3/µL, 10^3/uL, K/uL or thou/cumm -> multiply by 1000. Example: 18.5 x10^3/uL -> 18500 /µL
+- x10^9/L -> multiply by 1000. Example: 3.1 x10^9/L -> 3100 /µL
+- OCR may print the exponent as "x10°3", "x103" or "x10*3"; treat these as x10^3.
 
 Platelets:
 - Always return /µL.
@@ -90,9 +95,11 @@ Platelets:
   3.5 lakhs/cumm -> 350000 /µL
   3.5 lakh/cumm -> 350000 /µL
   350 x 10^3/µL -> 350000 /µL
+  42 x10^9/L -> 42000 /µL
 
 Hematocrit:
 - Always return %.
+- L/L -> multiply by 100. Example: 0.44 L/L -> 44 %
 
 MCV:
 - Always return fL.
@@ -101,7 +108,11 @@ MCH:
 - Always return pg.
 
 MCHC:
-- Always return %.
+- Always return %. g/dL is the same number. g/L -> divide by 10 (330 g/L -> 33.0 %).
+
+UNREADABLE VALUES:
+- If a result is missing or unreadable in its own row, return null for that parameter.
+- NEVER take a number from the reference range column as the result.
 
 Differential counts:
 - Neutrophils, lymphocytes, monocytes, eosinophils and basophils

@@ -1,6 +1,7 @@
 import Conclusion from './Conclusion';
 import TestResults from './TestResults';
 import Discussion from './Discussion';
+import DebateRecord from './DebateRecord';
 import { TESTS } from '../lib/tests';
 
 export default function Report({ results, previews, generatedAt }) {
@@ -24,6 +25,7 @@ export default function Report({ results, previews, generatedAt }) {
       </header>
 
       <Conclusion results={results} />
+      <DebateRecord verdict={results.final_verdict} />
       <TestResults results={results} previews={previews} />
       <Discussion transcript={results.debate_transcript || []} retrievedContext={results.retrieved_context || ''} />
 

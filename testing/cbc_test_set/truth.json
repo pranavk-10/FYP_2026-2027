@@ -1,0 +1,350 @@
+{
+ "a_iron_deficiency_F.pdf": {
+  "sex": "F",
+  "age": 34,
+  "values": {
+   "hemoglobin": {
+    "value": 8.9,
+    "flag": "low"
+   },
+   "wbc": {
+    "value": 7200,
+    "flag": "normal"
+   },
+   "neutrophils": {
+    "value": 62,
+    "flag": "normal"
+   },
+   "lymphocytes": {
+    "value": 30,
+    "flag": "normal"
+   },
+   "eosinophils": {
+    "value": 3,
+    "flag": "normal"
+   },
+   "monocytes": {
+    "value": 4,
+    "flag": "normal"
+   },
+   "basophils": {
+    "value": 1,
+    "flag": "normal"
+   },
+   "platelets": {
+    "value": 460000,
+    "flag": "high"
+   },
+   "rbc": {
+    "value": 4.1,
+    "flag": "normal"
+   },
+   "hematocrit": {
+    "value": 30,
+    "flag": "low"
+   },
+   "mcv": {
+    "value": 68,
+    "flag": "low"
+   },
+   "mch": {
+    "value": 21.7,
+    "flag": "low"
+   },
+   "mchc": {
+    "value": 29.7,
+    "flag": "low"
+   }
+  }
+ },
+ "b_bacterial_infection_M.png": {
+  "sex": "M",
+  "age": 52,
+  "values": {
+   "wbc": {
+    "value": 18500,
+    "flag": "high"
+   },
+   "neutrophils": {
+    "value": 88,
+    "flag": "high"
+   },
+   "lymphocytes": {
+    "value": 8,
+    "flag": "low"
+   },
+   "monocytes": {
+    "value": 3,
+    "flag": "normal"
+   },
+   "eosinophils": {
+    "value": 1,
+    "flag": "normal"
+   },
+   "basophils": {
+    "value": 0,
+    "flag": "normal"
+   },
+   "hemoglobin": {
+    "value": 14.2,
+    "flag": "normal"
+   },
+   "rbc": {
+    "value": 4.9,
+    "flag": "normal"
+   },
+   "hematocrit": {
+    "value": 43,
+    "flag": "normal"
+   },
+   "mcv": {
+    "value": 88,
+    "flag": "normal"
+   },
+   "mch": {
+    "value": 29,
+    "flag": "normal"
+   },
+   "mchc": {
+    "value": 33,
+    "flag": "normal"
+   },
+   "platelets": {
+    "value": 310000,
+    "flag": "normal"
+   }
+  }
+ },
+ "c_thrombocytopenia_SI_M.pdf": {
+  "sex": "M",
+  "age": 29,
+  "values": {
+   "hemoglobin": {
+    "value": 13.2,
+    "flag": "normal"
+   },
+   "wbc": {
+    "value": 3100,
+    "flag": "low"
+   },
+   "platelets": {
+    "value": 42000,
+    "flag": "low"
+   },
+   "rbc": {
+    "value": 4.6,
+    "flag": "normal"
+   },
+   "hematocrit": {
+    "value": 44,
+    "flag": "normal"
+   },
+   "mcv": {
+    "value": 87,
+    "flag": "normal"
+   },
+   "mch": {
+    "value": 28.7,
+    "flag": "normal"
+   },
+   "mchc": {
+    "value": 33.0,
+    "flag": "normal"
+   },
+   "neutrophils": {
+    "value": 45,
+    "flag": "normal"
+   },
+   "lymphocytes": {
+    "value": 42,
+    "flag": "high"
+   },
+   "monocytes": {
+    "value": 9,
+    "flag": "normal"
+   },
+   "eosinophils": {
+    "value": 3,
+    "flag": "normal"
+   },
+   "basophils": {
+    "value": 1,
+    "flag": "normal"
+   }
+  }
+ },
+ "d_macrocytic_photo_M.jpg": {
+  "sex": "M",
+  "age": 67,
+  "values": {
+   "hemoglobin": {
+    "value": 10.1,
+    "flag": "low"
+   },
+   "rbc": {
+    "value": 2.9,
+    "flag": "low"
+   },
+   "hematocrit": {
+    "value": 31.5,
+    "flag": "low"
+   },
+   "mcv": {
+    "value": 108.6,
+    "flag": "high"
+   },
+   "mch": {
+    "value": 34.8,
+    "flag": "high"
+   },
+   "mchc": {
+    "value": 32.1,
+    "flag": "normal"
+   },
+   "wbc": {
+    "value": 4100,
+    "flag": "normal"
+   },
+   "neutrophils": {
+    "value": 55,
+    "flag": "normal"
+   },
+   "lymphocytes": {
+    "value": 35,
+    "flag": "normal"
+   },
+   "eosinophils": {
+    "value": 2,
+    "flag": "normal"
+   },
+   "monocytes": {
+    "value": 7,
+    "flag": "normal"
+   },
+   "basophils": {
+    "value": 1,
+    "flag": "normal"
+   },
+   "platelets": {
+    "value": 130000,
+    "flag": "low"
+   }
+  }
+ },
+ "e_polycythemia_M.png": {
+  "sex": "M",
+  "age": 45,
+  "values": {
+   "hemoglobin": {
+    "value": 19.2,
+    "flag": "high"
+   },
+   "rbc": {
+    "value": 6.4,
+    "flag": "high"
+   },
+   "hematocrit": {
+    "value": 57,
+    "flag": "high"
+   },
+   "mcv": {
+    "value": 89,
+    "flag": "normal"
+   },
+   "mch": {
+    "value": 30,
+    "flag": "normal"
+   },
+   "mchc": {
+    "value": 33.7,
+    "flag": "normal"
+   },
+   "wbc": {
+    "value": 9800,
+    "flag": "normal"
+   },
+   "neutrophils": {
+    "value": 60,
+    "flag": "normal"
+   },
+   "lymphocytes": {
+    "value": 25,
+    "flag": "normal"
+   },
+   "eosinophils": {
+    "value": 9,
+    "flag": "high"
+   },
+   "monocytes": {
+    "value": 5,
+    "flag": "normal"
+   },
+   "basophils": {
+    "value": 1,
+    "flag": "normal"
+   },
+   "platelets": {
+    "value": 290000,
+    "flag": "normal"
+   }
+  }
+ },
+ "f_normal_F.jpg": {
+  "sex": "F",
+  "age": 26,
+  "values": {
+   "hemoglobin": {
+    "value": 13.1,
+    "flag": "normal"
+   },
+   "rbc": {
+    "value": 4.4,
+    "flag": "normal"
+   },
+   "hematocrit": {
+    "value": 39.5,
+    "flag": "normal"
+   },
+   "mcv": {
+    "value": 89.8,
+    "flag": "normal"
+   },
+   "mch": {
+    "value": 29.8,
+    "flag": "normal"
+   },
+   "mchc": {
+    "value": 33.2,
+    "flag": "normal"
+   },
+   "wbc": {
+    "value": 6300,
+    "flag": "normal"
+   },
+   "neutrophils": {
+    "value": 58,
+    "flag": "normal"
+   },
+   "lymphocytes": {
+    "value": 32,
+    "flag": "normal"
+   },
+   "eosinophils": {
+    "value": 3,
+    "flag": "normal"
+   },
+   "monocytes": {
+    "value": 6,
+    "flag": "normal"
+   },
+   "basophils": {
+    "value": 1,
+    "flag": "normal"
+   },
+   "platelets": {
+    "value": 265000,
+    "flag": "normal"
+   }
+  }
+ }
+}

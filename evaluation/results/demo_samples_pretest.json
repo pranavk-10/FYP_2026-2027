@@ -1,0 +1,189 @@
+[
+ {
+  "case": "Sample 2",
+  "run": 1,
+  "http": 200,
+  "seconds": 50,
+  "rounds": 1,
+  "cnn": {
+   "ecg": [
+    "Conduction Disturbance",
+    0.993,
+    false
+   ],
+   "xray": [
+    "No Finding (Normal)",
+    0.879,
+    null
+   ],
+   "dermoscopy": [
+    "Basal Cell Carcinoma",
+    0.935,
+    false
+   ]
+  },
+  "labs": [
+   "High WBC count (18500 /µL; ref 4000-11000) - leukocytosis (infection, inflammation or stress)",
+   "High Neutrophils (88 %; ref 40-80) - neutrophilia (bacterial infection, stress, steroids)",
+   "Low Lymphocytes (8 %; ref 20-40) - lymphopenia (acute stress, steroids, some infections)"
+  ],
+  "verdict": "Conduction Disturbance",
+  "confidence": 0.992,
+  "audit": "Both sides agree the ECG shows a conduction disturbance (99.2% strong evidence). This is the most urgent cardiac finding. Other findings are noted but do not alter primary urgency. Recommend detailed ECG interval analysis, echocardiography, and cardiac MRI if indicated.",
+  "secondary": [
+   "ECG: Ventricular Hypertrophy (33.4%) - consider echocardiographic assessment of LV mass",
+   "LABS: Leukocytosis with neutrophilia (high WBC) - repeat CBC and obtain blood cultures",
+   "DERMOSCOPY: Basal Cell Carcinoma (93.5%) - schedule dermatology biopsy",
+   "XRAY: No Finding (Normal) (87.9%) - no immediate follow-up unless symptoms persist"
+  ],
+  "citations": [
+   "ECG | StatPearls (Internet): Left Ventricular Hypertrophy. NCBI Bookshelf, section: Evaluation",
+   "ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1",
+   "SKIN | Michalak-Stoma A et al. Clin Cosmet Investig Dermatol 2021;14:733-746, p. 6",
+   "XRAY | StatPearls (Internet): Community-Acquired Pneumonia. NCBI Bookshelf, section: Evaluation",
+   "XRAY | StatPearls (Internet): Pneumothorax Overview. NCBI Bookshelf, section: Evaluation"
+  ],
+  "treatment_words": []
+ },
+ {
+  "case": "Sample 3",
+  "run": 1,
+  "http": 200,
+  "seconds": 28,
+  "rounds": 1,
+  "cnn": {
+   "ecg": [
+    "Ventricular Hypertrophy",
+    0.995,
+    false
+   ],
+   "xray": [
+    "No Finding (Normal)",
+    0.879,
+    null
+   ],
+   "dermoscopy": [
+    "Melanocytic Nevus",
+    0.934,
+    false
+   ]
+  },
+  "labs": [
+   "High Hemoglobin (19.2 g/dL; ref 13-17) - polycythemia or dehydration",
+   "High RBC count (6.4 million/µL; ref 4.5-5.5) - polycythemia or dehydration",
+   "High Hematocrit (57 %; ref 40-50) - polycythemia or dehydration",
+   "High Eosinophils (9 %; ref 1-6) - eosinophilia (allergy, parasitic infection)"
+  ],
+  "verdict": "Ventricular Hypertrophy",
+  "confidence": 0.9945,
+  "audit": "ECG model shows Ventricular Hypertrophy with 99.5% probability (normality 0.1%), a strong, urgent finding. ST/T changes (97.5%) and X‑ray normal (87.9%) support but do not alter primary urgency. Dermatology lesion is benign. No conflicting strong evidence; thus Ventricular Hypertrophy is final verdict. [System: confidence capped at the ECG model's calibrated probability for Ventricular Hypertrophy (0.99).]",
+  "secondary": [
+   "ECG: ST/T-wave changes (97.5%) - obtain echocardiography for confirmation.",
+   "XRAY: No acute cardiopulmonary finding (87.9%) - routine follow‑up if symptoms develop.",
+   "DERMOSCOPY: Melanocytic Nevus (93.4%) - dermatology review in 6‑12 months."
+  ],
+  "citations": [
+   "ECG | Rautaharju PM et al. AHA/ACCF/HRS ECG recommendations Part IV. Circulation 2009;119:e241-e250, p. 4",
+   "ECG | StatPearls (Internet): Left Ventricular Hypertrophy. NCBI Bookshelf, section: Evaluation",
+   "SKIN | Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):44",
+   "XRAY | StatPearls (Internet): Community-Acquired Pneumonia. NCBI Bookshelf, section: Evaluation",
+   "XRAY | StatPearls (Internet): Pneumothorax Overview. NCBI Bookshelf, section: Evaluation"
+  ],
+  "treatment_words": []
+ },
+ {
+  "case": "Sample 2",
+  "run": 2,
+  "http": 200,
+  "seconds": 27,
+  "rounds": 1,
+  "cnn": {
+   "ecg": [
+    "Conduction Disturbance",
+    0.993,
+    false
+   ],
+   "xray": [
+    "No Finding (Normal)",
+    0.879,
+    null
+   ],
+   "dermoscopy": [
+    "Basal Cell Carcinoma",
+    0.935,
+    false
+   ]
+  },
+  "labs": [
+   "High WBC count (18500 /µL; ref 4000-11000) - leukocytosis (infection, inflammation or stress)",
+   "High Neutrophils (88 %; ref 40-80) - neutrophilia (bacterial infection, stress, steroids)",
+   "Low Lymphocytes (8 %; ref 20-40) - lymphopenia (acute stress, steroids, some infections)"
+  ],
+  "verdict": "Conduction Disturbance",
+  "confidence": 0.99,
+  "audit": "ECG model shows Conduction Disturbance with 99.2% probability (strong evidence). No referral flag, making it the most urgent finding. Other findings are noted but do not alter primary urgency. Recommend cardiac telemetry/24‑hour Holter and electrophysiology consult to characterize the disturbance.",
+  "secondary": [
+   "ECG: Ventricular Hypertrophy (33.4%) - consider echocardiography",
+   "DERMOSCOPY: Basal Cell Carcinoma (93.5%) - schedule dermatology excision biopsy",
+   "XRAY: No Finding (87.9%) - repeat if respiratory symptoms develop"
+  ],
+  "citations": [
+   "ECG | StatPearls (Internet): Left Ventricular Hypertrophy. NCBI Bookshelf, section: Evaluation",
+   "ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1",
+   "SKIN | Michalak-Stoma A et al. Clin Cosmet Investig Dermatol 2021;14:733-746, p. 6",
+   "XRAY | StatPearls (Internet): Community-Acquired Pneumonia. NCBI Bookshelf, section: Evaluation",
+   "XRAY | StatPearls (Internet): Pneumothorax Overview. NCBI Bookshelf, section: Evaluation"
+  ],
+  "treatment_words": [
+   "excision",
+   "mohs"
+  ]
+ },
+ {
+  "case": "Sample 3",
+  "run": 2,
+  "http": 200,
+  "seconds": 27,
+  "rounds": 1,
+  "cnn": {
+   "ecg": [
+    "Ventricular Hypertrophy",
+    0.995,
+    false
+   ],
+   "xray": [
+    "No Finding (Normal)",
+    0.879,
+    null
+   ],
+   "dermoscopy": [
+    "Melanocytic Nevus",
+    0.934,
+    false
+   ]
+  },
+  "labs": [
+   "High Hemoglobin (19.2 g/dL; ref 13-17) - polycythemia or dehydration",
+   "High RBC count (6.4 million/µL; ref 4.5-5.5) - polycythemia or dehydration",
+   "High Hematocrit (57 %; ref 40-50) - polycythemia or dehydration",
+   "High Eosinophils (9 %; ref 1-6) - eosinophilia (allergy, parasitic infection)"
+  ],
+  "verdict": "Ventricular Hypertrophy",
+  "confidence": 0.9945,
+  "audit": "ECG model shows ventricular hypertrophy with 99.5% probability (strong evidence). No referral flag. This overrides lower‑probability MI (14.9%). ST/T changes are supportive but secondary. Hence primary diagnosis is Ventricular Hypertrophy. Secondary findings listed for further work‑up. [System: confidence capped at the ECG model's calibrated probability for Ventricular Hypertrophy (0.99).]",
+  "secondary": [
+   "ECG: ST/T-wave changes (97.5%) - recommend cardiology review / repeat ECG",
+   "LABS: Polycythemia (high Hb 19.2 g/dL, RBC 6.4, Hct 57%) - recommend serum erythropoietin and repeat CBC with plasma volume assessment",
+   "LABS: Eosinophilia (9%) - recommend allergy work‑up or stool ova/parasite exam",
+   "XRAY: No acute cardiopulmonary finding (87.9%) - recommend radiology verification if clinically indicated"
+  ],
+  "citations": [
+   "ECG | Rautaharju PM et al. AHA/ACCF/HRS ECG recommendations Part IV. Circulation 2009;119:e241-e250, p. 4",
+   "ECG | StatPearls (Internet): Left Ventricular Hypertrophy. NCBI Bookshelf, section: Evaluation",
+   "SKIN | Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):44",
+   "XRAY | StatPearls (Internet): Community-Acquired Pneumonia. NCBI Bookshelf, section: Evaluation",
+   "XRAY | StatPearls (Internet): Pneumothorax Overview. NCBI Bookshelf, section: Evaluation"
+  ],
+  "treatment_words": []
+ }
+]

@@ -10,7 +10,7 @@ import fitz
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "cbc-report-format.pdf"
-FRONTEND_COPY = HERE.parent / "frontend" / "public" / "samples" / "cbc-report-format.pdf"
+FRONTEND_COPY = HERE.parent / "frontend" / "public" / "samples" / "sample1" / "cbc-report-format.pdf"
 
 # (test, value, unit, reference range as printed, flag)
 ROWS = [

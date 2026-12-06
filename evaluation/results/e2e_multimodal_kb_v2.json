@@ -1,0 +1,2464 @@
+{
+  "status": "success",
+  "modalities_processed": [
+    "ecg",
+    "xray",
+    "dermoscopy",
+    "lab_values"
+  ],
+  "individual_cnn_predictions": {
+    "ecg": {
+      "modality": "ecg",
+      "input_type": "image",
+      "prediction": {
+        "primary_diagnosis": "Myocardial Infarction",
+        "raw_class": "MI",
+        "probability": 0.9948,
+        "calibrated_probability": 0.9784,
+        "normality_score": 0.0022,
+        "findings": [
+          {
+            "label": "Myocardial Infarction",
+            "raw_class": "MI",
+            "probability": 0.9948,
+            "calibrated_probability": 0.9784,
+            "threshold": 0.47,
+            "risk_tier": "detected"
+          },
+          {
+            "label": "Conduction Disturbance",
+            "raw_class": "CD",
+            "probability": 0.6844,
+            "calibrated_probability": 0.6367,
+            "threshold": 0.42,
+            "risk_tier": "detected"
+          },
+          {
+            "label": "Ventricular Hypertrophy",
+            "raw_class": "HYP",
+            "probability": 0.0888,
+            "calibrated_probability": 0.156,
+            "threshold": 0.27,
+            "risk_tier": "watchlist"
+          },
+          {
+            "label": "ST/T-wave Changes",
+            "raw_class": "STTC",
+            "probability": 0.0264,
+            "calibrated_probability": 0.0681,
+            "threshold": 0.37,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Normal ECG",
+            "raw_class": "NORM",
+            "probability": 0.0002,
+            "calibrated_probability": 0.0022,
+            "threshold": 0.48,
+            "risk_tier": "unlikely"
+          }
+        ],
+        "detected_conditions": [
+          "Myocardial Infarction",
+          "Conduction Disturbance"
+        ],
+        "watchlist_conditions": [
+          "Ventricular Hypertrophy"
+        ],
+        "abstain": false,
+        "abstain_reason": null,
+        "risk_summary": {
+          "detected_count": 2,
+          "watchlist_count": 1,
+          "unlikely_count": 1,
+          "overall_risk": "high"
+        }
+      },
+      "risk_tiers": {
+        "detected": [
+          {
+            "label": "Myocardial Infarction",
+            "raw_class": "MI",
+            "probability": 0.9948,
+            "calibrated_probability": 0.9784,
+            "threshold": 0.47,
+            "risk_tier": "detected"
+          },
+          {
+            "label": "Conduction Disturbance",
+            "raw_class": "CD",
+            "probability": 0.6844,
+            "calibrated_probability": 0.6367,
+            "threshold": 0.42,
+            "risk_tier": "detected"
+          }
+        ],
+        "watchlist": [
+          {
+            "label": "Ventricular Hypertrophy",
+            "raw_class": "HYP",
+            "probability": 0.0888,
+            "calibrated_probability": 0.156,
+            "threshold": 0.27,
+            "risk_tier": "watchlist"
+          }
+        ],
+        "unlikely": [
+          {
+            "label": "ST/T-wave Changes",
+            "raw_class": "STTC",
+            "probability": 0.0264,
+            "calibrated_probability": 0.0681,
+            "threshold": 0.37,
+            "risk_tier": "unlikely"
+          }
+        ]
+      },
+      "differential": [
+        {
+          "label": "Myocardial Infarction",
+          "raw_class": "MI",
+          "probability": 0.9948,
+          "calibrated_probability": 0.9784,
+          "threshold": 0.47,
+          "risk_tier": "detected"
+        },
+        {
+          "label": "Conduction Disturbance",
+          "raw_class": "CD",
+          "probability": 0.6844,
+          "calibrated_probability": 0.6367,
+          "threshold": 0.42,
+          "risk_tier": "detected"
+        },
+        {
+          "label": "Ventricular Hypertrophy",
+          "raw_class": "HYP",
+          "probability": 0.0888,
+          "calibrated_probability": 0.156,
+          "threshold": 0.27,
+          "risk_tier": "watchlist"
+        },
+        {
+          "label": "ST/T-wave Changes",
+          "raw_class": "STTC",
+          "probability": 0.0264,
+          "calibrated_probability": 0.0681,
+          "threshold": 0.37,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Normal ECG",
+          "raw_class": "NORM",
+          "probability": 0.0002,
+          "calibrated_probability": 0.0022,
+          "threshold": 0.48,
+          "risk_tier": "unlikely"
+        }
+      ],
+      "evidence": {
+        "positive_findings": [
+          "[DETECTED] Myocardial Infarction (97.8%): Whole-image pattern classified as myocardial infarction; the model cannot tell acute from old MI. Individual waves were not measured.",
+          "[DETECTED] Conduction Disturbance (63.7%): Whole-image pattern classified as conduction disturbance (type not determined by the model). Individual waves were not measured.",
+          "[WATCHLIST] Cannot rule out Ventricular Hypertrophy (15.6%): Whole-image pattern classified as ventricular hypertrophy. Individual waves were not measured."
+        ],
+        "negative_findings": [
+          "Normality score: 0.2% - abnormalities likely present.",
+          "ST/T-wave Changes unlikely (6.8%).",
+          "Model covers 5 PTB-XL diagnostic superclasses only and scores whole-image patterns; it does not measure individual waves or leads, assess rhythm (e.g. atrial fibrillation) or distinguish acute from old MI."
+        ]
+      },
+      "explainability": {
+        "method": "Grad-CAM",
+        "target_layer": "convnext_tiny.stages[3]",
+        "target_class": "MI",
+        "region_description": "Spatial attention over the 12-lead waveform rows of the printout."
+      },
+      "model_info": {
+        "version": "ecg-v3-convnext-tiny",
+        "classes": [
+          "NORM",
+          "MI",
+          "STTC",
+          "CD",
+          "HYP"
+        ],
+        "temperature": 1.3794,
+        "thresholds": {
+          "NORM": 0.48,
+          "MI": 0.47,
+          "STTC": 0.37,
+          "CD": 0.42,
+          "HYP": 0.27
+        },
+        "test_macro_auroc": {
+          "clean_A": 0.931,
+          "photo_B": 0.9173
+        },
+        "trained_on": "GenECG (PTB-XL images) folds 1-8, 2-stage clean->photo, best epoch on fold 9"
+      }
+    },
+    "xray": {
+      "modality": "xray",
+      "input_type": "image",
+      "prediction": {
+        "primary_diagnosis": "Cardiomegaly (Enlarged Heart)",
+        "raw_class": "Cardiomegaly",
+        "probability": 0.7198817729949951,
+        "calibrated_probability": 0.7198817729949951,
+        "normality_score": 0.2608514726161957,
+        "findings": [
+          {
+            "label": "Cardiomegaly (Enlarged Heart)",
+            "raw_class": "Cardiomegaly",
+            "probability": 0.7198817729949951,
+            "calibrated_probability": 0.7198817729949951,
+            "risk_tier": "detected"
+          },
+          {
+            "label": "Atelectasis (Lung Collapse)",
+            "raw_class": "Atelectasis",
+            "probability": 0.03027769923210144,
+            "calibrated_probability": 0.03027769923210144,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Infiltration",
+            "raw_class": "Infiltration",
+            "probability": 0.008409807458519936,
+            "calibrated_probability": 0.008409807458519936,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pleural Thickening",
+            "raw_class": "Pleural_Thickening",
+            "probability": 0.008151835761964321,
+            "calibrated_probability": 0.008151835761964321,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Lung Consolidation",
+            "raw_class": "Consolidation",
+            "probability": 0.0048918342217803,
+            "calibrated_probability": 0.0048918342217803,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Fibrosis",
+            "raw_class": "Fibrosis",
+            "probability": 0.004057646729052067,
+            "calibrated_probability": 0.004057646729052067,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Nodule",
+            "raw_class": "Nodule",
+            "probability": 0.003717342158779502,
+            "calibrated_probability": 0.003717342158779502,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Emphysema",
+            "raw_class": "Emphysema",
+            "probability": 0.0025758619885891676,
+            "calibrated_probability": 0.0025758619885891676,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pleural Effusion",
+            "raw_class": "Effusion",
+            "probability": 0.002407870488241315,
+            "calibrated_probability": 0.002407870488241315,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Lung Mass",
+            "raw_class": "Mass",
+            "probability": 0.0016277300892397761,
+            "calibrated_probability": 0.0016277300892397761,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pneumothorax (Collapsed Lung)",
+            "raw_class": "Pneumothorax",
+            "probability": 0.0014965678565204144,
+            "calibrated_probability": 0.0014965678565204144,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pneumonia",
+            "raw_class": "Pneumonia",
+            "probability": 0.0006515957647934556,
+            "calibrated_probability": 0.0006515957647934556,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Diaphragmatic Hernia",
+            "raw_class": "Hernia",
+            "probability": 0.0006377547979354858,
+            "calibrated_probability": 0.0006377547979354858,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Aortic Calcification",
+            "raw_class": "Calcification of the Aorta",
+            "probability": 0.0004990740562789142,
+            "calibrated_probability": 0.0004990740562789142,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Edema",
+            "raw_class": "Edema",
+            "probability": 0.0004470464482437819,
+            "calibrated_probability": 0.0004470464482437819,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Tortuous Aorta",
+            "raw_class": "Tortuous Aorta",
+            "probability": 0.00041434195009060204,
+            "calibrated_probability": 0.00041434195009060204,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Subcutaneous Emphysema",
+            "raw_class": "Subcutaneous Emphysema",
+            "probability": 0.00019800514564849436,
+            "calibrated_probability": 0.00019800514564849436,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pneumoperitoneum",
+            "raw_class": "Pneumoperitoneum",
+            "probability": 0.0001558218355057761,
+            "calibrated_probability": 0.0001558218355057761,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pneumomediastinum",
+            "raw_class": "Pneumomediastinum",
+            "probability": 6.917280552443117e-05,
+            "calibrated_probability": 6.917280552443117e-05,
+            "risk_tier": "unlikely"
+          }
+        ],
+        "detected_conditions": [
+          "Cardiomegaly (Enlarged Heart)"
+        ],
+        "watchlist_conditions": [],
+        "risk_summary": {
+          "detected_count": 1,
+          "watchlist_count": 0,
+          "unlikely_count": 18,
+          "overall_risk": "high"
+        }
+      },
+      "risk_tiers": {
+        "detected": [
+          {
+            "label": "Cardiomegaly (Enlarged Heart)",
+            "raw_class": "Cardiomegaly",
+            "probability": 0.7198817729949951,
+            "calibrated_probability": 0.7198817729949951,
+            "risk_tier": "detected"
+          }
+        ],
+        "watchlist": [],
+        "unlikely": [
+          {
+            "label": "Atelectasis (Lung Collapse)",
+            "raw_class": "Atelectasis",
+            "probability": 0.03027769923210144,
+            "calibrated_probability": 0.03027769923210144,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Infiltration",
+            "raw_class": "Infiltration",
+            "probability": 0.008409807458519936,
+            "calibrated_probability": 0.008409807458519936,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pleural Thickening",
+            "raw_class": "Pleural_Thickening",
+            "probability": 0.008151835761964321,
+            "calibrated_probability": 0.008151835761964321,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Lung Consolidation",
+            "raw_class": "Consolidation",
+            "probability": 0.0048918342217803,
+            "calibrated_probability": 0.0048918342217803,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Fibrosis",
+            "raw_class": "Fibrosis",
+            "probability": 0.004057646729052067,
+            "calibrated_probability": 0.004057646729052067,
+            "risk_tier": "unlikely"
+          }
+        ]
+      },
+      "differential": [
+        {
+          "label": "Cardiomegaly (Enlarged Heart)",
+          "raw_class": "Cardiomegaly",
+          "probability": 0.7198817729949951,
+          "calibrated_probability": 0.7198817729949951,
+          "risk_tier": "detected"
+        },
+        {
+          "label": "Atelectasis (Lung Collapse)",
+          "raw_class": "Atelectasis",
+          "probability": 0.03027769923210144,
+          "calibrated_probability": 0.03027769923210144,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pulmonary Infiltration",
+          "raw_class": "Infiltration",
+          "probability": 0.008409807458519936,
+          "calibrated_probability": 0.008409807458519936,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pleural Thickening",
+          "raw_class": "Pleural_Thickening",
+          "probability": 0.008151835761964321,
+          "calibrated_probability": 0.008151835761964321,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Lung Consolidation",
+          "raw_class": "Consolidation",
+          "probability": 0.0048918342217803,
+          "calibrated_probability": 0.0048918342217803,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pulmonary Fibrosis",
+          "raw_class": "Fibrosis",
+          "probability": 0.004057646729052067,
+          "calibrated_probability": 0.004057646729052067,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pulmonary Nodule",
+          "raw_class": "Nodule",
+          "probability": 0.003717342158779502,
+          "calibrated_probability": 0.003717342158779502,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Emphysema",
+          "raw_class": "Emphysema",
+          "probability": 0.0025758619885891676,
+          "calibrated_probability": 0.0025758619885891676,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pleural Effusion",
+          "raw_class": "Effusion",
+          "probability": 0.002407870488241315,
+          "calibrated_probability": 0.002407870488241315,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Lung Mass",
+          "raw_class": "Mass",
+          "probability": 0.0016277300892397761,
+          "calibrated_probability": 0.0016277300892397761,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pneumothorax (Collapsed Lung)",
+          "raw_class": "Pneumothorax",
+          "probability": 0.0014965678565204144,
+          "calibrated_probability": 0.0014965678565204144,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pneumonia",
+          "raw_class": "Pneumonia",
+          "probability": 0.0006515957647934556,
+          "calibrated_probability": 0.0006515957647934556,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Diaphragmatic Hernia",
+          "raw_class": "Hernia",
+          "probability": 0.0006377547979354858,
+          "calibrated_probability": 0.0006377547979354858,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Aortic Calcification",
+          "raw_class": "Calcification of the Aorta",
+          "probability": 0.0004990740562789142,
+          "calibrated_probability": 0.0004990740562789142,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pulmonary Edema",
+          "raw_class": "Edema",
+          "probability": 0.0004470464482437819,
+          "calibrated_probability": 0.0004470464482437819,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Tortuous Aorta",
+          "raw_class": "Tortuous Aorta",
+          "probability": 0.00041434195009060204,
+          "calibrated_probability": 0.00041434195009060204,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Subcutaneous Emphysema",
+          "raw_class": "Subcutaneous Emphysema",
+          "probability": 0.00019800514564849436,
+          "calibrated_probability": 0.00019800514564849436,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pneumoperitoneum",
+          "raw_class": "Pneumoperitoneum",
+          "probability": 0.0001558218355057761,
+          "calibrated_probability": 0.0001558218355057761,
+          "risk_tier": "unlikely"
+        },
+        {
+          "label": "Pneumomediastinum",
+          "raw_class": "Pneumomediastinum",
+          "probability": 6.917280552443117e-05,
+          "calibrated_probability": 6.917280552443117e-05,
+          "risk_tier": "unlikely"
+        }
+      ],
+      "evidence": {
+        "positive_findings": [
+          "[DETECTED] Enlarged cardiac silhouette exceeding normal cardiothoracic ratio on PA view."
+        ],
+        "negative_findings": [
+          "Normality score: 26.1% — borderline, clinical correlation advised."
+        ]
+      },
+      "explainability": {
+        "method": "Grad-CAM",
+        "target_layer": "densenet121.conv5_block16_concat",
+        "region_description": "Spatial attention heatmap over chest radiograph regions of interest."
+      }
+    },
+    "dermoscopy": {
+      "modality": "dermoscopy",
+      "input_type": "image",
+      "prediction": {
+        "primary_diagnosis": "Melanocytic Nevus",
+        "raw_class": "nv",
+        "probability": 0.9997,
+        "calibrated_probability": 0.9866,
+        "malignancy_score": 0.0041,
+        "findings": [
+          {
+            "label": "Melanocytic Nevus",
+            "raw_class": "nv",
+            "probability": 0.9997,
+            "calibrated_probability": 0.9866,
+            "threshold": 0.11,
+            "watch_threshold": 0.11,
+            "risk_tier": "detected",
+            "malignant": false
+          },
+          {
+            "label": "Benign Keratosis-like Lesion",
+            "raw_class": "bkl",
+            "probability": 0.0001,
+            "calibrated_probability": 0.004,
+            "threshold": 0.53,
+            "watch_threshold": 0.265,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Dermatofibroma",
+            "raw_class": "df",
+            "probability": 0.0001,
+            "calibrated_probability": 0.0038,
+            "threshold": 0.32,
+            "watch_threshold": 0.16,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Melanoma",
+            "raw_class": "mel",
+            "probability": 0.0001,
+            "calibrated_probability": 0.003,
+            "threshold": 0.55,
+            "watch_threshold": 0.1915,
+            "risk_tier": "unlikely",
+            "malignant": true
+          },
+          {
+            "label": "Vascular Lesion",
+            "raw_class": "vasc",
+            "probability": 0.0,
+            "calibrated_probability": 0.0016,
+            "threshold": 0.81,
+            "watch_threshold": 0.405,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Basal Cell Carcinoma",
+            "raw_class": "bcc",
+            "probability": 0.0,
+            "calibrated_probability": 0.0006,
+            "threshold": 0.4,
+            "watch_threshold": 0.1506,
+            "risk_tier": "unlikely",
+            "malignant": true
+          },
+          {
+            "label": "Actinic Keratosis / Intraepithelial Carcinoma",
+            "raw_class": "akiec",
+            "probability": 0.0,
+            "calibrated_probability": 0.0005,
+            "threshold": 0.36,
+            "watch_threshold": 0.0134,
+            "risk_tier": "unlikely",
+            "malignant": true
+          }
+        ],
+        "detected_conditions": [
+          "Melanocytic Nevus"
+        ],
+        "watchlist_conditions": [],
+        "abstain": false,
+        "abstain_reason": null,
+        "risk_summary": {
+          "detected_count": 1,
+          "watchlist_count": 0,
+          "unlikely_count": 6,
+          "overall_risk": "low"
+        }
+      },
+      "risk_tiers": {
+        "detected": [
+          {
+            "label": "Melanocytic Nevus",
+            "raw_class": "nv",
+            "probability": 0.9997,
+            "calibrated_probability": 0.9866,
+            "threshold": 0.11,
+            "watch_threshold": 0.11,
+            "risk_tier": "detected",
+            "malignant": false
+          }
+        ],
+        "watchlist": [],
+        "unlikely": [
+          {
+            "label": "Benign Keratosis-like Lesion",
+            "raw_class": "bkl",
+            "probability": 0.0001,
+            "calibrated_probability": 0.004,
+            "threshold": 0.53,
+            "watch_threshold": 0.265,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Dermatofibroma",
+            "raw_class": "df",
+            "probability": 0.0001,
+            "calibrated_probability": 0.0038,
+            "threshold": 0.32,
+            "watch_threshold": 0.16,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Melanoma",
+            "raw_class": "mel",
+            "probability": 0.0001,
+            "calibrated_probability": 0.003,
+            "threshold": 0.55,
+            "watch_threshold": 0.1915,
+            "risk_tier": "unlikely",
+            "malignant": true
+          },
+          {
+            "label": "Vascular Lesion",
+            "raw_class": "vasc",
+            "probability": 0.0,
+            "calibrated_probability": 0.0016,
+            "threshold": 0.81,
+            "watch_threshold": 0.405,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Basal Cell Carcinoma",
+            "raw_class": "bcc",
+            "probability": 0.0,
+            "calibrated_probability": 0.0006,
+            "threshold": 0.4,
+            "watch_threshold": 0.1506,
+            "risk_tier": "unlikely",
+            "malignant": true
+          },
+          {
+            "label": "Actinic Keratosis / Intraepithelial Carcinoma",
+            "raw_class": "akiec",
+            "probability": 0.0,
+            "calibrated_probability": 0.0005,
+            "threshold": 0.36,
+            "watch_threshold": 0.0134,
+            "risk_tier": "unlikely",
+            "malignant": true
+          }
+        ]
+      },
+      "differential": [
+        {
+          "label": "Melanocytic Nevus",
+          "raw_class": "nv",
+          "probability": 0.9997,
+          "calibrated_probability": 0.9866,
+          "threshold": 0.11,
+          "watch_threshold": 0.11,
+          "risk_tier": "detected",
+          "malignant": false
+        },
+        {
+          "label": "Benign Keratosis-like Lesion",
+          "raw_class": "bkl",
+          "probability": 0.0001,
+          "calibrated_probability": 0.004,
+          "threshold": 0.53,
+          "watch_threshold": 0.265,
+          "risk_tier": "unlikely",
+          "malignant": false
+        },
+        {
+          "label": "Dermatofibroma",
+          "raw_class": "df",
+          "probability": 0.0001,
+          "calibrated_probability": 0.0038,
+          "threshold": 0.32,
+          "watch_threshold": 0.16,
+          "risk_tier": "unlikely",
+          "malignant": false
+        },
+        {
+          "label": "Melanoma",
+          "raw_class": "mel",
+          "probability": 0.0001,
+          "calibrated_probability": 0.003,
+          "threshold": 0.55,
+          "watch_threshold": 0.1915,
+          "risk_tier": "unlikely",
+          "malignant": true
+        },
+        {
+          "label": "Vascular Lesion",
+          "raw_class": "vasc",
+          "probability": 0.0,
+          "calibrated_probability": 0.0016,
+          "threshold": 0.81,
+          "watch_threshold": 0.405,
+          "risk_tier": "unlikely",
+          "malignant": false
+        },
+        {
+          "label": "Basal Cell Carcinoma",
+          "raw_class": "bcc",
+          "probability": 0.0,
+          "calibrated_probability": 0.0006,
+          "threshold": 0.4,
+          "watch_threshold": 0.1506,
+          "risk_tier": "unlikely",
+          "malignant": true
+        },
+        {
+          "label": "Actinic Keratosis / Intraepithelial Carcinoma",
+          "raw_class": "akiec",
+          "probability": 0.0,
+          "calibrated_probability": 0.0005,
+          "threshold": 0.36,
+          "watch_threshold": 0.0134,
+          "risk_tier": "unlikely",
+          "malignant": true
+        }
+      ],
+      "evidence": {
+        "positive_findings": [
+          "[DETECTED] Melanocytic Nevus (98.7%): Whole-image pattern classified as a melanocytic nevus."
+        ],
+        "negative_findings": [
+          "Malignancy score (melanoma + BCC + AKIEC): 0.4%.",
+          "Benign Keratosis-like Lesion unlikely (0.4%).",
+          "Dermatofibroma unlikely (0.4%).",
+          "Melanoma unlikely (0.3%).",
+          "Vascular Lesion unlikely (0.2%).",
+          "Basal Cell Carcinoma unlikely (0.1%).",
+          "Actinic Keratosis / Intraepithelial Carcinoma unlikely (0.1%).",
+          "Model covers 7 HAM10000 dermoscopy classes only and scores the whole image; it does not assess dermoscopic structures (network, globules, borders), lesion evolution or history, and is not validated on non-dermoscopic phone photos."
+        ]
+      },
+      "explainability": {
+        "method": "Grad-CAM",
+        "target_layer": "resnet18.layer4",
+        "target_class": "nv",
+        "region_description": "Spatial attention over the dermoscopy image."
+      },
+      "model_info": {
+        "version": "skin-v2-resnet18",
+        "classes": [
+          "akiec",
+          "bcc",
+          "bkl",
+          "df",
+          "mel",
+          "nv",
+          "vasc"
+        ],
+        "temperature": 1.6906,
+        "thresholds": {
+          "akiec": 0.36,
+          "bcc": 0.4,
+          "bkl": 0.53,
+          "df": 0.32,
+          "mel": 0.55,
+          "nv": 0.11,
+          "vasc": 0.81
+        },
+        "watch_thresholds": {
+          "akiec": 0.0134,
+          "bcc": 0.1506,
+          "bkl": 0.265,
+          "df": 0.16,
+          "mel": 0.1915,
+          "nv": 0.11,
+          "vasc": 0.405
+        },
+        "test_metrics": {
+          "accuracy": 0.781563126252505,
+          "macro_f1": 0.6781992788068794,
+          "macro_auroc": 0.9456578738180555,
+          "balanced_accuracy": 0.6804846149229814
+        },
+        "trained_on": "HAM10000 lesion-level split (train 7019, val 1499, test 1497), best epoch 14 on validation macro-F1"
+      }
+    },
+    "lab_values": {
+      "patient": {
+        "name": "Sample Patient",
+        "age": 27,
+        "gender": "M"
+      },
+      "cbc": {
+        "hemoglobin": {
+          "value": 15,
+          "unit": "g/dL",
+          "reference_low": 13,
+          "reference_high": 17
+        },
+        "rbc": {
+          "value": 5,
+          "unit": "million/µL",
+          "reference_low": 4.5,
+          "reference_high": 5.5
+        },
+        "wbc": {
+          "value": 5100,
+          "unit": "/µL",
+          "reference_low": 4800,
+          "reference_high": 10800
+        },
+        "platelets": {
+          "value": 350000,
+          "unit": "/µL",
+          "reference_low": 150000,
+          "reference_high": 410000
+        },
+        "hematocrit": {
+          "value": 42,
+          "unit": "%",
+          "reference_low": 40,
+          "reference_high": 50
+        },
+        "mcv": {
+          "value": 84,
+          "unit": "fL",
+          "reference_low": 83,
+          "reference_high": 101
+        },
+        "mch": {
+          "value": 30,
+          "unit": "pg",
+          "reference_low": 27,
+          "reference_high": 32
+        },
+        "mchc": {
+          "value": 35.7,
+          "unit": "%",
+          "reference_low": 31.5,
+          "reference_high": 34.5
+        },
+        "neutrophils": {
+          "value": 79,
+          "unit": "%",
+          "reference_low": 40,
+          "reference_high": 80
+        },
+        "lymphocytes": {
+          "value": 18,
+          "unit": "%",
+          "reference_low": 20,
+          "reference_high": 40
+        },
+        "monocytes": {
+          "value": 1,
+          "unit": "%",
+          "reference_low": 2,
+          "reference_high": 10
+        },
+        "eosinophils": {
+          "value": 1,
+          "unit": "%",
+          "reference_low": 1,
+          "reference_high": 6
+        },
+        "basophils": {
+          "value": 1,
+          "unit": "%",
+          "reference_low": 0,
+          "reference_high": 2
+        }
+      },
+      "flags": {
+        "hemoglobin": {
+          "value": 15,
+          "unit": "g/dL",
+          "flag": "normal",
+          "reference_low": 13,
+          "reference_high": 17,
+          "range_source": "report"
+        },
+        "rbc": {
+          "value": 5,
+          "unit": "million/µL",
+          "flag": "normal",
+          "reference_low": 4.5,
+          "reference_high": 5.5,
+          "range_source": "report"
+        },
+        "hematocrit": {
+          "value": 42,
+          "unit": "%",
+          "flag": "normal",
+          "reference_low": 40,
+          "reference_high": 50,
+          "range_source": "report"
+        },
+        "wbc": {
+          "value": 5100,
+          "unit": "/µL",
+          "flag": "normal",
+          "reference_low": 4800,
+          "reference_high": 10800,
+          "range_source": "report"
+        },
+        "platelets": {
+          "value": 350000,
+          "unit": "/µL",
+          "flag": "normal",
+          "reference_low": 150000,
+          "reference_high": 410000,
+          "range_source": "report"
+        },
+        "mcv": {
+          "value": 84,
+          "unit": "fL",
+          "flag": "normal",
+          "reference_low": 83,
+          "reference_high": 101,
+          "range_source": "report"
+        },
+        "mch": {
+          "value": 30,
+          "unit": "pg",
+          "flag": "normal",
+          "reference_low": 27,
+          "reference_high": 32,
+          "range_source": "report"
+        },
+        "mchc": {
+          "value": 35.7,
+          "unit": "%",
+          "flag": "high",
+          "reference_low": 31.5,
+          "reference_high": 34.5,
+          "range_source": "report"
+        },
+        "neutrophils": {
+          "value": 79,
+          "unit": "%",
+          "flag": "normal",
+          "reference_low": 40,
+          "reference_high": 80,
+          "range_source": "report"
+        },
+        "lymphocytes": {
+          "value": 18,
+          "unit": "%",
+          "flag": "low",
+          "reference_low": 20,
+          "reference_high": 40,
+          "range_source": "report"
+        },
+        "monocytes": {
+          "value": 1,
+          "unit": "%",
+          "flag": "low",
+          "reference_low": 2,
+          "reference_high": 10,
+          "range_source": "report"
+        },
+        "eosinophils": {
+          "value": 1,
+          "unit": "%",
+          "flag": "normal",
+          "reference_low": 1,
+          "reference_high": 6,
+          "range_source": "report"
+        },
+        "basophils": {
+          "value": 1,
+          "unit": "%",
+          "flag": "normal",
+          "reference_low": 0,
+          "reference_high": 2,
+          "range_source": "report"
+        }
+      },
+      "hemoglobin": {
+        "value": 15,
+        "unit": "g/dL",
+        "flag": "normal"
+      },
+      "wbc_count": {
+        "value": 5100,
+        "unit": "/µL",
+        "flag": "normal"
+      },
+      "platelets": {
+        "value": 350000,
+        "unit": "/µL",
+        "flag": "normal"
+      },
+      "other_abnormalities": [
+        "High MCHC (35.7 %; ref 31.5-34.5) - possible spherocytosis or sample artefact",
+        "Low Lymphocytes (18 %; ref 20-40) - lymphopenia (acute stress, steroids, some infections)",
+        "Low Monocytes (1 %; ref 2-10) - monocytopenia (rarely significant alone)"
+      ],
+      "range_note": null,
+      "raw_ocr_text_preview": "DEMO DIAGNOSTICS LABORATORY\nSYNTHETIC SAMPLE REPORT - generated for software testing, not a real patient or laboratory\nPatient name: Sample Patient Reg. no.: TEST-0001\nAge / Sex: 27 YRS / M Reported on: 01/12/2026\nHAEMATOLOGY - COMPLETE BLOOD COUNT (CBC)\nTEST FLAG VALUE UNIT REFERENCE\nHEMOGLOBIN 15 ..."
+    }
+  },
+  "combined_input": {
+    "modality": "multimodal",
+    "input_type": "combined",
+    "modalities": {
+      "ecg": {
+        "modality": "ecg",
+        "input_type": "image",
+        "prediction": {
+          "primary_diagnosis": "Myocardial Infarction",
+          "raw_class": "MI",
+          "probability": 0.9948,
+          "calibrated_probability": 0.9784,
+          "normality_score": 0.0022,
+          "findings": [
+            {
+              "label": "Myocardial Infarction",
+              "raw_class": "MI",
+              "probability": 0.9948,
+              "calibrated_probability": 0.9784,
+              "threshold": 0.47,
+              "risk_tier": "detected"
+            },
+            {
+              "label": "Conduction Disturbance",
+              "raw_class": "CD",
+              "probability": 0.6844,
+              "calibrated_probability": 0.6367,
+              "threshold": 0.42,
+              "risk_tier": "detected"
+            },
+            {
+              "label": "Ventricular Hypertrophy",
+              "raw_class": "HYP",
+              "probability": 0.0888,
+              "calibrated_probability": 0.156,
+              "threshold": 0.27,
+              "risk_tier": "watchlist"
+            },
+            {
+              "label": "ST/T-wave Changes",
+              "raw_class": "STTC",
+              "probability": 0.0264,
+              "calibrated_probability": 0.0681,
+              "threshold": 0.37,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Normal ECG",
+              "raw_class": "NORM",
+              "probability": 0.0002,
+              "calibrated_probability": 0.0022,
+              "threshold": 0.48,
+              "risk_tier": "unlikely"
+            }
+          ],
+          "detected_conditions": [
+            "Myocardial Infarction",
+            "Conduction Disturbance"
+          ],
+          "watchlist_conditions": [
+            "Ventricular Hypertrophy"
+          ],
+          "abstain": false,
+          "abstain_reason": null,
+          "risk_summary": {
+            "detected_count": 2,
+            "watchlist_count": 1,
+            "unlikely_count": 1,
+            "overall_risk": "high"
+          }
+        },
+        "risk_tiers": {
+          "detected": [
+            {
+              "label": "Myocardial Infarction",
+              "raw_class": "MI",
+              "probability": 0.9948,
+              "calibrated_probability": 0.9784,
+              "threshold": 0.47,
+              "risk_tier": "detected"
+            },
+            {
+              "label": "Conduction Disturbance",
+              "raw_class": "CD",
+              "probability": 0.6844,
+              "calibrated_probability": 0.6367,
+              "threshold": 0.42,
+              "risk_tier": "detected"
+            }
+          ],
+          "watchlist": [
+            {
+              "label": "Ventricular Hypertrophy",
+              "raw_class": "HYP",
+              "probability": 0.0888,
+              "calibrated_probability": 0.156,
+              "threshold": 0.27,
+              "risk_tier": "watchlist"
+            }
+          ],
+          "unlikely": [
+            {
+              "label": "ST/T-wave Changes",
+              "raw_class": "STTC",
+              "probability": 0.0264,
+              "calibrated_probability": 0.0681,
+              "threshold": 0.37,
+              "risk_tier": "unlikely"
+            }
+          ]
+        },
+        "differential": [
+          {
+            "label": "Myocardial Infarction",
+            "raw_class": "MI",
+            "probability": 0.9948,
+            "calibrated_probability": 0.9784,
+            "threshold": 0.47,
+            "risk_tier": "detected"
+          },
+          {
+            "label": "Conduction Disturbance",
+            "raw_class": "CD",
+            "probability": 0.6844,
+            "calibrated_probability": 0.6367,
+            "threshold": 0.42,
+            "risk_tier": "detected"
+          },
+          {
+            "label": "Ventricular Hypertrophy",
+            "raw_class": "HYP",
+            "probability": 0.0888,
+            "calibrated_probability": 0.156,
+            "threshold": 0.27,
+            "risk_tier": "watchlist"
+          },
+          {
+            "label": "ST/T-wave Changes",
+            "raw_class": "STTC",
+            "probability": 0.0264,
+            "calibrated_probability": 0.0681,
+            "threshold": 0.37,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Normal ECG",
+            "raw_class": "NORM",
+            "probability": 0.0002,
+            "calibrated_probability": 0.0022,
+            "threshold": 0.48,
+            "risk_tier": "unlikely"
+          }
+        ],
+        "evidence": {
+          "positive_findings": [
+            "[DETECTED] Myocardial Infarction (97.8%): Whole-image pattern classified as myocardial infarction; the model cannot tell acute from old MI. Individual waves were not measured.",
+            "[DETECTED] Conduction Disturbance (63.7%): Whole-image pattern classified as conduction disturbance (type not determined by the model). Individual waves were not measured.",
+            "[WATCHLIST] Cannot rule out Ventricular Hypertrophy (15.6%): Whole-image pattern classified as ventricular hypertrophy. Individual waves were not measured."
+          ],
+          "negative_findings": [
+            "Normality score: 0.2% - abnormalities likely present.",
+            "ST/T-wave Changes unlikely (6.8%).",
+            "Model covers 5 PTB-XL diagnostic superclasses only and scores whole-image patterns; it does not measure individual waves or leads, assess rhythm (e.g. atrial fibrillation) or distinguish acute from old MI."
+          ]
+        },
+        "explainability": {
+          "method": "Grad-CAM",
+          "target_layer": "convnext_tiny.stages[3]",
+          "target_class": "MI",
+          "region_description": "Spatial attention over the 12-lead waveform rows of the printout."
+        },
+        "model_info": {
+          "version": "ecg-v3-convnext-tiny",
+          "classes": [
+            "NORM",
+            "MI",
+            "STTC",
+            "CD",
+            "HYP"
+          ],
+          "temperature": 1.3794,
+          "thresholds": {
+            "NORM": 0.48,
+            "MI": 0.47,
+            "STTC": 0.37,
+            "CD": 0.42,
+            "HYP": 0.27
+          },
+          "test_macro_auroc": {
+            "clean_A": 0.931,
+            "photo_B": 0.9173
+          },
+          "trained_on": "GenECG (PTB-XL images) folds 1-8, 2-stage clean->photo, best epoch on fold 9"
+        }
+      },
+      "xray": {
+        "modality": "xray",
+        "input_type": "image",
+        "prediction": {
+          "primary_diagnosis": "Cardiomegaly (Enlarged Heart)",
+          "raw_class": "Cardiomegaly",
+          "probability": 0.7198817729949951,
+          "calibrated_probability": 0.7198817729949951,
+          "normality_score": 0.2608514726161957,
+          "findings": [
+            {
+              "label": "Cardiomegaly (Enlarged Heart)",
+              "raw_class": "Cardiomegaly",
+              "probability": 0.7198817729949951,
+              "calibrated_probability": 0.7198817729949951,
+              "risk_tier": "detected"
+            },
+            {
+              "label": "Atelectasis (Lung Collapse)",
+              "raw_class": "Atelectasis",
+              "probability": 0.03027769923210144,
+              "calibrated_probability": 0.03027769923210144,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pulmonary Infiltration",
+              "raw_class": "Infiltration",
+              "probability": 0.008409807458519936,
+              "calibrated_probability": 0.008409807458519936,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pleural Thickening",
+              "raw_class": "Pleural_Thickening",
+              "probability": 0.008151835761964321,
+              "calibrated_probability": 0.008151835761964321,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Lung Consolidation",
+              "raw_class": "Consolidation",
+              "probability": 0.0048918342217803,
+              "calibrated_probability": 0.0048918342217803,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pulmonary Fibrosis",
+              "raw_class": "Fibrosis",
+              "probability": 0.004057646729052067,
+              "calibrated_probability": 0.004057646729052067,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pulmonary Nodule",
+              "raw_class": "Nodule",
+              "probability": 0.003717342158779502,
+              "calibrated_probability": 0.003717342158779502,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Emphysema",
+              "raw_class": "Emphysema",
+              "probability": 0.0025758619885891676,
+              "calibrated_probability": 0.0025758619885891676,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pleural Effusion",
+              "raw_class": "Effusion",
+              "probability": 0.002407870488241315,
+              "calibrated_probability": 0.002407870488241315,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Lung Mass",
+              "raw_class": "Mass",
+              "probability": 0.0016277300892397761,
+              "calibrated_probability": 0.0016277300892397761,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pneumothorax (Collapsed Lung)",
+              "raw_class": "Pneumothorax",
+              "probability": 0.0014965678565204144,
+              "calibrated_probability": 0.0014965678565204144,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pneumonia",
+              "raw_class": "Pneumonia",
+              "probability": 0.0006515957647934556,
+              "calibrated_probability": 0.0006515957647934556,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Diaphragmatic Hernia",
+              "raw_class": "Hernia",
+              "probability": 0.0006377547979354858,
+              "calibrated_probability": 0.0006377547979354858,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Aortic Calcification",
+              "raw_class": "Calcification of the Aorta",
+              "probability": 0.0004990740562789142,
+              "calibrated_probability": 0.0004990740562789142,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pulmonary Edema",
+              "raw_class": "Edema",
+              "probability": 0.0004470464482437819,
+              "calibrated_probability": 0.0004470464482437819,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Tortuous Aorta",
+              "raw_class": "Tortuous Aorta",
+              "probability": 0.00041434195009060204,
+              "calibrated_probability": 0.00041434195009060204,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Subcutaneous Emphysema",
+              "raw_class": "Subcutaneous Emphysema",
+              "probability": 0.00019800514564849436,
+              "calibrated_probability": 0.00019800514564849436,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pneumoperitoneum",
+              "raw_class": "Pneumoperitoneum",
+              "probability": 0.0001558218355057761,
+              "calibrated_probability": 0.0001558218355057761,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pneumomediastinum",
+              "raw_class": "Pneumomediastinum",
+              "probability": 6.917280552443117e-05,
+              "calibrated_probability": 6.917280552443117e-05,
+              "risk_tier": "unlikely"
+            }
+          ],
+          "detected_conditions": [
+            "Cardiomegaly (Enlarged Heart)"
+          ],
+          "watchlist_conditions": [],
+          "risk_summary": {
+            "detected_count": 1,
+            "watchlist_count": 0,
+            "unlikely_count": 18,
+            "overall_risk": "high"
+          }
+        },
+        "risk_tiers": {
+          "detected": [
+            {
+              "label": "Cardiomegaly (Enlarged Heart)",
+              "raw_class": "Cardiomegaly",
+              "probability": 0.7198817729949951,
+              "calibrated_probability": 0.7198817729949951,
+              "risk_tier": "detected"
+            }
+          ],
+          "watchlist": [],
+          "unlikely": [
+            {
+              "label": "Atelectasis (Lung Collapse)",
+              "raw_class": "Atelectasis",
+              "probability": 0.03027769923210144,
+              "calibrated_probability": 0.03027769923210144,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pulmonary Infiltration",
+              "raw_class": "Infiltration",
+              "probability": 0.008409807458519936,
+              "calibrated_probability": 0.008409807458519936,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pleural Thickening",
+              "raw_class": "Pleural_Thickening",
+              "probability": 0.008151835761964321,
+              "calibrated_probability": 0.008151835761964321,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Lung Consolidation",
+              "raw_class": "Consolidation",
+              "probability": 0.0048918342217803,
+              "calibrated_probability": 0.0048918342217803,
+              "risk_tier": "unlikely"
+            },
+            {
+              "label": "Pulmonary Fibrosis",
+              "raw_class": "Fibrosis",
+              "probability": 0.004057646729052067,
+              "calibrated_probability": 0.004057646729052067,
+              "risk_tier": "unlikely"
+            }
+          ]
+        },
+        "differential": [
+          {
+            "label": "Cardiomegaly (Enlarged Heart)",
+            "raw_class": "Cardiomegaly",
+            "probability": 0.7198817729949951,
+            "calibrated_probability": 0.7198817729949951,
+            "risk_tier": "detected"
+          },
+          {
+            "label": "Atelectasis (Lung Collapse)",
+            "raw_class": "Atelectasis",
+            "probability": 0.03027769923210144,
+            "calibrated_probability": 0.03027769923210144,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Infiltration",
+            "raw_class": "Infiltration",
+            "probability": 0.008409807458519936,
+            "calibrated_probability": 0.008409807458519936,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pleural Thickening",
+            "raw_class": "Pleural_Thickening",
+            "probability": 0.008151835761964321,
+            "calibrated_probability": 0.008151835761964321,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Lung Consolidation",
+            "raw_class": "Consolidation",
+            "probability": 0.0048918342217803,
+            "calibrated_probability": 0.0048918342217803,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Fibrosis",
+            "raw_class": "Fibrosis",
+            "probability": 0.004057646729052067,
+            "calibrated_probability": 0.004057646729052067,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Nodule",
+            "raw_class": "Nodule",
+            "probability": 0.003717342158779502,
+            "calibrated_probability": 0.003717342158779502,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Emphysema",
+            "raw_class": "Emphysema",
+            "probability": 0.0025758619885891676,
+            "calibrated_probability": 0.0025758619885891676,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pleural Effusion",
+            "raw_class": "Effusion",
+            "probability": 0.002407870488241315,
+            "calibrated_probability": 0.002407870488241315,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Lung Mass",
+            "raw_class": "Mass",
+            "probability": 0.0016277300892397761,
+            "calibrated_probability": 0.0016277300892397761,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pneumothorax (Collapsed Lung)",
+            "raw_class": "Pneumothorax",
+            "probability": 0.0014965678565204144,
+            "calibrated_probability": 0.0014965678565204144,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pneumonia",
+            "raw_class": "Pneumonia",
+            "probability": 0.0006515957647934556,
+            "calibrated_probability": 0.0006515957647934556,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Diaphragmatic Hernia",
+            "raw_class": "Hernia",
+            "probability": 0.0006377547979354858,
+            "calibrated_probability": 0.0006377547979354858,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Aortic Calcification",
+            "raw_class": "Calcification of the Aorta",
+            "probability": 0.0004990740562789142,
+            "calibrated_probability": 0.0004990740562789142,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pulmonary Edema",
+            "raw_class": "Edema",
+            "probability": 0.0004470464482437819,
+            "calibrated_probability": 0.0004470464482437819,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Tortuous Aorta",
+            "raw_class": "Tortuous Aorta",
+            "probability": 0.00041434195009060204,
+            "calibrated_probability": 0.00041434195009060204,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Subcutaneous Emphysema",
+            "raw_class": "Subcutaneous Emphysema",
+            "probability": 0.00019800514564849436,
+            "calibrated_probability": 0.00019800514564849436,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pneumoperitoneum",
+            "raw_class": "Pneumoperitoneum",
+            "probability": 0.0001558218355057761,
+            "calibrated_probability": 0.0001558218355057761,
+            "risk_tier": "unlikely"
+          },
+          {
+            "label": "Pneumomediastinum",
+            "raw_class": "Pneumomediastinum",
+            "probability": 6.917280552443117e-05,
+            "calibrated_probability": 6.917280552443117e-05,
+            "risk_tier": "unlikely"
+          }
+        ],
+        "evidence": {
+          "positive_findings": [
+            "[DETECTED] Enlarged cardiac silhouette exceeding normal cardiothoracic ratio on PA view."
+          ],
+          "negative_findings": [
+            "Normality score: 26.1% — borderline, clinical correlation advised."
+          ]
+        },
+        "explainability": {
+          "method": "Grad-CAM",
+          "target_layer": "densenet121.conv5_block16_concat",
+          "region_description": "Spatial attention heatmap over chest radiograph regions of interest."
+        }
+      },
+      "dermoscopy": {
+        "modality": "dermoscopy",
+        "input_type": "image",
+        "prediction": {
+          "primary_diagnosis": "Melanocytic Nevus",
+          "raw_class": "nv",
+          "probability": 0.9997,
+          "calibrated_probability": 0.9866,
+          "malignancy_score": 0.0041,
+          "findings": [
+            {
+              "label": "Melanocytic Nevus",
+              "raw_class": "nv",
+              "probability": 0.9997,
+              "calibrated_probability": 0.9866,
+              "threshold": 0.11,
+              "watch_threshold": 0.11,
+              "risk_tier": "detected",
+              "malignant": false
+            },
+            {
+              "label": "Benign Keratosis-like Lesion",
+              "raw_class": "bkl",
+              "probability": 0.0001,
+              "calibrated_probability": 0.004,
+              "threshold": 0.53,
+              "watch_threshold": 0.265,
+              "risk_tier": "unlikely",
+              "malignant": false
+            },
+            {
+              "label": "Dermatofibroma",
+              "raw_class": "df",
+              "probability": 0.0001,
+              "calibrated_probability": 0.0038,
+              "threshold": 0.32,
+              "watch_threshold": 0.16,
+              "risk_tier": "unlikely",
+              "malignant": false
+            },
+            {
+              "label": "Melanoma",
+              "raw_class": "mel",
+              "probability": 0.0001,
+              "calibrated_probability": 0.003,
+              "threshold": 0.55,
+              "watch_threshold": 0.1915,
+              "risk_tier": "unlikely",
+              "malignant": true
+            },
+            {
+              "label": "Vascular Lesion",
+              "raw_class": "vasc",
+              "probability": 0.0,
+              "calibrated_probability": 0.0016,
+              "threshold": 0.81,
+              "watch_threshold": 0.405,
+              "risk_tier": "unlikely",
+              "malignant": false
+            },
+            {
+              "label": "Basal Cell Carcinoma",
+              "raw_class": "bcc",
+              "probability": 0.0,
+              "calibrated_probability": 0.0006,
+              "threshold": 0.4,
+              "watch_threshold": 0.1506,
+              "risk_tier": "unlikely",
+              "malignant": true
+            },
+            {
+              "label": "Actinic Keratosis / Intraepithelial Carcinoma",
+              "raw_class": "akiec",
+              "probability": 0.0,
+              "calibrated_probability": 0.0005,
+              "threshold": 0.36,
+              "watch_threshold": 0.0134,
+              "risk_tier": "unlikely",
+              "malignant": true
+            }
+          ],
+          "detected_conditions": [
+            "Melanocytic Nevus"
+          ],
+          "watchlist_conditions": [],
+          "abstain": false,
+          "abstain_reason": null,
+          "risk_summary": {
+            "detected_count": 1,
+            "watchlist_count": 0,
+            "unlikely_count": 6,
+            "overall_risk": "low"
+          }
+        },
+        "risk_tiers": {
+          "detected": [
+            {
+              "label": "Melanocytic Nevus",
+              "raw_class": "nv",
+              "probability": 0.9997,
+              "calibrated_probability": 0.9866,
+              "threshold": 0.11,
+              "watch_threshold": 0.11,
+              "risk_tier": "detected",
+              "malignant": false
+            }
+          ],
+          "watchlist": [],
+          "unlikely": [
+            {
+              "label": "Benign Keratosis-like Lesion",
+              "raw_class": "bkl",
+              "probability": 0.0001,
+              "calibrated_probability": 0.004,
+              "threshold": 0.53,
+              "watch_threshold": 0.265,
+              "risk_tier": "unlikely",
+              "malignant": false
+            },
+            {
+              "label": "Dermatofibroma",
+              "raw_class": "df",
+              "probability": 0.0001,
+              "calibrated_probability": 0.0038,
+              "threshold": 0.32,
+              "watch_threshold": 0.16,
+              "risk_tier": "unlikely",
+              "malignant": false
+            },
+            {
+              "label": "Melanoma",
+              "raw_class": "mel",
+              "probability": 0.0001,
+              "calibrated_probability": 0.003,
+              "threshold": 0.55,
+              "watch_threshold": 0.1915,
+              "risk_tier": "unlikely",
+              "malignant": true
+            },
+            {
+              "label": "Vascular Lesion",
+              "raw_class": "vasc",
+              "probability": 0.0,
+              "calibrated_probability": 0.0016,
+              "threshold": 0.81,
+              "watch_threshold": 0.405,
+              "risk_tier": "unlikely",
+              "malignant": false
+            },
+            {
+              "label": "Basal Cell Carcinoma",
+              "raw_class": "bcc",
+              "probability": 0.0,
+              "calibrated_probability": 0.0006,
+              "threshold": 0.4,
+              "watch_threshold": 0.1506,
+              "risk_tier": "unlikely",
+              "malignant": true
+            },
+            {
+              "label": "Actinic Keratosis / Intraepithelial Carcinoma",
+              "raw_class": "akiec",
+              "probability": 0.0,
+              "calibrated_probability": 0.0005,
+              "threshold": 0.36,
+              "watch_threshold": 0.0134,
+              "risk_tier": "unlikely",
+              "malignant": true
+            }
+          ]
+        },
+        "differential": [
+          {
+            "label": "Melanocytic Nevus",
+            "raw_class": "nv",
+            "probability": 0.9997,
+            "calibrated_probability": 0.9866,
+            "threshold": 0.11,
+            "watch_threshold": 0.11,
+            "risk_tier": "detected",
+            "malignant": false
+          },
+          {
+            "label": "Benign Keratosis-like Lesion",
+            "raw_class": "bkl",
+            "probability": 0.0001,
+            "calibrated_probability": 0.004,
+            "threshold": 0.53,
+            "watch_threshold": 0.265,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Dermatofibroma",
+            "raw_class": "df",
+            "probability": 0.0001,
+            "calibrated_probability": 0.0038,
+            "threshold": 0.32,
+            "watch_threshold": 0.16,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Melanoma",
+            "raw_class": "mel",
+            "probability": 0.0001,
+            "calibrated_probability": 0.003,
+            "threshold": 0.55,
+            "watch_threshold": 0.1915,
+            "risk_tier": "unlikely",
+            "malignant": true
+          },
+          {
+            "label": "Vascular Lesion",
+            "raw_class": "vasc",
+            "probability": 0.0,
+            "calibrated_probability": 0.0016,
+            "threshold": 0.81,
+            "watch_threshold": 0.405,
+            "risk_tier": "unlikely",
+            "malignant": false
+          },
+          {
+            "label": "Basal Cell Carcinoma",
+            "raw_class": "bcc",
+            "probability": 0.0,
+            "calibrated_probability": 0.0006,
+            "threshold": 0.4,
+            "watch_threshold": 0.1506,
+            "risk_tier": "unlikely",
+            "malignant": true
+          },
+          {
+            "label": "Actinic Keratosis / Intraepithelial Carcinoma",
+            "raw_class": "akiec",
+            "probability": 0.0,
+            "calibrated_probability": 0.0005,
+            "threshold": 0.36,
+            "watch_threshold": 0.0134,
+            "risk_tier": "unlikely",
+            "malignant": true
+          }
+        ],
+        "evidence": {
+          "positive_findings": [
+            "[DETECTED] Melanocytic Nevus (98.7%): Whole-image pattern classified as a melanocytic nevus."
+          ],
+          "negative_findings": [
+            "Malignancy score (melanoma + BCC + AKIEC): 0.4%.",
+            "Benign Keratosis-like Lesion unlikely (0.4%).",
+            "Dermatofibroma unlikely (0.4%).",
+            "Melanoma unlikely (0.3%).",
+            "Vascular Lesion unlikely (0.2%).",
+            "Basal Cell Carcinoma unlikely (0.1%).",
+            "Actinic Keratosis / Intraepithelial Carcinoma unlikely (0.1%).",
+            "Model covers 7 HAM10000 dermoscopy classes only and scores the whole image; it does not assess dermoscopic structures (network, globules, borders), lesion evolution or history, and is not validated on non-dermoscopic phone photos."
+          ]
+        },
+        "explainability": {
+          "method": "Grad-CAM",
+          "target_layer": "resnet18.layer4",
+          "target_class": "nv",
+          "region_description": "Spatial attention over the dermoscopy image."
+        },
+        "model_info": {
+          "version": "skin-v2-resnet18",
+          "classes": [
+            "akiec",
+            "bcc",
+            "bkl",
+            "df",
+            "mel",
+            "nv",
+            "vasc"
+          ],
+          "temperature": 1.6906,
+          "thresholds": {
+            "akiec": 0.36,
+            "bcc": 0.4,
+            "bkl": 0.53,
+            "df": 0.32,
+            "mel": 0.55,
+            "nv": 0.11,
+            "vasc": 0.81
+          },
+          "watch_thresholds": {
+            "akiec": 0.0134,
+            "bcc": 0.1506,
+            "bkl": 0.265,
+            "df": 0.16,
+            "mel": 0.1915,
+            "nv": 0.11,
+            "vasc": 0.405
+          },
+          "test_metrics": {
+            "accuracy": 0.781563126252505,
+            "macro_f1": 0.6781992788068794,
+            "macro_auroc": 0.9456578738180555,
+            "balanced_accuracy": 0.6804846149229814
+          },
+          "trained_on": "HAM10000 lesion-level split (train 7019, val 1499, test 1497), best epoch 14 on validation macro-F1"
+        }
+      },
+      "lab_values": {
+        "patient": {
+          "name": "Sample Patient",
+          "age": 27,
+          "gender": "M"
+        },
+        "cbc": {
+          "hemoglobin": {
+            "value": 15,
+            "unit": "g/dL",
+            "reference_low": 13,
+            "reference_high": 17
+          },
+          "rbc": {
+            "value": 5,
+            "unit": "million/µL",
+            "reference_low": 4.5,
+            "reference_high": 5.5
+          },
+          "wbc": {
+            "value": 5100,
+            "unit": "/µL",
+            "reference_low": 4800,
+            "reference_high": 10800
+          },
+          "platelets": {
+            "value": 350000,
+            "unit": "/µL",
+            "reference_low": 150000,
+            "reference_high": 410000
+          },
+          "hematocrit": {
+            "value": 42,
+            "unit": "%",
+            "reference_low": 40,
+            "reference_high": 50
+          },
+          "mcv": {
+            "value": 84,
+            "unit": "fL",
+            "reference_low": 83,
+            "reference_high": 101
+          },
+          "mch": {
+            "value": 30,
+            "unit": "pg",
+            "reference_low": 27,
+            "reference_high": 32
+          },
+          "mchc": {
+            "value": 35.7,
+            "unit": "%",
+            "reference_low": 31.5,
+            "reference_high": 34.5
+          },
+          "neutrophils": {
+            "value": 79,
+            "unit": "%",
+            "reference_low": 40,
+            "reference_high": 80
+          },
+          "lymphocytes": {
+            "value": 18,
+            "unit": "%",
+            "reference_low": 20,
+            "reference_high": 40
+          },
+          "monocytes": {
+            "value": 1,
+            "unit": "%",
+            "reference_low": 2,
+            "reference_high": 10
+          },
+          "eosinophils": {
+            "value": 1,
+            "unit": "%",
+            "reference_low": 1,
+            "reference_high": 6
+          },
+          "basophils": {
+            "value": 1,
+            "unit": "%",
+            "reference_low": 0,
+            "reference_high": 2
+          }
+        },
+        "flags": {
+          "hemoglobin": {
+            "value": 15,
+            "unit": "g/dL",
+            "flag": "normal",
+            "reference_low": 13,
+            "reference_high": 17,
+            "range_source": "report"
+          },
+          "rbc": {
+            "value": 5,
+            "unit": "million/µL",
+            "flag": "normal",
+            "reference_low": 4.5,
+            "reference_high": 5.5,
+            "range_source": "report"
+          },
+          "hematocrit": {
+            "value": 42,
+            "unit": "%",
+            "flag": "normal",
+            "reference_low": 40,
+            "reference_high": 50,
+            "range_source": "report"
+          },
+          "wbc": {
+            "value": 5100,
+            "unit": "/µL",
+            "flag": "normal",
+            "reference_low": 4800,
+            "reference_high": 10800,
+            "range_source": "report"
+          },
+          "platelets": {
+            "value": 350000,
+            "unit": "/µL",
+            "flag": "normal",
+            "reference_low": 150000,
+            "reference_high": 410000,
+            "range_source": "report"
+          },
+          "mcv": {
+            "value": 84,
+            "unit": "fL",
+            "flag": "normal",
+            "reference_low": 83,
+            "reference_high": 101,
+            "range_source": "report"
+          },
+          "mch": {
+            "value": 30,
+            "unit": "pg",
+            "flag": "normal",
+            "reference_low": 27,
+            "reference_high": 32,
+            "range_source": "report"
+          },
+          "mchc": {
+            "value": 35.7,
+            "unit": "%",
+            "flag": "high",
+            "reference_low": 31.5,
+            "reference_high": 34.5,
+            "range_source": "report"
+          },
+          "neutrophils": {
+            "value": 79,
+            "unit": "%",
+            "flag": "normal",
+            "reference_low": 40,
+            "reference_high": 80,
+            "range_source": "report"
+          },
+          "lymphocytes": {
+            "value": 18,
+            "unit": "%",
+            "flag": "low",
+            "reference_low": 20,
+            "reference_high": 40,
+            "range_source": "report"
+          },
+          "monocytes": {
+            "value": 1,
+            "unit": "%",
+            "flag": "low",
+            "reference_low": 2,
+            "reference_high": 10,
+            "range_source": "report"
+          },
+          "eosinophils": {
+            "value": 1,
+            "unit": "%",
+            "flag": "normal",
+            "reference_low": 1,
+            "reference_high": 6,
+            "range_source": "report"
+          },
+          "basophils": {
+            "value": 1,
+            "unit": "%",
+            "flag": "normal",
+            "reference_low": 0,
+            "reference_high": 2,
+            "range_source": "report"
+          }
+        },
+        "hemoglobin": {
+          "value": 15,
+          "unit": "g/dL",
+          "flag": "normal"
+        },
+        "wbc_count": {
+          "value": 5100,
+          "unit": "/µL",
+          "flag": "normal"
+        },
+        "platelets": {
+          "value": 350000,
+          "unit": "/µL",
+          "flag": "normal"
+        },
+        "other_abnormalities": [
+          "High MCHC (35.7 %; ref 31.5-34.5) - possible spherocytosis or sample artefact",
+          "Low Lymphocytes (18 %; ref 20-40) - lymphopenia (acute stress, steroids, some infections)",
+          "Low Monocytes (1 %; ref 2-10) - monocytopenia (rarely significant alone)"
+        ],
+        "range_note": null,
+        "raw_ocr_text_preview": "DEMO DIAGNOSTICS LABORATORY\nSYNTHETIC SAMPLE REPORT - generated for software testing, not a real patient or laboratory\nPatient name: Sample Patient Reg. no.: TEST-0001\nAge / Sex: 27 YRS / M Reported on: 01/12/2026\nHAEMATOLOGY - COMPLETE BLOOD COUNT (CBC)\nTEST FLAG VALUE UNIT REFERENCE\nHEMOGLOBIN 15 ..."
+      }
+    },
+    "prediction": {
+      "primary_diagnosis": "See individual modality results",
+      "findings": [
+        {
+          "label": "Myocardial Infarction",
+          "raw_class": "MI",
+          "probability": 0.9948,
+          "calibrated_probability": 0.9784,
+          "threshold": 0.47,
+          "risk_tier": "detected",
+          "source_modality": "ecg"
+        },
+        {
+          "label": "Conduction Disturbance",
+          "raw_class": "CD",
+          "probability": 0.6844,
+          "calibrated_probability": 0.6367,
+          "threshold": 0.42,
+          "risk_tier": "detected",
+          "source_modality": "ecg"
+        },
+        {
+          "label": "Ventricular Hypertrophy",
+          "raw_class": "HYP",
+          "probability": 0.0888,
+          "calibrated_probability": 0.156,
+          "threshold": 0.27,
+          "risk_tier": "watchlist",
+          "source_modality": "ecg"
+        },
+        {
+          "label": "ST/T-wave Changes",
+          "raw_class": "STTC",
+          "probability": 0.0264,
+          "calibrated_probability": 0.0681,
+          "threshold": 0.37,
+          "risk_tier": "unlikely",
+          "source_modality": "ecg"
+        },
+        {
+          "label": "Normal ECG",
+          "raw_class": "NORM",
+          "probability": 0.0002,
+          "calibrated_probability": 0.0022,
+          "threshold": 0.48,
+          "risk_tier": "unlikely",
+          "source_modality": "ecg"
+        },
+        {
+          "label": "Cardiomegaly (Enlarged Heart)",
+          "raw_class": "Cardiomegaly",
+          "probability": 0.7198817729949951,
+          "calibrated_probability": 0.7198817729949951,
+          "risk_tier": "detected",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Atelectasis (Lung Collapse)",
+          "raw_class": "Atelectasis",
+          "probability": 0.03027769923210144,
+          "calibrated_probability": 0.03027769923210144,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pulmonary Infiltration",
+          "raw_class": "Infiltration",
+          "probability": 0.008409807458519936,
+          "calibrated_probability": 0.008409807458519936,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pleural Thickening",
+          "raw_class": "Pleural_Thickening",
+          "probability": 0.008151835761964321,
+          "calibrated_probability": 0.008151835761964321,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Lung Consolidation",
+          "raw_class": "Consolidation",
+          "probability": 0.0048918342217803,
+          "calibrated_probability": 0.0048918342217803,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pulmonary Fibrosis",
+          "raw_class": "Fibrosis",
+          "probability": 0.004057646729052067,
+          "calibrated_probability": 0.004057646729052067,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pulmonary Nodule",
+          "raw_class": "Nodule",
+          "probability": 0.003717342158779502,
+          "calibrated_probability": 0.003717342158779502,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Emphysema",
+          "raw_class": "Emphysema",
+          "probability": 0.0025758619885891676,
+          "calibrated_probability": 0.0025758619885891676,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pleural Effusion",
+          "raw_class": "Effusion",
+          "probability": 0.002407870488241315,
+          "calibrated_probability": 0.002407870488241315,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Lung Mass",
+          "raw_class": "Mass",
+          "probability": 0.0016277300892397761,
+          "calibrated_probability": 0.0016277300892397761,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pneumothorax (Collapsed Lung)",
+          "raw_class": "Pneumothorax",
+          "probability": 0.0014965678565204144,
+          "calibrated_probability": 0.0014965678565204144,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pneumonia",
+          "raw_class": "Pneumonia",
+          "probability": 0.0006515957647934556,
+          "calibrated_probability": 0.0006515957647934556,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Diaphragmatic Hernia",
+          "raw_class": "Hernia",
+          "probability": 0.0006377547979354858,
+          "calibrated_probability": 0.0006377547979354858,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Aortic Calcification",
+          "raw_class": "Calcification of the Aorta",
+          "probability": 0.0004990740562789142,
+          "calibrated_probability": 0.0004990740562789142,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pulmonary Edema",
+          "raw_class": "Edema",
+          "probability": 0.0004470464482437819,
+          "calibrated_probability": 0.0004470464482437819,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Tortuous Aorta",
+          "raw_class": "Tortuous Aorta",
+          "probability": 0.00041434195009060204,
+          "calibrated_probability": 0.00041434195009060204,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Subcutaneous Emphysema",
+          "raw_class": "Subcutaneous Emphysema",
+          "probability": 0.00019800514564849436,
+          "calibrated_probability": 0.00019800514564849436,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pneumoperitoneum",
+          "raw_class": "Pneumoperitoneum",
+          "probability": 0.0001558218355057761,
+          "calibrated_probability": 0.0001558218355057761,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Pneumomediastinum",
+          "raw_class": "Pneumomediastinum",
+          "probability": 6.917280552443117e-05,
+          "calibrated_probability": 6.917280552443117e-05,
+          "risk_tier": "unlikely",
+          "source_modality": "xray"
+        },
+        {
+          "label": "Melanocytic Nevus",
+          "raw_class": "nv",
+          "probability": 0.9997,
+          "calibrated_probability": 0.9866,
+          "threshold": 0.11,
+          "watch_threshold": 0.11,
+          "risk_tier": "detected",
+          "malignant": false,
+          "source_modality": "dermoscopy"
+        },
+        {
+          "label": "Benign Keratosis-like Lesion",
+          "raw_class": "bkl",
+          "probability": 0.0001,
+          "calibrated_probability": 0.004,
+          "threshold": 0.53,
+          "watch_threshold": 0.265,
+          "risk_tier": "unlikely",
+          "malignant": false,
+          "source_modality": "dermoscopy"
+        },
+        {
+          "label": "Dermatofibroma",
+          "raw_class": "df",
+          "probability": 0.0001,
+          "calibrated_probability": 0.0038,
+          "threshold": 0.32,
+          "watch_threshold": 0.16,
+          "risk_tier": "unlikely",
+          "malignant": false,
+          "source_modality": "dermoscopy"
+        },
+        {
+          "label": "Melanoma",
+          "raw_class": "mel",
+          "probability": 0.0001,
+          "calibrated_probability": 0.003,
+          "threshold": 0.55,
+          "watch_threshold": 0.1915,
+          "risk_tier": "unlikely",
+          "malignant": true,
+          "source_modality": "dermoscopy"
+        },
+        {
+          "label": "Vascular Lesion",
+          "raw_class": "vasc",
+          "probability": 0.0,
+          "calibrated_probability": 0.0016,
+          "threshold": 0.81,
+          "watch_threshold": 0.405,
+          "risk_tier": "unlikely",
+          "malignant": false,
+          "source_modality": "dermoscopy"
+        },
+        {
+          "label": "Basal Cell Carcinoma",
+          "raw_class": "bcc",
+          "probability": 0.0,
+          "calibrated_probability": 0.0006,
+          "threshold": 0.4,
+          "watch_threshold": 0.1506,
+          "risk_tier": "unlikely",
+          "malignant": true,
+          "source_modality": "dermoscopy"
+        },
+        {
+          "label": "Actinic Keratosis / Intraepithelial Carcinoma",
+          "raw_class": "akiec",
+          "probability": 0.0,
+          "calibrated_probability": 0.0005,
+          "threshold": 0.36,
+          "watch_threshold": 0.0134,
+          "risk_tier": "unlikely",
+          "malignant": true,
+          "source_modality": "dermoscopy"
+        }
+      ]
+    },
+    "evidence": {
+      "positive_findings": [
+        "[ECG] [DETECTED] Myocardial Infarction (97.8%): Whole-image pattern classified as myocardial infarction; the model cannot tell acute from old MI. Individual waves were not measured.",
+        "[ECG] [DETECTED] Conduction Disturbance (63.7%): Whole-image pattern classified as conduction disturbance (type not determined by the model). Individual waves were not measured.",
+        "[ECG] [WATCHLIST] Cannot rule out Ventricular Hypertrophy (15.6%): Whole-image pattern classified as ventricular hypertrophy. Individual waves were not measured.",
+        "[XRAY] [DETECTED] Enlarged cardiac silhouette exceeding normal cardiothoracic ratio on PA view.",
+        "[DERMOSCOPY] [DETECTED] Melanocytic Nevus (98.7%): Whole-image pattern classified as a melanocytic nevus.",
+        "[LAB] High MCHC (35.7 %; ref 31.5-34.5) - possible spherocytosis or sample artefact",
+        "[LAB] Low Lymphocytes (18 %; ref 20-40) - lymphopenia (acute stress, steroids, some infections)",
+        "[LAB] Low Monocytes (1 %; ref 2-10) - monocytopenia (rarely significant alone)"
+      ],
+      "negative_findings": [
+        "[ECG] Normality score: 0.2% - abnormalities likely present.",
+        "[ECG] ST/T-wave Changes unlikely (6.8%).",
+        "[ECG] Model covers 5 PTB-XL diagnostic superclasses only and scores whole-image patterns; it does not measure individual waves or leads, assess rhythm (e.g. atrial fibrillation) or distinguish acute from old MI.",
+        "[XRAY] Normality score: 26.1% — borderline, clinical correlation advised.",
+        "[DERMOSCOPY] Malignancy score (melanoma + BCC + AKIEC): 0.4%.",
+        "[DERMOSCOPY] Benign Keratosis-like Lesion unlikely (0.4%).",
+        "[DERMOSCOPY] Dermatofibroma unlikely (0.4%).",
+        "[DERMOSCOPY] Melanoma unlikely (0.3%).",
+        "[DERMOSCOPY] Vascular Lesion unlikely (0.2%).",
+        "[DERMOSCOPY] Basal Cell Carcinoma unlikely (0.1%).",
+        "[DERMOSCOPY] Actinic Keratosis / Intraepithelial Carcinoma unlikely (0.1%).",
+        "[DERMOSCOPY] Model covers 7 HAM10000 dermoscopy classes only and scores the whole image; it does not assess dermoscopic structures (network, globules, borders), lesion evolution or history, and is not validated on non-dermoscopic phone photos."
+      ]
+    }
+  },
+  "final_verdict": {
+    "final_verdict": "Myocardial Infarction",
+    "confidence_score": 0.978,
+    "audit_trail": "ECG model predicts Myocardial Infarction with 97.8% probability, strong evidence; other ECG findings are secondary. X-ray shows cardiomegaly (72%). Consensus favors MI as primary urgent finding. Recommend cardiac biomarkers, repeat ECG, and bedside echocardiography for confirmation.",
+    "action": "finalize",
+    "secondary_findings": [
+      "XRAY: Cardiomegaly (72.0%) - obtain bedside echocardiography",
+      "ECG: Conduction Disturbance (63.7%) - repeat ECG and consider electrophysiology review",
+      "DERMOSCOPY: Melanocytic Nevus (98.7%) - routine dermatology surveillance",
+      "LABS: Low Lymphocytes (18%) - repeat CBC in 24 h"
+    ]
+  },
+  "debate_transcript": [
+    "Advocate: - **ECG:** Myocardial Infarction 97.8% (primary); Conduction Disturbance 63.7% (secondary); Ventricular Hypertrophy 15.6% (watchlist). Normality 0.2% → abnormalities highly likely.  \n- **Chest X-ray:** Cardiomegaly 72.0% (primary); Atelectasis 3.0% and Pulmonary Infiltration 0.8% (low-probability differentials). Normality 26.1% → borderline, but enlarged cardiac silhouette is evident.  \n- **Dermoscopic image:** Melanocytic Nevus 98.7% (primary, benign). Malignancy score 0.4% → negligible malignant risk.  \n- **CBC labs:** 3 of 13 values abnormal - High MCHC 35.7 % (above 34.5 %); Low Lymphocytes 18 % (below 20 %); Low Monocytes 1 % (below 2 %). All other indices within reference ranges.  \n\n**Integrated assessment:**  \nThe most urgent finding is the ECG-predicted Myocardial Infarction (97.8%) with a near-zero normality score, indicating a high probability of true ischemic injury. The concurrent cardiomegaly on X-ray (72.0%) may reflect chronic remodeling or acute volume overload secondary to the infarction; it is likely related. Conduction disturbance (63.7%) and the watchlist for ventricular hypertrophy are secondary ECG signals that could be sequelae of ischemia or pre-existing disease. The dermoscopic lesion is benign and unrelated to the cardiac findings. Laboratory abnormalities are mild and nonspecific, not directly explaining the cardiac picture, though lymphopenia may reflect acute stress.  \n\n**Next diagnostic steps**  \n- Urgent cardiac biomarker panel (troponin I/T, CK-MB) and repeat ECG to assess evolution.  \n- Bedside transthoracic echocardiography to evaluate ventricular function, wall-motion abnormalities, and confirm cardiomegaly etiology.  \n- Consider coronary CT angiography or invasive coronary angiography based on biomarker and echo results.  \n- Review CBC abnormalities; repeat CBC in 24 h to rule out transient stress-related changes.  \n- Dermatology referral only if lesion changes; otherwise routine skin surveillance.",
+    "Skeptic: **Alternative Differentials**\n\n| Condition | Plausibility / Mechanism | Key Clues from Data | Likelihood vs Primary |\n|-----------|--------------------------|---------------------|-----------------------|\n| Conduction Disturbance (63.7%) | May produce ST-segment/Q-wave patterns that mimic infarction | **DETECTED** Conduction Disturbance 63.7% on ECG; type not specified | Higher - model flags this strongly; could explain ECG changes without true MI |\n| Ventricular Hypertrophy (watch-list, 15.6%) | LVH can cause repolarisation abnormalities that resemble infarction | **DETECTED** Ventricular Hypertrophy 15.6% on ECG; also noted on X-ray as cardiomegaly | Similar - lower probability than MI but plausible contributor |\n| Atelectasis (3.0%) | Lung collapse can shift mediastinum, enlarge cardiac silhouette, and alter ECG voltages | **DETECTED** Atelectasis 3.0% on chest X-ray; cardiomegaly 72.0% may be artefactual | Lower - low model probability but worth excluding as a confounder |\n\n**Challenge to the Advocate**  \nThe ECG model's high MI probability (97.8%) is counter-balanced by a strong concurrent detection of a conduction disturbance (63.7%) and a watch-list for ventricular hypertrophy (15.6%). These findings can generate ST-segment and Q-wave patterns that mimic infarction, so the MI label may be premature. The chest X-ray's cardiomegaly could be secondary to atelectasis-induced mediastinal shift rather than chronic remodeling. Before committing to an MI work-up, obtain cardiac biomarkers and a repeat ECG, and consider a focused echocardiogram to differentiate true ischemic injury from voltage changes due to hypertrophy or conduction disease.",
+    "Evidence-Checker: **Evidence-Check of the three most decisive clinical claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source (from <context>) | Key Takeaway |\n|------|----------------------------|---------------------|-----------------------------------|--------------|\n| 1. **The ECG indicates a myocardial infarction (MI) with 97.8 % probability** | Advocate (primary ECG output) | **Inconclusive** - The Fourth Universal Definition of MI states that \"the ECG is an integral part of the diagnostic work-up of patients with suspected MI… and should be acquired and interpreted promptly\"ECG | Thygesen K et al., 2018, p. 20. The guideline does **not** endorse a specific probability threshold from an AI model as diagnostic proof; it requires correlation with clinical presentation, cardiac biomarkers, and serial ECG changes. Therefore the claim that the ECG alone confirms MI is not supported by the cited guideline. | [ECG | Thygesen K et al., 2018, p. 20] | ECG is essential for MI evaluation, but a high AI-derived probability must be corroborated with biomarkers and repeat ECG before confirming MI. |\n| 2. **Chest X-ray shows cardiomegaly (72 % probability)** | Advocate (primary CXR output) | **Supported** - The StatPearls entry lists cardiomegaly as a radiographic finding and enumerates its differential diagnoses (e.g., pericardial effusion, ventricular hypertrophy, etc.)XRAY | StatPearls, Cardiomegaly, Differential Diagnosis. The guideline acknowledges that an enlarged cardiac silhouette can be identified on a frontal chest X-ray, matching the model's output. | [XRAY | StatPearls, Cardiomegaly, Differential Diagnosis] | Presence of cardiomegaly on X-ray is a recognized radiographic observation; further work-up should explore the listed differentials. |\n| 3. **Dermoscopic image is a benign melanocytic nevus (98.7 % probability) with negligible malignancy risk** | Advocate (primary skin output) | **Supported** - The dermoscopy guideline describes that colors and structures seen under dermoscopy allow classification of lesions as melanocytic nevi versus melanoma, and that specific patterns differentiate benign from malignant lesionsSKIN | Marghoob AA et al., 2013, p. 3. The claim that the lesion is a melanocytic nevus aligns with the guideline's framework for benign classification. | [SKIN | Marghoob AA et al., 2013, p. 3] | Dermoscopic assessment can reliably identify a lesion as a benign nevus; routine skin surveillance is appropriate. |\n\n**Overall assessment**\n\n- The ECG-based MI claim requires additional objective data (troponins, serial ECG) before a definitive diagnosis, per the universal MI definition.\n- Cardiomegaly on the chest X-ray is a valid radiographic finding; the next step is to investigate the listed differentials (e.g., hypertrophy, effusion).\n- The dermoscopic interpretation of a benign nevus is consistent with established dermoscopy criteria."
+  ],
+  "retrieved_context": "[ECG | Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 20]:\n27. ELECTROCARDIOGRAPHIC DETECTION OF MYOCARDIAL INFARCTION The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly (ie, target within 10 minutes) after first medical contact.47,147 Prehospital ECGs reduce the time to diagnosis and treatment, and can facilitate the triage of STEMI patients to hospitals with PCI capability if within the recommended time interval (120 minutes from STEMI diagnosis).46,148 Acute myocardial ischemia is often associated with dynamic changes in ECG waveform and serial ECG acquisition can prov...\n\n[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]:\nAHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances A Scientific Statement From the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society Endorsed by the International Society for Computerized Electrocardiology Borys Surawicz, MD, FAHA, FACC; Rory Childers, MD; Barbara J. Deal, MD, FACC; Leonard S. Gettes, MD, FAHA, FACC T he present article introduces the second part of “R...\n\n[XRAY | StatPearls [Internet]: Cardiomegaly. NCBI Bookshelf, section: Differential Diagnosis]:\nDifferentials for cardiomegaly include disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (posteroanterior) chest x-ray. These include: Pericardial effusion Anterior mediastinal mass Prominent epicardial fat pad Mediastinal widening secondary to pulmonary/aortic pathology Expiratory radiograph AP projection Thymus tumor [37] Cardiac neoplasms Myocarditis\n\n[SKIN | Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 3]:\nColors visible under dermoscopy depend on the quan tity and location of keratin, blood, collagen, and mela nin. Accordingly, colors visualized include yellow, red, and white for keratin, blood, and collagen, respectively. Colors for melanin range from black and brown to gray and blue, depending on the location of melanin, in terms of depth, within the skin layers.34 Structures visible under dermoscopy have histo pathologic correlates (Online Appendix). The pres ence of specific structures permits the classification of a lesion as a melanocytic tumor (i.e., melanocytic nevus or melanoma). Common structures visualized in melanocytic lesions are provided in Table 421,22,35-39 and Figure 2. When a lesion has been determined to be mela nocytic, the next step is to determine if it is a nevus or a melanoma. Melanocytic nevi tend to manifest one of the symmetric patterns depicted in Figure 3, and mela nomas reveal at least one of the 10 melanoma-specific structures provided in Table 5."
+}

@@ -16,6 +16,7 @@ export default function App() {
   const [results, setResults] = useState(null);
   const [generatedAt, setGeneratedAt] = useState(null);
   const [error, setError] = useState(null);
+  const [loadedSample, setLoadedSample] = useState(null);   // the demo sample currently in the inputs, if any
   const reportRef = useRef(null);
 
   // Backend status, rechecked every 15 s
@@ -46,11 +47,13 @@ export default function App() {
     setSlot(key, file);
     setResults(null);
     setError(null);
+    setLoadedSample(null);
   };
   const onRemove = (key) => {
     if (previews[key]) URL.revokeObjectURL(previews[key]);
     setSlot(key, null);
     setResults(null);
+    setLoadedSample(null);
   };
 
   const onReset = () => {
@@ -59,19 +62,22 @@ export default function App() {
     setPreviews(EMPTY_SLOTS);
     setResults(null);
     setError(null);
+    setLoadedSample(null);
   };
 
-  const onLoadSample = async () => {
+  const onLoadSample = async (sample) => {
     onReset();
     try {
       const loaded = await Promise.all(TESTS.map(async (t) => {
-        const res = await fetch(t.sample.path);
-        if (!res.ok) throw new Error(t.sample.name);
-        return [t.key, new File([await res.blob()], t.sample.name, { type: t.sample.type })];
+        const f = sample.files[t.key];
+        const res = await fetch(f.path);
+        if (!res.ok) throw new Error(f.name);
+        return [t.key, new File([await res.blob()], f.name, { type: f.type })];
       }));
       loaded.forEach(([key, file]) => setSlot(key, file));
+      setLoadedSample(sample);
     } catch {
-      setError('The sample files could not be loaded. Choose files from your computer instead.');
+      setError(`${sample.name} could not be loaded. Choose files from your computer instead.`);
     }
   };
 
@@ -108,7 +114,7 @@ export default function App() {
         <CaseInputs
           files={files} previews={previews}
           onSelect={onSelect} onRemove={onRemove}
-          onAnalyze={onAnalyze} onLoadSample={onLoadSample}
+          onAnalyze={onAnalyze} onLoadSample={onLoadSample} loadedSample={loadedSample}
           busy={busy} options={options} setOptions={setOptions}
         />
 

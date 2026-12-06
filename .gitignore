@@ -21,5 +21,8 @@ test_parser.py
 stuff/
 scratch/
 
+# Guideline source documents (several are copyrighted); the record of what is used is multi_agent/rag_sources.json
+data/rag_sources/
+
 # Duplicate of cnn_pipeline/ecg/weights/ecg_convnext_v3_deploy.pth
 ecg_updated/deploy/weights/

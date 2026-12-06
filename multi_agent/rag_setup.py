@@ -1,3 +1,5 @@
+# v1 builder: ingests the merged WHO PDF (data/RAG_WHO.pdf) into 'medical-knowledge-base-e5', which is kept as a
+# backup. The current knowledge base (v2) is built by rag_build_kb.py from rag_sources.json.
 ## isko setup karna baki hai
 
 # import os

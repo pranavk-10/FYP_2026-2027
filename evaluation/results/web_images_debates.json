@@ -1,0 +1,94 @@
+[
+ {
+  "case": "ECG anterior MI (CNN said hypertrophy)",
+  "http": 200,
+  "seconds": 13,
+  "rounds": 1,
+  "verdict": {
+   "final_verdict": "Ventricular Hypertrophy",
+   "confidence_score": 0.89,
+   "audit_trail": "Ventricular Hypertrophy (ECG) has strong evidence (89.2% ≥0.70) and no referral flag, making it the most urgent finding. ST/T-wave changes (18.7%) and conduction disturbance (18.6%) are lower‑probability, watchlist findings; they merit monitoring but do not outweigh the primary diagnosis. Recommend echocardiography to confirm LVH, repeat ECG to assess ST/T changes, and cardiology review.",
+   "action": "finalize",
+   "secondary_findings": [
+    "ECG: ST/T-wave Changes (18.7%) - repeat ECG and cardiac biomarkers if symptoms arise",
+    "ECG: Conduction Disturbance (18.6%) - consider repeat ECG and electrophysiology consult",
+    "ECG: Low Normality Score (8.8%) - supports presence of abnormality, no specific follow‑up"
+   ]
+  },
+  "citations": [
+   "[StatPearls [Internet]",
+   "[StatPearls [Internet]",
+   "[Rautaharju PM et al. AHA/ACCF/HRS ECG recommendations Part IV. Circulation 2009;119:e241-e250, p. 4]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the Three Most Decisive Clinical Claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source (from retrieved context) | Key Takeaway |\n|-------|----------------------------|---------------------|-------------------------------------------|--------------|\n| 1. \"Electrocardiography can be used to diagnose left ventricular hypertrophy (LVH).\" | Advocate (ventricular hypertrophy probability 89.2 %) | **Supported** - The retrieved guideline states that ECG is the \"least expensive and most readily available test for diagnosing LVH\" and can be used for diagnosis, albeit with limited sensitivity but relatively high specificity. | [StatPearls [Internet]: Left Ventricular Hypertrophy, Evaluation] - \"Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH… the low sensitivity of ECG somewhat limits its clinical utility, but its specificity is relatively high.\" | ECG is an accepted initial tool for LVH screening; a high-probability model output aligns with guideline-based practice, but confirmation with imaging is still required. |\n| 2. \"ST- and T-wave abnormalities seen on the ECG may be secondary to ventricular hypertrophy and should be interpreted in that context.\" | Skeptic (watch-list ST/T-wave change 18.7 %) | **Supported** - The guideline notes that \"ST- and T-wave changes associated with hypertrophy… can be attributed to one of these factors\" and should be labeled accordingly. | [Rautaharju PM et al., AHA/ACCF/HRS ECG recommendations Part IV, Circulation 2009] - \"ST- and T-wave changes associated with hypertrophy… can be attributed to one of these factors.\" | ST/T abnormalities on this ECG may reflect the underlying hypertrophy rather than primary ischemia; they merit monitoring but do not alone refute the LVH interpretation. |\n| 3. \"A transthoracic echocardiogram should be ordered to confirm left ventricular hypertrophy.\" | Advocate (diagnostic next step) | **Inconclusive / Not covered by retrieved guidelines** - The provided excerpts discuss ECG evaluation of LVH but do not mention echocardiography as a confirmatory test. General clinical practice does use echo for confirmation, but this is not documented in the retrieved guideline text. | Not covered by retrieved guidelines | While echo is standard for definitive LVH assessment, the specific guideline excerpt does not address it; the recommendation is reasonable but not directly supported by the ci"
+ },
+ {
+  "case": "X-ray pneumothorax (CNN said normal)",
+  "http": 200,
+  "seconds": 46,
+  "rounds": 1,
+  "verdict": {
+   "final_verdict": "No Finding (Normal)",
+   "confidence_score": 0.728,
+   "audit_trail": "The X-ray model gives a strong 72.8% probability of No Finding (Normal), exceeding the strong evidence threshold. No referral flag is present. Lower‑probability differentials (lung mass 8.4%, pleural effusion 5.0%, pleural thickening 4.2%) are weak evidence and do not outweigh the primary normal interpretation. Consensus supports a normal study; further imaging only if clinical symptoms dictate.",
+   "action": "finalize",
+   "secondary_findings": [
+    "XRAY: Lung Mass (8.4%) - consider CT chest if concerning symptoms",
+    "XRAY: Pleural Effusion (5.0%) - consider targeted imaging if dyspnea or effusion signs",
+    "XRAY: Pleural Thickening (4.2%) - consider specialist review if exposure history"
+   ]
+  },
+  "citations": [
+   "[WHO. Chest radiography in tuberculosis detection: summary of current WHO recommendations. Geneva: WHO; 2016, p. 8]",
+   "[NICE NG12 (2015, updated 2026), 1.1 Lung and pleural cancers, p. 10]",
+   "[StatPearls [Internet]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the Key Clinical Claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source | Key Takeaway |\n|-------|----------------------------|---------------------|------------------|--------------|\n| 1. \"A normal chest-X-ray (No Finding, 72.8 %) is sufficient to rule out serious thoracic disease in the absence of new/worsening symptoms.\" | Advocate | The retrieved guidelines do **not** state that a normal CXR excludes serious pathology; they only describe indications for obtaining a CXR (e.g., TB screening, cancer suspicion). No guideline supports using a normal CXR as a definitive rule-out. | Not covered by retrieved guidelines | A normal CXR reduces the likelihood of many conditions but does not guarantee absence of disease; clinical correlation and safety-netting remain essential. |\n| 2. \"Because the model flags lung mass (8.4 %), pleural effusion (5.0 %) and pleural thickening (4.2 %), a CT chest should be performed to rule out occult pathology.\" | Skeptic | Guidelines provide **no** recommendation to obtain CT solely on low-probability AI flags. NICE NG12 advises urgent **direct-access CXR** for suspected lung cancer in patients ≥40 y with specific symptoms, not CT after a normal CXR with low-probability AI outputs. | Not covered by retrieved guidelines | CT may be justified if the patient meets the symptom-based criteria for urgent CXR (see claim 3); otherwise, routine CT is not mandated by the cited guidelines. |\n| 3. \"If the patient is ≥40 years old and has any concerning symptom (e.g., persistent cough, weight loss, dyspnoea), an urgent direct-access chest X-ray is indicated to assess for lung cancer or mesothelioma.\" | Skeptic (implicit) | Directly supported: NICE NG12 (2015, updated 2026) lists the exact criteria for an urgent CXR in people aged ≥ 40 with persistent/recurrent chest infection, finger clubbing, supraclavicular or persistent cervical lymphadenopathy, chest signs consistent with lung cancer, or thrombocytosis; and similar criteria for mesothelioma. | [NICE NG12 (2015, updated 2026), 1.1 Lung and pleural cancers, p. 10] | The guideline endorses urgent CXR when such symptoms are present; this supports obtaining the initial CXR (already done) but does not mandate immediate CT unless the CXR is abnormal or symptoms are highly concerning. |\n\n**Overall Summary**\n\n- The guidelines confirm that **urgent CXR** is appropriate when specific symptoms are present in patients ≥40 y, but th"
+ },
+ {
+  "case": "Skin melanoma in situ (CNN referred)",
+  "http": 200,
+  "seconds": 8,
+  "rounds": 1,
+  "verdict": {
+   "final_verdict": "Refer to Specialist / Inconclusive",
+   "confidence_score": 0.486,
+   "audit_trail": "Both Advocate and Skeptic note low‑confidence (48.6%) benign keratosis prediction with a model referral flag, indicating insufficient certainty. No strong evidence (>0.70) exists; thus the most urgent step is specialist dermatology review.",
+   "action": "finalize",
+   "secondary_findings": [
+    "DERMOSCOPY: Melanocytic Nevus (32.5%) - consider dermatology assessment with possible confocal microscopy",
+    "DERMOSCOPY: Melanoma (18.2%) - consider dermatology assessment with possible biopsy"
+   ]
+  },
+  "citations": [
+   "[StatPearls [Internet]",
+   "[de Berker D et al. BAD guidelines for actinic keratosis 2017. Br J Dermatol 2017;176:20-43, p. 2]",
+   "[Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 3]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the most decisive clinical claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source (as cited in <context>) | Key Takeaway |\n|-------|----------------------------|---------------------|-------------------------------------------|--------------|\n| 1. Seborrheic keratosis is a benign, slow-growing lesion; sudden appearance or rapid growth (sign of Leser-Trelat) may signal an internal malignancy. | Advocate (interpretation of \"benign-most likely\" label) | **Supported** - the text states that seborrheic keratosis is benign and slow-growing, but warns that sudden growth or the sudden appearance of many lesions (sign of Leser-Trelat) is associated with internal cancers. | [StatPearls [Internet]: Seborrheic Keratosis, History and Physical] | The lesion can be benign, but a rapid change would merit urgent evaluation for possible paraneoplastic syndrome. |\n| 2. Dermoscopic colors correspond to specific tissue components: yellow/red/white for keratin, blood, collagen; black/brown/gray/blue for melanin depth. | Skeptic (discussion of dermoscopic interpretation) | **Supported** - the dermoscopy passage describes exactly these color-tissue correlations. | [Marghoob AA et al., Dermoscopy for the Family Physician] | When reviewing dermoscopic images, clinicians should look for these color patterns to help differentiate keratinous vs melanocytic lesions. |\n| 3. Actinic keratoses are premalignant lesions with low individual risk of invasive cancer and may regress spontaneously. | Skeptic (general skin-lesion background) | **Supported** - the actinic-keratosis guideline notes they are \"generally considered to be premalignant lesions with low individual potential for invasive malignancy and potential for spontaneous regression.\" | [de Berker D et al., BAD guidelines for actinic keratosis 2017] | Although not the primary lesion in this case, the statement is accurate and useful for broader skin-lesion risk assessment. |\n\n**Overall assessment**\n\n- The Advocate's conclusion that the lesion is most likely a benign keratosis is consistent with guideline knowledge that seborrheic keratoses are benign.  \n- The low model confidence (≈ 49 %) and the \"watchlist\" flag appropriately trigger specialist review, especially because sudden change would raise concern for Leser-Trelat.  \n- The Skeptic's emphasis on alternative diagnoses (melanocytic nevus, melanoma) is reasonable; dermoscopic color rules (supported) help cli"
+ },
+ {
+  "case": "Multimodal: ECG LVH + X-ray cardiomegaly + skin angioma",
+  "http": 200,
+  "seconds": 122,
+  "rounds": 2,
+  "verdict": {
+   "final_verdict": "Refer to Specialist / Inconclusive",
+   "confidence_score": 0.7,
+   "audit_trail": "Both ECG models give strong evidence for LVH (92.8%) and MI (87.1%). Conflicting high‑probability cardiac diagnoses trigger Rule 4, requiring specialist cardiac evaluation. The X‑ray shows cardiomegaly (72.3%) and dermoscopy suggests basal cell carcinoma (59.3%); these are secondary but unrelated. Recommend cardiology referral, serial troponin, repeat ECG with interval measurements, and echocardiography to resolve the cardiac conflict.",
+   "action": "finalize",
+   "secondary_findings": [
+    "XRAY: Cardiomegaly (72.3%) - order transthoracic echocardiography to assess cardiac size and rule out effusion.",
+    "DERMOSCOPY: Basal Cell Carcinoma (59.3%) - schedule dermatology consultation with lesion biopsy."
+   ]
+  },
+  "citations": [
+   "[ECG | StatPearls [Internet]",
+   "[ECG | Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 20]",
+   "[XRAY | StatPearls [Internet]",
+   "[SKIN | Michalak-Stoma A et al. Clin Cosmet Investig Dermatol 2021;14:733-746, p. 6]",
+   "[SKIN | Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 3]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the three most decisive clinical claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source (from <context>) | Key Takeaway |\n|------|----------------------------|---------------------|-----------------------------------|--------------|\n| **1. Left ventricular hypertrophy (LVH) identified on ECG (probability 92.8 %)** | Advocate | **Supported** - The retrieved guideline describes the ECG features that define LVH (high R-wave amplitudes in leads I, aVL, V5, V6 and deep S-waves in V1-V2) and notes that ECG, while of limited sensitivity, has relatively high specificity for LVH. This aligns with the claim that an ECG can reliably suggest LVH when such voltage criteria are present. | \"Electrocardiography … high amplitudes of R waves in leads I, aVL, V5, and V6 … deep S waves in V1 and V2\" - *StatPearls, Left Ventricular Hypertrophy, Evaluation* | The model's high-probability LVH label is consistent with accepted ECG diagnostic criteria; further anatomic imaging (e.g., echo) is appropriate to confirm structural hypertrophy. |\n| **2. Myocardial infarction (MI) identified on ECG (probability 87.1 %)** | Both (Advocate flags as high-probability; Skeptic argues it may mimic LVH) | **Supported (partial)** - The guideline states that ECG is an integral, rapid component of the diagnostic work-up for suspected MI and that dynamic ECG changes are used to detect infarction. However, the guideline does not specify probability thresholds or differentiate acute vs. old MI, so while ECG can detect MI, the claim that the current ECG definitively indicates MI at 87 % probability is not directly corroborated by the cited text. | \"The ECG is an integral part of the diagnostic workup of patients with suspected MI … Acute myocardial ischemia is often associated with dynamic changes in ECG waveform\" - *Thygesen et al., Fourth Universal Definition of MI* | ECG can identify MI, but the guideline does not validate a specific probability cut-off; clinical correlation (symptoms, enzymes, serial ECGs) remains necessary before confirming MI. |\n| **3. Cardiomegaly on chest X-ray (probability 72.3 %)** | Advocate (and Skeptic as alternative explanation) | **Supported** - The guideline lists cardiomegaly as a radiographic finding and provides a differential diagnosis (including pericardial effusion, mediastinal masses, etc.). It confirms that an enlarged cardiac silhouette can be identified on a frontal chest X-ray, matching "
+ }
+]

@@ -1,0 +1,167 @@
+{
+  "_about": "Guideline knowledge base v2 (index medical-knowledge-base-v2). One entry per source document. Files live in data/rag_sources/ and are NOT committed (several are copyrighted); this manifest is the record of what was ingested. Entries whose file is missing are skipped by rag_build_kb.py with a warning (status 'pending_download': fetch the file manually from the URL and save it under 'file'). 'pages' are 1-based PDF pages of the file; 'start'/'end' trim text to one section. 'official' = guideline or consensus statement from a recognised body.",
+  "sources": [
+    {
+      "id": "nice-ng12-skin",
+      "title": "NICE NG12 Suspected cancer: recognition and referral - section 1.7 Skin cancers",
+      "citation": "NICE NG12 (2015, updated 2026), 1.7 Skin cancers",
+      "publisher": "National Institute for Health and Care Excellence (UK)",
+      "year": 2026, "modality": "skin", "official": true, "type": "pdf",
+      "file": "nice_ng12_suspected_cancer_2026.pdf", "pages": [29, 30],
+      "start": "1.7 Skin cancers", "end": "1.8 Head and neck",
+      "url": "https://www.nice.org.uk/guidance/ng12", "licence": "(c) NICE, all rights reserved; NICE notice of rights",
+      "strip": ["Suspected cancer: recognition and referral \\(NG12\\).*?Page \\d+ of \\d+"]
+    },
+    {
+      "id": "nice-ng12-lung",
+      "title": "NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers",
+      "citation": "NICE NG12 (2015, updated 2026), 1.1 Lung and pleural cancers",
+      "publisher": "National Institute for Health and Care Excellence (UK)",
+      "year": 2026, "modality": "xray", "official": true, "type": "pdf",
+      "file": "nice_ng12_suspected_cancer_2026.pdf", "pages": [9, 11],
+      "start": "1.1 Lung and pleural cancers", "end": "1.2 Upper gastrointestinal",
+      "url": "https://www.nice.org.uk/guidance/ng12", "licence": "(c) NICE, all rights reserved; NICE notice of rights",
+      "strip": ["Suspected cancer: recognition and referral \\(NG12\\).*?Page \\d+ of \\d+"]
+    },
+    {
+      "id": "eado-melanoma-2024",
+      "title": "European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics - Update 2024",
+      "citation": "Garbe C et al. EADO/EDF/EORTC melanoma guideline Part 1: Diagnostics. Eur J Cancer 2025;215:115152",
+      "publisher": "EADO, EDF, EORTC (Elsevier)", "year": 2024, "modality": "skin", "official": true, "type": "pdf",
+      "file": "skin/eado_2024_melanoma_guideline_part1_diagnostics.pdf",
+      "url": "https://doi.org/10.1016/j.ejca.2024.115152", "licence": "(c) Elsevier"
+    },
+    {
+      "id": "aafp-dermoscopy-2013",
+      "title": "Dermoscopy for the Family Physician",
+      "citation": "Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450",
+      "publisher": "American Academy of Family Physicians", "year": 2013, "modality": "skin", "official": false, "type": "pdf",
+      "file": "skin/aafp_2013_dermoscopy_family_physician.pdf",
+      "url": "https://www.aafp.org/pubs/afp/issues/2013/1001/p441.html", "licence": "(c) AAFP, private non-commercial use"
+    },
+    {
+      "id": "frontiers-dermoscopy-2019",
+      "title": "Dermoscopy of Melanoma and Non-melanoma Skin Cancers",
+      "citation": "Kato J et al. Dermoscopy of Melanoma and Non-melanoma Skin Cancers. Front Med 2019;6:180",
+      "publisher": "Frontiers in Medicine", "year": 2019, "modality": "skin", "official": false, "type": "pdf",
+      "file": "skin/frontiers_2019_dermoscopy_melanoma_nmsc.pdf",
+      "url": "https://doi.org/10.3389/fmed.2019.00180", "licence": "CC BY"
+    },
+    {
+      "id": "ccid-dermoscopy-2021",
+      "title": "Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series)",
+      "citation": "Michalak-Stoma A et al. Clin Cosmet Investig Dermatol 2021;14:733-746",
+      "publisher": "Dove Medical Press", "year": 2021, "modality": "skin", "official": false, "type": "pdf",
+      "file": "skin/ccid_2021_dermoscopy_skin_cancers_case_series.pdf",
+      "url": "https://doi.org/10.2147/CCID.S305924", "licence": "CC BY-NC 3.0"
+    },
+    {
+      "id": "bad-bcc-2021",
+      "title": "British Association of Dermatologists guidelines for the management of adults with basal cell carcinoma 2021",
+      "citation": "Nasr I et al. BAD guidelines for basal cell carcinoma 2021. Br J Dermatol 2021;185:899-920",
+      "publisher": "British Association of Dermatologists", "year": 2021, "modality": "skin", "official": true, "type": "pdf",
+      "file": "skin/bad_2021_bcc_guideline.pdf", "status": "pending_download",
+      "url": "https://doi.org/10.1111/bjd.20524", "licence": "free to access (BAD)"
+    },
+    {
+      "id": "bad-ak-2017",
+      "title": "British Association of Dermatologists' guidelines for the care of patients with actinic keratosis 2017",
+      "citation": "de Berker D et al. BAD guidelines for actinic keratosis 2017. Br J Dermatol 2017;176:20-43",
+      "publisher": "British Association of Dermatologists", "year": 2017, "modality": "skin", "official": true, "type": "pdf",
+      "file": "skin/bad_2017_actinic_keratosis_guideline.pdf", "status": "pending_download",
+      "url": "https://doi.org/10.1111/bjd.15107", "licence": "free to access (BAD)"
+    },
+    {
+      "id": "fleischner-glossary-2024",
+      "title": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+      "citation": "Bankier AA et al. Fleischner Society: Glossary of Terms for Thoracic Imaging. Radiology 2024;310(2):e232558",
+      "publisher": "Fleischner Society / RSNA", "year": 2024, "modality": "xray", "official": true, "type": "pmc_html",
+      "file": "xray/fleischner_2024_glossary_thoracic_imaging.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902601/", "licence": "(c) RSNA, free to read on PMC"
+    },
+    {
+      "id": "bts-pleural-2023",
+      "title": "British Thoracic Society Guideline for pleural disease (summary)",
+      "citation": "Roberts ME et al. British Thoracic Society Guideline for pleural disease. Thorax 2023;78:1143-1156",
+      "publisher": "British Thoracic Society", "year": 2023, "modality": "xray", "official": true, "type": "pdf",
+      "file": "xray/bts_2023_pleural_disease.pdf", "status": "pending_download",
+      "url": "https://doi.org/10.1136/thorax-2023-220304", "licence": "(c) BTS/BMJ, free to read"
+    },
+    {
+      "id": "nice-ng106-heart-failure",
+      "title": "NICE NG106 Chronic heart failure in adults: diagnosis and management",
+      "citation": "NICE NG106 (2018, updated)", "publisher": "National Institute for Health and Care Excellence (UK)",
+      "year": 2018, "modality": "xray", "official": true, "type": "pdf",
+      "file": "xray/nice_ng106_chronic_heart_failure.pdf", "status": "pending_download",
+      "url": "https://www.nice.org.uk/guidance/ng106", "licence": "(c) NICE, all rights reserved; NICE notice of rights",
+      "strip": ["Chronic heart failure in adults: diagnosis and management \\(NG106\\).*?Page \\d+ of \\d+"]
+    },
+    {
+      "id": "who-tb-cxr-2016",
+      "title": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+      "citation": "WHO. Chest radiography in tuberculosis detection: summary of current WHO recommendations. Geneva: WHO; 2016",
+      "publisher": "World Health Organization", "year": 2016, "modality": "xray", "official": true, "type": "pdf",
+      "file": "../RAG_WHO.pdf", "pages": [8, 21],
+      "url": "https://www.who.int/publications/i/item/9789241511506", "licence": "(c) WHO 2016"
+    },
+    {
+      "id": "udmi4-2018",
+      "title": "Fourth Universal Definition of Myocardial Infarction (2018)",
+      "citation": "Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651",
+      "publisher": "ESC/ACC/AHA/WHF", "year": 2018, "modality": "ecg", "official": true, "type": "pdf",
+      "file": "ecg/udmi4_2018_circulation.pdf", "status": "pending_download",
+      "url": "https://doi.org/10.1161/CIR.0000000000000617", "licence": "(c) ESC/ACC/AHA/WHF, free to read"
+    },
+    {
+      "id": "aha-ecg-part3-2009",
+      "title": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances",
+      "citation": "Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240",
+      "publisher": "AHA/ACCF/HRS", "year": 2009, "modality": "ecg", "official": true, "type": "pdf",
+      "file": "ecg/aha_ecg_part3_conduction_2009.pdf", "status": "pending_download",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.108.191095", "licence": "(c) AHA, free to read"
+    },
+    {
+      "id": "aha-ecg-part4-2009",
+      "title": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part IV: The ST Segment, T and U Waves, and the QT Interval",
+      "citation": "Rautaharju PM et al. AHA/ACCF/HRS ECG recommendations Part IV. Circulation 2009;119:e241-e250",
+      "publisher": "AHA/ACCF/HRS", "year": 2009, "modality": "ecg", "official": true, "type": "pdf",
+      "file": "ecg/aha_ecg_part4_st_t_2009.pdf", "status": "pending_download",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.108.191096", "licence": "(c) AHA, free to read"
+    },
+    {
+      "id": "aha-ecg-part5-2009",
+      "title": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part V: ECG Changes Associated With Cardiac Chamber Hypertrophy",
+      "citation": "Hancock EW et al. AHA/ACCF/HRS ECG recommendations Part V. Circulation 2009;119:e251-e261",
+      "publisher": "AHA/ACCF/HRS", "year": 2009, "modality": "ecg", "official": true, "type": "pdf",
+      "file": "ecg/aha_ecg_part5_hypertrophy_2009.pdf", "status": "pending_download",
+      "url": "https://www.ahajournals.org/journal/circ (Circulation 2009;119:e251)", "licence": "(c) AHA, free to read"
+    },
+    {
+      "id": "aha-ecg-part6-2009",
+      "title": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part VI: Acute Ischemia/Infarction",
+      "citation": "Wagner GS et al. AHA/ACCF/HRS ECG recommendations Part VI. Circulation 2009;119:e262-e270",
+      "publisher": "AHA/ACCF/HRS", "year": 2009, "modality": "ecg", "official": true, "type": "pdf",
+      "file": "ecg/aha_ecg_part6_ischemia_infarction_2009.pdf", "status": "pending_download",
+      "url": "https://www.ahajournals.org/journal/circ (Circulation 2009;119:e262)", "licence": "(c) AHA, free to read"
+    }
+  ],
+  "statpearls": {
+    "_about": "StatPearls chapters, taken from the official NCBI Bookshelf open-access archive (ftp.ncbi.nlm.nih.gov/pub/litarch, statpearls_NBK430685.tar.gz). Licence CC BY-NC-ND 4.0. Reference text, not guidelines (official=false). Files: data/rag_sources/statpearls/<article>.nxml, title -> modality below.",
+    "publisher": "StatPearls Publishing (NCBI Bookshelf)", "licence": "CC BY-NC-ND 4.0",
+    "chapters": {
+      "Cardiomegaly": "xray", "Pleural Effusion": "xray", "Pneumothorax Overview": "xray", "Atelectasis": "xray",
+      "Pulmonary Edema": "xray", "Chronic Obstructive Pulmonary Disease (COPD)": "xray",
+      "Idiopathic Pulmonary Fibrosis": "xray", "Hiatal Hernia": "xray", "Diaphragmatic Hernia": "xray",
+      "Solitary Pulmonary Nodule": "xray", "Community-Acquired Pneumonia": "xray", "Pneumomediastinum": "xray",
+      "Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis": "ecg",
+      "Acute ST-Segment Elevation Myocardial Infarction (STEMI)": "ecg", "ST Segment": "ecg", "ECG T Wave": "ecg",
+      "Left Ventricular Hypertrophy": "ecg", "Right Ventricular Hypertrophy": "ecg", "Right Bundle Branch Block": "ecg",
+      "Left Bundle Branch Block": "ecg", "Third-Degree Atrioventricular Block": "ecg",
+      "Second-Degree Atrioventricular Block": "ecg",
+      "Chest Pain: Evaluation and Exclusion of Myocardial Infarction and Angina": "ecg",
+      "Dermatofibroma": "skin", "Cherry Hemangioma": "skin", "Pyogenic Granuloma": "skin",
+      "Seborrheic Keratosis": "skin", "Dysplastic Nevus": "skin"
+    },
+    "skip_sections": ["References", "Review Questions", "Continuing Education Activity", "Enhancing Healthcare Team Outcomes", "Pearls and Other Issues", "Deterrence and Patient Education", "Disclosure", "Author Information", "Treatment / Management", "Complications", "Postoperative and Rehabilitation Care", "Consultations"]
+  }
+}

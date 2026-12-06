@@ -1,0 +1,340 @@
+{
+  "index": "medical-knowledge-base-v2",
+  "passages": 1845,
+  "sources": [
+    {
+      "id": "nice-ng12-skin",
+      "modality": "skin",
+      "official": true,
+      "units": 2,
+      "passages": 2
+    },
+    {
+      "id": "nice-ng12-lung",
+      "modality": "xray",
+      "official": true,
+      "units": 3,
+      "passages": 3
+    },
+    {
+      "id": "eado-melanoma-2024",
+      "modality": "skin",
+      "official": true,
+      "units": 20,
+      "passages": 107
+    },
+    {
+      "id": "aafp-dermoscopy-2013",
+      "modality": "skin",
+      "official": false,
+      "units": 16,
+      "passages": 58
+    },
+    {
+      "id": "frontiers-dermoscopy-2019",
+      "modality": "skin",
+      "official": false,
+      "units": 7,
+      "passages": 16
+    },
+    {
+      "id": "ccid-dermoscopy-2021",
+      "modality": "skin",
+      "official": false,
+      "units": 15,
+      "passages": 54
+    },
+    {
+      "id": "bad-bcc-2021",
+      "modality": "skin",
+      "official": true,
+      "units": 22,
+      "passages": 112
+    },
+    {
+      "id": "bad-ak-2017",
+      "modality": "skin",
+      "official": true,
+      "units": 24,
+      "passages": 115
+    },
+    {
+      "id": "fleischner-glossary-2024",
+      "modality": "xray",
+      "official": true,
+      "units": 77,
+      "passages": 99
+    },
+    {
+      "id": "bts-pleural-2023",
+      "modality": "xray",
+      "official": true,
+      "units": 42,
+      "passages": 237
+    },
+    {
+      "id": "who-tb-cxr-2016",
+      "modality": "xray",
+      "official": true,
+      "units": 14,
+      "passages": 66
+    },
+    {
+      "id": "udmi4-2018",
+      "modality": "ecg",
+      "official": true,
+      "units": 34,
+      "passages": 180
+    },
+    {
+      "id": "aha-ecg-part3-2009",
+      "modality": "ecg",
+      "official": true,
+      "units": 6,
+      "passages": 24
+    },
+    {
+      "id": "aha-ecg-part4-2009",
+      "modality": "ecg",
+      "official": true,
+      "units": 10,
+      "passages": 52
+    },
+    {
+      "id": "aha-ecg-part5-2009",
+      "modality": "ecg",
+      "official": true,
+      "units": 11,
+      "passages": 55
+    },
+    {
+      "id": "aha-ecg-part6-2009",
+      "modality": "ecg",
+      "official": true,
+      "units": 9,
+      "passages": 47
+    },
+    {
+      "id": "statpearls-cardiomegaly",
+      "modality": "xray",
+      "official": false,
+      "units": 8,
+      "passages": 16
+    },
+    {
+      "id": "statpearls-pleural-effusion",
+      "modality": "xray",
+      "official": false,
+      "units": 8,
+      "passages": 22
+    },
+    {
+      "id": "statpearls-pneumothorax-overview",
+      "modality": "xray",
+      "official": false,
+      "units": 7,
+      "passages": 15
+    },
+    {
+      "id": "statpearls-atelectasis",
+      "modality": "xray",
+      "official": false,
+      "units": 8,
+      "passages": 12
+    },
+    {
+      "id": "statpearls-pulmonary-edema",
+      "modality": "xray",
+      "official": false,
+      "units": 8,
+      "passages": 40
+    },
+    {
+      "id": "statpearls-chronic-obstructive-pulmonary-disease-co",
+      "modality": "xray",
+      "official": false,
+      "units": 10,
+      "passages": 35
+    },
+    {
+      "id": "statpearls-idiopathic-pulmonary-fibrosis",
+      "modality": "xray",
+      "official": false,
+      "units": 9,
+      "passages": 30
+    },
+    {
+      "id": "statpearls-hiatal-hernia",
+      "modality": "xray",
+      "official": false,
+      "units": 8,
+      "passages": 21
+    },
+    {
+      "id": "statpearls-diaphragmatic-hernia",
+      "modality": "xray",
+      "official": false,
+      "units": 8,
+      "passages": 26
+    },
+    {
+      "id": "statpearls-solitary-pulmonary-nodule",
+      "modality": "xray",
+      "official": false,
+      "units": 9,
+      "passages": 21
+    },
+    {
+      "id": "statpearls-community-acquired-pneumonia",
+      "modality": "xray",
+      "official": false,
+      "units": 8,
+      "passages": 18
+    },
+    {
+      "id": "statpearls-pneumomediastinum",
+      "modality": "xray",
+      "official": false,
+      "units": 8,
+      "passages": 11
+    },
+    {
+      "id": "statpearls-electrocardiogram-fundamentals-interpret",
+      "modality": "ecg",
+      "official": false,
+      "units": 11,
+      "passages": 45
+    },
+    {
+      "id": "statpearls-acute-st-segment-elevation-myocardial-in",
+      "modality": "ecg",
+      "official": false,
+      "units": 8,
+      "passages": 22
+    },
+    {
+      "id": "statpearls-st-segment",
+      "modality": "ecg",
+      "official": false,
+      "units": 3,
+      "passages": 13
+    },
+    {
+      "id": "statpearls-ecg-t-wave",
+      "modality": "ecg",
+      "official": false,
+      "units": 8,
+      "passages": 22
+    },
+    {
+      "id": "statpearls-left-ventricular-hypertrophy",
+      "modality": "ecg",
+      "official": false,
+      "units": 10,
+      "passages": 33
+    },
+    {
+      "id": "statpearls-right-ventricular-hypertrophy",
+      "modality": "ecg",
+      "official": false,
+      "units": 9,
+      "passages": 41
+    },
+    {
+      "id": "statpearls-right-bundle-branch-block",
+      "modality": "ecg",
+      "official": false,
+      "units": 8,
+      "passages": 10
+    },
+    {
+      "id": "statpearls-left-bundle-branch-block",
+      "modality": "ecg",
+      "official": false,
+      "units": 8,
+      "passages": 24
+    },
+    {
+      "id": "statpearls-third-degree-atrioventricular-block",
+      "modality": "ecg",
+      "official": false,
+      "units": 8,
+      "passages": 13
+    },
+    {
+      "id": "statpearls-second-degree-atrioventricular-block",
+      "modality": "ecg",
+      "official": false,
+      "units": 8,
+      "passages": 11
+    },
+    {
+      "id": "statpearls-chest-pain-evaluation-and-exclusion-of-m",
+      "modality": "ecg",
+      "official": false,
+      "units": 9,
+      "passages": 33
+    },
+    {
+      "id": "statpearls-dermatofibroma",
+      "modality": "skin",
+      "official": false,
+      "units": 8,
+      "passages": 18
+    },
+    {
+      "id": "statpearls-cherry-hemangioma",
+      "modality": "skin",
+      "official": false,
+      "units": 8,
+      "passages": 11
+    },
+    {
+      "id": "statpearls-pyogenic-granuloma",
+      "modality": "skin",
+      "official": false,
+      "units": 8,
+      "passages": 19
+    },
+    {
+      "id": "statpearls-seborrheic-keratosis",
+      "modality": "skin",
+      "official": false,
+      "units": 9,
+      "passages": 23
+    },
+    {
+      "id": "statpearls-dysplastic-nevus",
+      "modality": "skin",
+      "official": false,
+      "units": 8,
+      "passages": 13
+    }
+  ],
+  "missing": [
+    {
+      "id": "nice-ng106-heart-failure",
+      "title": "NICE NG106 Chronic heart failure in adults: diagnosis and management",
+      "citation": "NICE NG106 (2018, updated)",
+      "publisher": "National Institute for Health and Care Excellence (UK)",
+      "year": 2018,
+      "modality": "xray",
+      "official": true,
+      "type": "pdf",
+      "file": "xray/nice_ng106_chronic_heart_failure.pdf",
+      "status": "pending_download",
+      "url": "https://www.nice.org.uk/guidance/ng106",
+      "licence": "(c) NICE, all rights reserved; NICE notice of rights",
+      "strip": [
+        "Chronic heart failure in adults: diagnosis and management \\(NG106\\).*?Page \\d+ of \\d+"
+      ]
+    }
+  ],
+  "passages_by_modality": {
+    "skin": 548,
+    "xray": 672,
+    "ecg": 625
+  },
+  "estimated_embedding_tokens": 490123,
+  "longest_passage_chars": 1253
+}

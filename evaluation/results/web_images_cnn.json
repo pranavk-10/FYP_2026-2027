@@ -1,0 +1,500 @@
+[
+ {
+  "file": "ecg_anterior_mi.jpg",
+  "modality": "ecg",
+  "expected": "MI (anterior)",
+  "source": "https://commons.wikimedia.org/wiki/File:12_lead_generated_anterior_MI.JPG",
+  "licence": "Public domain",
+  "seconds": 4.4,
+  "primary": "Ventricular Hypertrophy",
+  "p": 0.892,
+  "normality": 0.0883,
+  "malignancy": null,
+  "refer": false,
+  "refer_reason": null,
+  "detected": [
+   "Ventricular Hypertrophy"
+  ],
+  "watchlist": [
+   "ST/T-wave Changes"
+  ],
+  "top3": [
+   [
+    "Ventricular Hypertrophy",
+    0.892,
+    "detected"
+   ],
+   [
+    "ST/T-wave Changes",
+    0.187,
+    "watchlist"
+   ],
+   [
+    "Conduction Disturbance",
+    0.186,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "ecg_inferior_mi.jpg",
+  "modality": "ecg",
+  "expected": "MI (inferior)",
+  "source": "https://commons.wikimedia.org/wiki/File:12_lead_generated_inferior_MI.JPG",
+  "licence": "Public domain",
+  "seconds": 0.4,
+  "primary": "Conduction Disturbance",
+  "p": 0.742,
+  "normality": 0.0055,
+  "malignancy": null,
+  "refer": false,
+  "refer_reason": null,
+  "detected": [
+   "Conduction Disturbance",
+   "ST/T-wave Changes",
+   "Ventricular Hypertrophy"
+  ],
+  "watchlist": [
+   "Myocardial Infarction"
+  ],
+  "top3": [
+   [
+    "Conduction Disturbance",
+    0.742,
+    "detected"
+   ],
+   [
+    "ST/T-wave Changes",
+    0.687,
+    "detected"
+   ],
+   [
+    "Myocardial Infarction",
+    0.395,
+    "watchlist"
+   ]
+  ]
+ },
+ {
+  "file": "ecg_lbbb.jpg",
+  "modality": "ecg",
+  "expected": "Conduction disturbance (LBBB)",
+  "source": "https://commons.wikimedia.org/wiki/File:Left_Bundle_Branch_Block_ECG_Unlabeled.jpg",
+  "licence": "CC BY-SA 3.0",
+  "seconds": 0.4,
+  "primary": "Ventricular Hypertrophy",
+  "p": 0.964,
+  "normality": 0.004,
+  "malignancy": null,
+  "refer": false,
+  "refer_reason": null,
+  "detected": [
+   "Ventricular Hypertrophy",
+   "ST/T-wave Changes"
+  ],
+  "watchlist": [],
+  "top3": [
+   [
+    "Ventricular Hypertrophy",
+    0.964,
+    "detected"
+   ],
+   [
+    "ST/T-wave Changes",
+    0.892,
+    "detected"
+   ],
+   [
+    "Myocardial Infarction",
+    0.156,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "ecg_lvh.jpg",
+  "modality": "ecg",
+  "expected": "Hypertrophy (LVH)",
+  "source": "https://commons.wikimedia.org/wiki/File:Left_Ventricular_Hypertrophy_Unlabeled.jpg",
+  "licence": "CC BY-SA 3.0",
+  "seconds": 0.4,
+  "primary": "Ventricular Hypertrophy",
+  "p": 0.928,
+  "normality": 0.0015,
+  "malignancy": null,
+  "refer": false,
+  "refer_reason": null,
+  "detected": [
+   "Ventricular Hypertrophy",
+   "Myocardial Infarction",
+   "ST/T-wave Changes"
+  ],
+  "watchlist": [
+   "Conduction Disturbance"
+  ],
+  "top3": [
+   [
+    "Ventricular Hypertrophy",
+    0.928,
+    "detected"
+   ],
+   [
+    "Myocardial Infarction",
+    0.871,
+    "detected"
+   ],
+   [
+    "ST/T-wave Changes",
+    0.798,
+    "detected"
+   ]
+  ]
+ },
+ {
+  "file": "ecg_normal_sinus.jpg",
+  "modality": "ecg",
+  "expected": "Normal",
+  "source": "https://commons.wikimedia.org/wiki/File:12_lead_generated_sinus_rhythm.JPG",
+  "licence": "Public domain",
+  "seconds": 0.4,
+  "primary": "Conduction Disturbance (watchlist - needs clinical correlation)",
+  "p": 0.392,
+  "normality": 0.8745,
+  "malignancy": null,
+  "refer": true,
+  "refer_reason": "Borderline: model leans normal (87%) but cannot rule out Conduction Disturbance (39%).",
+  "detected": [],
+  "watchlist": [
+   "Conduction Disturbance"
+  ],
+  "top3": [
+   [
+    "Normal ECG",
+    0.875,
+    "detected"
+   ],
+   [
+    "Conduction Disturbance",
+    0.392,
+    "watchlist"
+   ],
+   [
+    "Ventricular Hypertrophy",
+    0.057,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "skin_angioma.jpg",
+  "modality": "skin",
+  "expected": "Vascular lesion (angioma)",
+  "source": "https://commons.wikimedia.org/wiki/File:Dermatoscopy_Angioma.jpg",
+  "licence": "CC BY-SA 4.0",
+  "seconds": 0.3,
+  "primary": "Basal Cell Carcinoma",
+  "p": 0.593,
+  "normality": null,
+  "malignancy": 0.6091,
+  "refer": false,
+  "refer_reason": null,
+  "detected": [
+   "Basal Cell Carcinoma",
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [],
+  "top3": [
+   [
+    "Basal Cell Carcinoma",
+    0.593,
+    "detected"
+   ],
+   [
+    "Melanocytic Nevus",
+    0.256,
+    "detected"
+   ],
+   [
+    "Vascular Lesion",
+    0.127,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "skin_melanoma_in_situ.jpg",
+  "modality": "skin",
+  "expected": "Melanoma (in situ)",
+  "source": "https://commons.wikimedia.org/wiki/File:Superficial_spreading_melanoma_in_situ_on_dermoscopy.jpg",
+  "licence": "CC BY 4.0",
+  "seconds": 0.0,
+  "primary": "Benign Keratosis-like Lesion (below decision threshold - needs clinical correlation)",
+  "p": 0.486,
+  "normality": null,
+  "malignancy": 0.1848,
+  "refer": true,
+  "refer_reason": "Low confidence: top class Benign Keratosis-like Lesion at 49%.",
+  "detected": [
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [
+   "Benign Keratosis-like Lesion"
+  ],
+  "top3": [
+   [
+    "Benign Keratosis-like Lesion",
+    0.486,
+    "watchlist"
+   ],
+   [
+    "Melanocytic Nevus",
+    0.325,
+    "detected"
+   ],
+   [
+    "Melanoma",
+    0.182,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "skin_nevus.jpg",
+  "modality": "skin",
+  "expected": "Melanocytic nevus",
+  "source": "https://commons.wikimedia.org/wiki/File:Dermatoscopy_Nevus_Reticular.jpg",
+  "licence": "CC BY-SA 4.0",
+  "seconds": 0.0,
+  "primary": "Melanocytic Nevus",
+  "p": 0.973,
+  "normality": null,
+  "malignancy": 0.0191,
+  "refer": false,
+  "refer_reason": null,
+  "detected": [
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [],
+  "top3": [
+   [
+    "Melanocytic Nevus",
+    0.973,
+    "detected"
+   ],
+   [
+    "Melanoma",
+    0.009,
+    "unlikely"
+   ],
+   [
+    "Basal Cell Carcinoma",
+    0.008,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "skin_seb_keratosis.jpg",
+  "modality": "skin",
+  "expected": "Benign keratosis (seborrheic)",
+  "source": "https://commons.wikimedia.org/wiki/File:Dermatoscopy_SebK.jpg",
+  "licence": "CC BY-SA 4.0",
+  "seconds": 0.0,
+  "primary": "Melanocytic Nevus",
+  "p": 0.482,
+  "normality": null,
+  "malignancy": 0.1779,
+  "refer": true,
+  "refer_reason": "Low confidence: top class Melanocytic Nevus at 48%. Cannot rule out Actinic Keratosis / Intraepithelial Carcinoma (7%, above its high-sensitivity watch threshold).",
+  "detected": [
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [
+   "Actinic Keratosis / Intraepithelial Carcinoma"
+  ],
+  "top3": [
+   [
+    "Melanocytic Nevus",
+    0.482,
+    "detected"
+   ],
+   [
+    "Vascular Lesion",
+    0.227,
+    "unlikely"
+   ],
+   [
+    "Benign Keratosis-like Lesion",
+    0.078,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "xray_lobar_pneumonia.jpg",
+  "modality": "xray",
+  "expected": "Pneumonia / consolidation",
+  "source": "https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg",
+  "licence": "CC0",
+  "seconds": 10.6,
+  "primary": "No Finding (Normal)",
+  "p": 0.809,
+  "normality": 0.8091330528259277,
+  "malignancy": null,
+  "refer": null,
+  "refer_reason": null,
+  "detected": [],
+  "watchlist": [],
+  "top3": [
+   [
+    "Pulmonary Infiltration",
+    0.086,
+    "unlikely"
+   ],
+   [
+    "Atelectasis (Lung Collapse)",
+    0.036,
+    "unlikely"
+   ],
+   [
+    "Pneumothorax (Collapsed Lung)",
+    0.02,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "xray_nih_cardiomegaly.png",
+  "modality": "xray",
+  "expected": "Cardiomegaly (NIH ChestX-ray14 00000001_001)",
+  "source": "https://commons.wikimedia.org/wiki/File:00000001_001_lung.png",
+  "licence": "CC0",
+  "seconds": 0.2,
+  "primary": "Cardiomegaly (Enlarged Heart)",
+  "p": 0.723,
+  "normality": 0.2623414099216461,
+  "malignancy": null,
+  "refer": null,
+  "refer_reason": null,
+  "detected": [
+   "Cardiomegaly (Enlarged Heart)"
+  ],
+  "watchlist": [],
+  "top3": [
+   [
+    "Cardiomegaly (Enlarged Heart)",
+    0.723,
+    "detected"
+   ],
+   [
+    "Pulmonary Infiltration",
+    0.022,
+    "unlikely"
+   ],
+   [
+    "Atelectasis (Lung Collapse)",
+    0.006,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "xray_normal.jpg",
+  "modality": "xray",
+  "expected": "No Finding",
+  "source": "https://commons.wikimedia.org/wiki/File:Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg",
+  "licence": "CC0",
+  "seconds": 0.2,
+  "primary": "No Finding (Normal)",
+  "p": 0.879,
+  "normality": 0.8792136907577515,
+  "malignancy": null,
+  "refer": null,
+  "refer_reason": null,
+  "detected": [],
+  "watchlist": [],
+  "top3": [
+   [
+    "Pneumothorax (Collapsed Lung)",
+    0.032,
+    "unlikely"
+   ],
+   [
+    "Pulmonary Infiltration",
+    0.029,
+    "unlikely"
+   ],
+   [
+    "Pulmonary Nodule",
+    0.024,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "xray_pleural_effusion.jpg",
+  "modality": "xray",
+  "expected": "Effusion",
+  "source": "https://commons.wikimedia.org/wiki/File:Pleural_effusion.jpg",
+  "licence": "Public domain",
+  "seconds": 0.2,
+  "primary": "No Finding (Normal)",
+  "p": 0.774,
+  "normality": 0.7744428515434265,
+  "malignancy": null,
+  "refer": null,
+  "refer_reason": null,
+  "detected": [],
+  "watchlist": [],
+  "top3": [
+   [
+    "Pulmonary Infiltration",
+    0.111,
+    "unlikely"
+   ],
+   [
+    "Pleural Effusion",
+    0.042,
+    "unlikely"
+   ],
+   [
+    "Lung Consolidation",
+    0.027,
+    "unlikely"
+   ]
+  ]
+ },
+ {
+  "file": "xray_pneumothorax.jpg",
+  "modality": "xray",
+  "expected": "Pneumothorax",
+  "source": "https://commons.wikimedia.org/wiki/File:Pneumothorax_CXR.jpg",
+  "licence": "CC BY-SA 2.5",
+  "seconds": 0.2,
+  "primary": "No Finding (Normal)",
+  "p": 0.728,
+  "normality": 0.7282000184059143,
+  "malignancy": null,
+  "refer": null,
+  "refer_reason": null,
+  "detected": [],
+  "watchlist": [],
+  "top3": [
+   [
+    "Lung Mass",
+    0.084,
+    "unlikely"
+   ],
+   [
+    "Pleural Effusion",
+    0.05,
+    "unlikely"
+   ],
+   [
+    "Pleural Thickening",
+    0.042,
+    "unlikely"
+   ]
+  ]
+ }
+]

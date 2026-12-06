@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { FileText, Upload } from 'lucide-react';
-import { TESTS, formatBytes } from '../lib/tests';
+import { SAMPLES, TESTS, formatBytes } from '../lib/tests';
 
 function InputRow({ test, file, preview, onSelect, onRemove, disabled }) {
   const inputRef = useRef(null);
@@ -75,22 +75,37 @@ function InputRow({ test, file, preview, onSelect, onRemove, disabled }) {
 }
 
 export default function CaseInputs({
-  files, previews, onSelect, onRemove, onAnalyze, onLoadSample, busy, options, setOptions,
+  files, previews, onSelect, onRemove, onAnalyze, onLoadSample, loadedSample, busy, options, setOptions,
 }) {
   const count = Object.values(files).filter(Boolean).length;
 
   return (
     <section className="bg-paper border border-line rounded no-print">
-      <div className="px-5 sm:px-6 pt-5 pb-2 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="px-5 sm:px-6 pt-5 pb-2 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">Case inputs</h2>
           <p className="text-sm text-muted">Add any combination of tests. Each is analysed by its own model, then reviewed together.</p>
         </div>
-        <button type="button" onClick={onLoadSample} disabled={busy}
-          className="text-sm text-accent hover:underline disabled:opacity-50">
-          Load sample case
-        </button>
+        <div className="flex items-center gap-2 text-sm" role="group" aria-label="Load a sample case">
+          <span className="text-muted">Load sample:</span>
+          {SAMPLES.map((s) => (
+            <button key={s.id} type="button" onClick={() => onLoadSample(s)} disabled={busy} title={s.summary}
+              aria-label={s.name} aria-pressed={loadedSample?.id === s.id}
+              className={`px-2.5 py-1 rounded border transition-colors disabled:opacity-50
+                ${loadedSample?.id === s.id ? 'border-accent bg-accent-wash text-accent' : 'border-line text-accent hover:border-accent'}`}>
+              {s.name}
+            </button>
+          ))}
+        </div>
       </div>
+      {loadedSample && (
+        <p className="px-5 sm:px-6 text-sm text-muted">
+          <span className="font-medium text-ink">{loadedSample.name}:</span> {loadedSample.summary}.
+          <span className="block text-xs text-faint mt-0.5">
+            Sources: {loadedSample.sources}. Images come from different people; this is a demonstration case, not one patient.
+          </span>
+        </p>
+      )}
 
       <div className="px-5 sm:px-6">
         {TESTS.map((t) => (

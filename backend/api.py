@@ -469,13 +469,16 @@ async def analyze_multimodal(
                 if lab_values.get("platelets"):
                     plt = lab_values["platelets"]
                     lab_findings.append(f"Platelets: {plt['value']} {plt['unit']} ({plt['flag']})")
-                    if plt["flag"] != "normal":
+                    if plt["flag"] in ("low", "high"):
                         combined_input["evidence"]["positive_findings"].append(
                             f"[LAB] Abnormal platelet count ({plt['value']} {plt['unit']}, {plt['flag']})."
                         )
                 # Other abnormalities
                 for abn in lab_values.get("other_abnormalities", []):
                     combined_input["evidence"]["positive_findings"].append(f"[LAB] {abn}")
+                # Values the reader could not trust (impossible numbers): ask for the report, never treat as findings
+                for note in lab_values.get("unverified_values", []):
+                    combined_input["evidence"]["negative_findings"].append(f"[LAB] {note}")
 
         # Seed LangGraph State with combined input
         initial_state = {

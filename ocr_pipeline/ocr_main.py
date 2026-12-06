@@ -22,6 +22,22 @@ except ImportError:
         from ocr_parser import extract_cbc_json
 
 
+MIN_OCR_WIDTH = 2400   # px; smaller images are upscaled so decimal points survive OCR ("31.5" was read as "315")
+TESSERACT_CONFIG = "--psm 6"   # read the page as one block, line by line: keeps each table row together
+# (the default layout mode read a scanned table column by column, so values drifted onto the wrong tests)
+
+
+def ocr_image(img: Image.Image) -> str:
+    """Tesseract on a lab report image: greyscale, upscale small images, light contrast stretch, row mode."""
+    from PIL import ImageOps
+    img = ImageOps.exif_transpose(img).convert("L")
+    if img.width < MIN_OCR_WIDTH:
+        scale = MIN_OCR_WIDTH / img.width
+        img = img.resize((MIN_OCR_WIDTH, int(img.height * scale)), Image.LANCZOS)
+    img = ImageOps.autocontrast(img, cutoff=1)
+    return pytesseract.image_to_string(img, config=TESSERACT_CONFIG).strip()
+
+
 def extract_text(file_path: str) -> str:
     """Extracts raw text from an image or PDF file on disk."""
     try:
@@ -32,29 +48,12 @@ def extract_text(file_path: str) -> str:
 
         # IMAGE
         if extension in [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff"]:
-            img = Image.open(file_path)
-            extracted_text = pytesseract.image_to_string(img)
-            return extracted_text.strip()
+            return ocr_image(Image.open(file_path))
 
         # PDF
         elif extension == ".pdf":
-            try:
-                from pdf2image import convert_from_path
-                pages = convert_from_path(file_path, dpi=300)
-                all_text = []
-                for page_number, page in enumerate(pages, start=1):
-                    text = pytesseract.image_to_string(page)
-                    all_text.append(f"--- Page {page_number} ---\n{text.strip()}")
-                return "\n\n".join(all_text)
-            except Exception as pdf_err:
-                # Graceful fallback: try pypdf if poppler is missing
-                try:
-                    import pypdf
-                    reader = pypdf.PdfReader(file_path)
-                    all_text = [p.extract_text() or "" for p in reader.pages]
-                    return "\n\n".join(all_text).strip()
-                except Exception:
-                    raise pdf_err
+            with open(file_path, "rb") as f:
+                return pdf_text(f.read())
 
         else:
             return f"Unsupported file type: {extension}"
@@ -72,38 +71,39 @@ def extract_text_from_bytes(file_bytes: bytes, filename: str = "report.jpg") -> 
     # Images: Process directly in-memory with PIL & pytesseract
     if extension in [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff"]:
         print(f"[OCR] Image format detected ({extension}). Running Tesseract OCR...")
-        img = Image.open(io.BytesIO(file_bytes))
-        text = pytesseract.image_to_string(img).strip()
+        text = ocr_image(Image.open(io.BytesIO(file_bytes)))
         print(f"[OCR] Tesseract extracted {len(text)} characters.")
         return text
 
-    # PDFs: Try pdf2image via temp file, with pypdf fallback
     elif extension == ".pdf":
-        print(f"[OCR] PDF document detected. Converting pages to 300 DPI images...")
+        print("[OCR] PDF document detected.")
         try:
-            from pdf2image import convert_from_bytes
-            pages = convert_from_bytes(file_bytes, dpi=300)
-            print(f"[OCR] Found {len(pages)} page(s). Running OCR per page...")
-            all_text = []
-            for page_number, page in enumerate(pages, start=1):
-                text = pytesseract.image_to_string(page).strip()
-                print(f"[OCR]   -> Page {page_number}/{len(pages)}: {len(text)} characters extracted")
-                all_text.append(f"--- Page {page_number} ---\n{text}")
-            return "\n\n".join(all_text)
-        except Exception as e:
-            print(f"[OCR] pdf2image conversion failed ({str(e)}). Falling back to pypdf...")
-            try:
-                import pypdf
-                reader = pypdf.PdfReader(io.BytesIO(file_bytes))
-                all_text = [p.extract_text() or "" for p in reader.pages]
-                text = "\n\n".join(all_text).strip()
-                print(f"[OCR] pypdf extracted {len(text)} characters across {len(reader.pages)} page(s).")
-                return text
-            except Exception as err:
-                raise RuntimeError(f"Failed to extract text from PDF: {str(err)}")
+            return pdf_text(file_bytes)
+        except Exception as err:
+            raise RuntimeError(f"Failed to extract text from PDF: {str(err)}")
 
     else:
         raise ValueError(f"Unsupported file format: {extension}")
+
+
+def pdf_text(file_bytes: bytes) -> str:
+    """Text of every PDF page: the embedded text layer when the page has one (digital reports), otherwise
+    OCR of the page rendered at 300 DPI (scanned reports). Uses PyMuPDF, so no Poppler install is needed
+    (the old pdf2image path needed Poppler and fell back to text-layer only, which returns nothing for scans)."""
+    import pymupdf
+    doc = pymupdf.open(stream=file_bytes, filetype="pdf")
+    pages = []
+    for number, page in enumerate(doc, start=1):
+        text = page.get_text().strip()
+        if len(text) < 50:   # no usable text layer: scanned page
+            pix = page.get_pixmap(dpi=300)
+            text = ocr_image(Image.frombytes("RGB", (pix.width, pix.height), pix.samples))
+            method = "OCR (scanned page)"
+        else:
+            method = "text layer"
+        print(f"[OCR]   -> Page {number}/{doc.page_count}: {len(text)} characters ({method})")
+        pages.append(f"--- Page {number} ---\n{text}")
+    return "\n\n".join(pages)
 
 
 # Standard adult reference ranges, used when the report does not print its own range.
@@ -158,26 +158,47 @@ def _sex_key(gender):
     return "M" if g in ("m", "male") else "F" if g in ("f", "female") else "any"
 
 
-def _plausible_range(value, low, high):
-    """True if a printed range looks usable for this value (guards against unit mix-ups in extraction)."""
+# Values outside these bounds (in the normalised units) are not physiologically possible for an adult CBC and
+# almost always come from an OCR or unit error (e.g. a lost decimal point: haematocrit "315 %"). They are marked
+# 'unverified' instead of being flagged, so the agents are told to check the report rather than given a false
+# abnormality.
+PLAUSIBLE = {"hemoglobin": (2, 25), "rbc": (0.8, 9), "hematocrit": (8, 75), "wbc": (300, 300000),
+             "platelets": (2000, 2000000), "mcv": (45, 150), "mch": (10, 50), "mchc": (20, 45),
+             "neutrophils": (0, 100), "lymphocytes": (0, 100), "monocytes": (0, 100), "eosinophils": (0, 100),
+             "basophils": (0, 100)}
+
+
+def _plausible_range(key, value, low, high):
+    """True if a printed range looks usable: positive, ordered, near the value's scale, and within a factor
+    of 3 of the standard adult range (a misread range such as platelets '15-41 lakhs' instead of '1.5-4.1'
+    becomes 1,500,000-4,100,000 and is rejected)."""
     if low is None or high is None or low < 0 or high <= low:
         return False
-    return high * 50 >= value and (low == 0 or low <= value * 50)
+    if not (high * 50 >= value and (low == 0 or low <= value * 50)):
+        return False
+    d_low, d_high = DEFAULT_RANGES[key]["any"]
+    mid, d_mid = (low + high) / 2, (d_low + d_high) / 2
+    return d_mid / 3 <= mid <= d_mid * 3
 
 
 def _flag_parameter(key, item, sex):
     value = item.get("value")
     if value is None:
         return None
+    unit = item.get("unit") or DEFAULT_UNITS.get(key, "%")
+    lo_ok, hi_ok = PLAUSIBLE[key]
+    if not lo_ok <= value <= hi_ok:
+        return {"value": value, "unit": unit, "flag": "unverified", "reference_low": None, "reference_high": None,
+                "range_source": "value outside the possible range: probable reading error"}
     low, high = item.get("reference_low"), item.get("reference_high")
-    if _plausible_range(value, low, high):
+    if _plausible_range(key, value, low, high):
         source = "report"
     else:
         ranges = DEFAULT_RANGES[key]
         low, high = ranges.get(sex, ranges["any"])
         source = "standard adult range"
     flag = "low" if value < low else "high" if value > high else "normal"
-    return {"value": value, "unit": item.get("unit") or DEFAULT_UNITS.get(key, "%"), "flag": flag,
+    return {"value": value, "unit": unit, "flag": flag,
             "reference_low": low, "reference_high": high, "range_source": source}
 
 
@@ -192,13 +213,16 @@ def _enrich_clinical_flags(raw_json: Dict[str, Any]) -> Dict[str, Any]:
     sex = _sex_key(patient.get("gender"))
     age = patient.get("age")
 
-    flags, abnormalities = {}, []
+    flags, abnormalities, unverified = {}, [], []
     for key in DEFAULT_RANGES:
         result = _flag_parameter(key, cbc.get(key) or {}, sex)
         if result is None:
             continue
         flags[key] = result
-        if result["flag"] != "normal":
+        if result["flag"] == "unverified":
+            unverified.append(f"{LAB_NAMES[key]} read as {result['value']:g} {result['unit']}, which is not possible; "
+                              "probable reading error, check the original report")
+        elif result["flag"] != "normal":
             fmt = lambda x: f"{x:g}"
             abnormalities.append(
                 f"{'Low' if result['flag'] == 'low' else 'High'} {LAB_NAMES[key]} "
@@ -221,6 +245,7 @@ def _enrich_clinical_flags(raw_json: Dict[str, Any]) -> Dict[str, Any]:
         "wbc_count": headline("wbc"),
         "platelets": headline("platelets"),
         "other_abnormalities": abnormalities,
+        "unverified_values": unverified,
         "range_note": note,
     }
 

@@ -21,16 +21,25 @@ function parseTurns(transcript) {
   });
 }
 
-/** "[SOURCE, Page N]:\ntext" blocks from the RAG context. */
+/**
+ * "[SOURCE, location]:\ntext" blocks from the RAG context (location is "p. N", "section: X" or, for the
+ * older index, "Page N"). Lines like "[ECG]: No guideline passage ..." mark modalities with no relevant text.
+ */
 function parsePassages(context) {
   if (!context) return [];
-  const parts = context.split(/\[([^\]]+?), Page ([^\]]+?)\]:\n/);
-  // split() with two capture groups gives [before, source, page, text, source, page, text, ...]
+  const parts = context.split(/\[([^\]\n]+)\]:\n/);
+  // split() with one capture group gives [before, source, text, source, text, ...]
   const out = [];
-  for (let k = 1; k < parts.length; k += 3) {
-    out.push({ source: parts[k], page: String(parts[k + 1]).replace(/\.0$/, ''), text: (parts[k + 2] || '').trim() });
+  for (let k = 1; k < parts.length; k += 2) {
+    const text = (parts[k + 1] || '').split(/\n\n\[[A-Z]+\]: No guideline passage/)[0].trim();
+    out.push({ source: parts[k].replace(/(Page \d+)\.0$/, '$1'), text });
   }
   return out;
+}
+
+/** Modalities for which the search found nothing relevant enough. */
+function parseNoMatch(context) {
+  return [...(context || '').matchAll(/\[([A-Z]+)\]: No guideline passage/g)].map((m) => m[1]);
 }
 
 export default function Discussion({ transcript = [], retrievedContext = '' }) {
@@ -38,8 +47,10 @@ export default function Discussion({ transcript = [], retrievedContext = '' }) {
   const turns = parseTurns(transcript);
   const rounds = turns.reduce((n, t) => Math.max(n, t.round), 1);
   const passages = parsePassages(retrievedContext);
-  // The backend marks a failed or empty guideline search with this prefix (multi_agent/rag_config.py)
-  const retrievalFailed = !passages.length || retrievedContext.startsWith('GUIDELINE_RETRIEVAL_UNAVAILABLE');
+  const noMatch = parseNoMatch(retrievedContext);
+  // The backend marks a failed guideline search with this prefix (multi_agent/rag_config.py)
+  const retrievalFailed = retrievedContext.startsWith('GUIDELINE_RETRIEVAL_UNAVAILABLE');
+  const noPassages = !retrievalFailed && !passages.length;
 
   return (
     <section className="px-5 sm:px-6 py-5 border-b border-line">
@@ -49,13 +60,21 @@ export default function Discussion({ transcript = [], retrievedContext = '' }) {
           <span className="ml-2 text-sm text-muted">
             {turns.length} contributions over {rounds} {rounds === 1 ? 'round' : 'rounds'}
           </span>
-          {retrievalFailed && <span className="ml-2 text-sm text-caution">· no guideline passages retrieved</span>}
+          {(retrievalFailed || noPassages) && (
+            <span className="ml-2 text-sm text-caution">· no guideline passages retrieved</span>
+          )}
         </summary>
 
         {retrievalFailed && (
           <p className="mt-3 text-sm text-caution max-w-3xl">
             Guideline retrieval was unavailable for this case, so the evidence check used general clinical
             knowledge only and cites no guideline documents.
+          </p>
+        )}
+        {!retrievalFailed && noMatch.length > 0 && (
+          <p className="mt-3 text-sm text-caution max-w-3xl">
+            No sufficiently relevant guideline passage was found for: {noMatch.join(', ')}. Claims about
+            {noMatch.length === 1 ? ' this test' : ' these tests'} were judged without guideline text.
           </p>
         )}
 
@@ -95,13 +114,14 @@ export default function Discussion({ transcript = [], retrievedContext = '' }) {
             <ul className="mt-3 space-y-3">
               {passages.map((p, i) => (
                 <li key={i} className="text-sm">
-                  <div className="text-muted">{p.source}, page <span className="num">{p.page}</span></div>
+                  <div className="text-muted">{p.source}</div>
                   <p className="mt-1 text-ink/80 bg-wash border border-line rounded px-3 py-2 whitespace-pre-line">{p.text}</p>
                 </li>
               ))}
             </ul>
             <p className="mt-2 text-xs text-faint">
-              Retrieved from WHO documents in the knowledge base. Coverage of the ECG, X-ray and dermoscopy model classes is limited.
+              Retrieved from the guideline knowledge base (clinical guidelines and reference texts). Passages explain
+              what a finding means and how it is confirmed; they do not confirm what is in the image.
             </p>
           </details>
         )}

@@ -1,0 +1,1056 @@
+{
+  "index": "medical-knowledge-base-v2",
+  "k": 3,
+  "summary": {
+    "ecg": {
+      "queries": 6,
+      "mean_precision_at_k": 1.0,
+      "top1_relevant_rate": 1.0,
+      "queries_with_no_relevant_passage": 0,
+      "mean_top1_score": 0.8868
+    },
+    "xray": {
+      "queries": 21,
+      "mean_precision_at_k": 0.619,
+      "top1_relevant_rate": 0.714,
+      "queries_with_no_relevant_passage": 4,
+      "mean_top1_score": 0.8703
+    },
+    "skin": {
+      "queries": 7,
+      "mean_precision_at_k": 0.905,
+      "top1_relevant_rate": 0.857,
+      "queries_with_no_relevant_passage": 0,
+      "mean_top1_score": 0.871
+    },
+    "all": {
+      "queries": 34,
+      "mean_precision_at_k": 0.745,
+      "top1_relevant_rate": 0.794,
+      "queries_with_no_relevant_passage": 4,
+      "mean_top1_score": 0.8734
+    }
+  },
+  "queries": [
+    {
+      "modality": "ecg",
+      "query": "Myocardial Infarction ECG diagnosis",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8951,
+      "passages": [
+        {
+          "score": 0.8951,
+          "relevant": true,
+          "document": "Fourth Universal Definition of Myocardial Infarction (2018)",
+          "page": 20.0,
+          "text": "[Fourth Universal Definition of Myocardial Infarction (2018) | p. 20] 27. ELECTROCARDIOGRAPHIC DETECTION OF MYOCARDIAL INFARCTION The ECG is an integral part of the diagnostic workup of patients with suspected MI, and sh"
+        },
+        {
+          "score": 0.8891,
+          "relevant": true,
+          "document": "Fourth Universal Definition of Myocardial Infarction (2018)",
+          "page": 27.0,
+          "text": "[Fourth Universal Definition of Myocardial Infarction (2018) | p. 27] Thus, when the only information available is the clinical history and ECG, and when data on cardiac biomarkers are not available or incomplete, the di"
+        },
+        {
+          "score": 0.8874,
+          "relevant": true,
+          "document": "Fourth Universal Definition of Myocardial Infarction (2018)",
+          "page": 20.0,
+          "text": "[Fourth Universal Definition of Myocardial Infarction (2018) | p. 20] Pathologic Q waves increase the prognostic risk. Other ECG signs associated with acute myocardial ischemia include cardiac arrhythmias, intraventricul"
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "ST/T-wave Changes ECG diagnosis",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8894,
+      "passages": [
+        {
+          "score": 0.8894,
+          "relevant": true,
+          "document": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part IV: The ST Segment, T and U Waves, and the QT Interval",
+          "page": 4.0,
+          "text": "[AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part IV: The ST Segment, T and U Waves, and the QT Interval | p. 4] Interpreting isolated T-wave abnormalities is difficult and often t"
+        },
+        {
+          "score": 0.888,
+          "relevant": true,
+          "document": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part IV: The ST Segment, T and U Waves, and the QT Interval",
+          "page": 4.0,
+          "text": "[AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part IV: The ST Segment, T and U Waves, and the QT Interval | p. 4] For these, classification as slight or indeterminate T-wave abnorma"
+        },
+        {
+          "score": 0.8874,
+          "relevant": true,
+          "document": "StatPearls: ECG T Wave",
+          "page": null,
+          "text": "[StatPearls: ECG T Wave | Differential Diagnosis] The differential diagnoses for ECG T waves include the following: T-Wave Inversion Normal variant Myocardial ischemia Ventricular strain (pulmonary embolism, pulmonary hy"
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "Conduction Disturbance ECG diagnosis",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8797,
+      "passages": [
+        {
+          "score": 0.8797,
+          "relevant": true,
+          "document": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances",
+          "page": 1.0,
+          "text": "[AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances | p. 1] AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of t"
+        },
+        {
+          "score": 0.8787,
+          "relevant": true,
+          "document": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances",
+          "page": 1.0,
+          "text": "[AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances | p. 1] This statement was preceded by 2 articles, “The Electrocardiogram and Its Te"
+        },
+        {
+          "score": 0.8751,
+          "relevant": true,
+          "document": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances",
+          "page": 6.0,
+          "text": "[AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances | p. 6] References 1. Kligfield P, Gettes LS, Bailey JJ, et al. Recommendations for "
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "Ventricular Hypertrophy ECG diagnosis",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8916,
+      "passages": [
+        {
+          "score": 0.8916,
+          "relevant": true,
+          "document": "StatPearls: Left Ventricular Hypertrophy",
+          "page": null,
+          "text": "[StatPearls: Left Ventricular Hypertrophy | Evaluation] Electrocardiography Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH. This condition can be diagnosed in about 1%"
+        },
+        {
+          "score": 0.8881,
+          "relevant": true,
+          "document": "StatPearls: Right Ventricular Hypertrophy",
+          "page": null,
+          "text": "[StatPearls: Right Ventricular Hypertrophy | Evaluation] An R-S ratio greater than 1 from a right-sided precordial lead (V3R or V4R) is a more reliable RVH indicator. Thus, ECG clues to the diagnosis of RVH include the f"
+        },
+        {
+          "score": 0.8865,
+          "relevant": true,
+          "document": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part V: ECG Changes Associated With Cardiac Chamber Hypertrophy",
+          "page": 2.0,
+          "text": "[AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part V: ECG Changes Associated With Cardiac Chamber Hypertrophy | p. 2] In addition, some ECG abnormalities have been shown to have ind"
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "Normal ECG ECG diagnosis",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8808,
+      "passages": [
+        {
+          "score": 0.8808,
+          "relevant": true,
+          "document": "StatPearls: Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis",
+          "page": null,
+          "text": "[StatPearls: Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis | Introduction] The electrocardiogram (ECG or EKG) is a noninvasive tracing of the heart's electrical activity, recorded from the body sur"
+        },
+        {
+          "score": 0.8807,
+          "relevant": true,
+          "document": "StatPearls: Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis",
+          "page": null,
+          "text": "[StatPearls: Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis | Indications] The evolution of the ECG from Einthoven's string galvanometer to today's computerized machines has made it the most commonl"
+        },
+        {
+          "score": 0.8753,
+          "relevant": true,
+          "document": "StatPearls: Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis",
+          "page": null,
+          "text": "[StatPearls: Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis | Indications] Evaluation of cardiac implantable electronic devices Detecting pacemaker or defibrillator malfunction, verifying programmin"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Atelectasis chest X-ray",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.894,
+      "passages": [
+        {
+          "score": 0.894,
+          "relevant": true,
+          "document": "StatPearls: Atelectasis",
+          "page": null,
+          "text": "[StatPearls: Atelectasis | Evaluation] Atelectasis is usually a clinical diagnosis in a patient with known risk factors. If imaging is warranted, chest radiography, chest computed tomography, or thoracic ultrasonography "
+        },
+        {
+          "score": 0.8634,
+          "relevant": true,
+          "document": "StatPearls: Atelectasis",
+          "page": null,
+          "text": "[StatPearls: Atelectasis | History and Physical] Typically, atelectasis is asymptomatic if only a few alveoli are affected. As more alveoli become involved, however, the individual may report dyspnea, cough with or witho"
+        },
+        {
+          "score": 0.8622,
+          "relevant": true,
+          "document": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+          "page": null,
+          "text": "[Fleischner Society: Glossary of Terms for Thoracic Imaging | Atelectasis (Pathology) (Figs 30–40)] Atelectasis is a partial or complete collapse* of the lung. Atelectasis can be caused by loss of negative pressure in th"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Cardiomegaly chest X-ray",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8755,
+      "passages": [
+        {
+          "score": 0.8755,
+          "relevant": true,
+          "document": "StatPearls: Cardiomegaly",
+          "page": null,
+          "text": "[StatPearls: Cardiomegaly | Differential Diagnosis] Differentials for cardiomegaly include disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (posteroanterior) chest x-ray. These include: "
+        },
+        {
+          "score": 0.8692,
+          "relevant": true,
+          "document": "StatPearls: Cardiomegaly",
+          "page": null,
+          "text": "[StatPearls: Cardiomegaly | Evaluation] Diagnosis of cardiomegaly is primarily through imaging techniques that assess the heart's size and function. Diagnostic testing includes 1 of the following: A chest x-ray with an e"
+        },
+        {
+          "score": 0.8509,
+          "relevant": true,
+          "document": "StatPearls: Cardiomegaly",
+          "page": null,
+          "text": "[StatPearls: Cardiomegaly | Introduction] Cardiomegalyis defined by a transverse diameter of the cardiac silhouette greater than or equal to 50% of the transverse diameter of the chest (increased cardiothoracic ratio) on"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Lung Consolidation chest X-ray",
+      "precision_at_k": 0.6666666666666666,
+      "top1_relevant": true,
+      "top1_score": 0.8703,
+      "passages": [
+        {
+          "score": 0.8703,
+          "relevant": true,
+          "document": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+          "page": null,
+          "text": "[Fleischner Society: Glossary of Terms for Thoracic Imaging | Consolidation (Pathology) [Descriptor] (Fig 54)] Consolidation refers to the increased attenuation of lung parenchyma* resulting from evacuation of air from t"
+        },
+        {
+          "score": 0.8604,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        },
+        {
+          "score": 0.8595,
+          "relevant": true,
+          "document": "StatPearls: Solitary Pulmonary Nodule",
+          "page": null,
+          "text": "[StatPearls: Solitary Pulmonary Nodule | Differential Diagnosis] Organizing pneumonia presents with granulation tissue, causing a consolidation or nodule with spindle-shaped margins and central necrosis. Sarcoidosis, whi"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pulmonary Edema chest X-ray",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8714,
+      "passages": [
+        {
+          "score": 0.8714,
+          "relevant": true,
+          "document": "StatPearls: Pulmonary Edema",
+          "page": null,
+          "text": "[StatPearls: Pulmonary Edema | Evaluation] Modest elevations are common in decompensated heart failure and ARDS without acute coronary occlusion. [2] Complete blood count : anemia as a precipitant; leukocytosis suggestin"
+        },
+        {
+          "score": 0.8655,
+          "relevant": true,
+          "document": "StatPearls: Pulmonary Edema",
+          "page": null,
+          "text": "[StatPearls: Pulmonary Edema | History and Physical] [7] Features suggesting a noncardiogenic mechanism a recognized ARDS risk factor (pneumonia, aspiration, sepsis, pancreatitis, major trauma, or inhalation injury) with"
+        },
+        {
+          "score": 0.8651,
+          "relevant": true,
+          "document": "StatPearls: Pulmonary Edema",
+          "page": null,
+          "text": "[StatPearls: Pulmonary Edema | Evaluation] [17] Source for the table: [1] These patterns overlap considerably, and no single radiographic feature reliably distinguishes the 2 mechanisms. Chest radiography is not sensitiv"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pleural Effusion chest X-ray",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8959,
+      "passages": [
+        {
+          "score": 0.8959,
+          "relevant": true,
+          "document": "StatPearls: Pleural Effusion",
+          "page": null,
+          "text": "[StatPearls: Pleural Effusion | Evaluation] A chest radiograph is an excellent initial imaging study for identifying pleural effusion. In an upright posteroanterior view, the meniscus sign indicates the presence of a sig"
+        },
+        {
+          "score": 0.878,
+          "relevant": true,
+          "document": "StatPearls: Pleural Effusion",
+          "page": null,
+          "text": "[StatPearls: Pleural Effusion | Evaluation] Bilateral Pleural Effusions on Chest Computed Tomography). [17] In addition, thoracic ultrasound assists in differentiating fluid accumulation from other conditions that presen"
+        },
+        {
+          "score": 0.8761,
+          "relevant": true,
+          "document": "StatPearls: Pleural Effusion",
+          "page": null,
+          "text": "[StatPearls: Pleural Effusion | Evaluation] Arrow A shows fluid layering in the right pleural cavity. Arrow B shows the normal width of the lung. Centers for Disease Control and Prevention Right Lung Pleural Effusion Rad"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Emphysema chest X-ray",
+      "precision_at_k": 0.3333333333333333,
+      "top1_relevant": true,
+      "top1_score": 0.8631,
+      "passages": [
+        {
+          "score": 0.8631,
+          "relevant": true,
+          "document": "StatPearls: Pneumomediastinum",
+          "page": null,
+          "text": "[StatPearls: Pneumomediastinum | Evaluation] Pneumomediastinum is usually diagnosed on chest X-ray. The most common finding is air outlining mediastinal structures (90% of cases). [8] Lateral chest x-rays are rarely need"
+        },
+        {
+          "score": 0.8555,
+          "relevant": false,
+          "document": "StatPearls: Pleural Effusion",
+          "page": null,
+          "text": "[StatPearls: Pleural Effusion | Evaluation] A chest radiograph is an excellent initial imaging study for identifying pleural effusion. In an upright posteroanterior view, the meniscus sign indicates the presence of a sig"
+        },
+        {
+          "score": 0.851,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pulmonary Fibrosis chest X-ray",
+      "precision_at_k": 0.6666666666666666,
+      "top1_relevant": true,
+      "top1_score": 0.8573,
+      "passages": [
+        {
+          "score": 0.8573,
+          "relevant": true,
+          "document": "StatPearls: Idiopathic Pulmonary Fibrosis",
+          "page": null,
+          "text": "[StatPearls: Idiopathic Pulmonary Fibrosis | Evaluation] First-line antifibrotic therapy consists of nintedanib or pirfenidone (shaded box); nerandomilast, a preferential phosphodiesterase-4B inhibitor approved by the US"
+        },
+        {
+          "score": 0.8544,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        },
+        {
+          "score": 0.8542,
+          "relevant": true,
+          "document": "StatPearls: Idiopathic Pulmonary Fibrosis",
+          "page": null,
+          "text": "[StatPearls: Idiopathic Pulmonary Fibrosis | Evaluation] Computed Tomography of the Lungs in Usual Interstitial Pneumonia). Usual Interstitial Pneumonia. This computed tomography scan demonstrates mid- and lower-lung pre"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Diaphragmatic Hernia chest X-ray",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8779,
+      "passages": [
+        {
+          "score": 0.8779,
+          "relevant": true,
+          "document": "StatPearls: Diaphragmatic Hernia",
+          "page": null,
+          "text": "[StatPearls: Diaphragmatic Hernia | Evaluation] [54] [55] [56] Postnatal congenital diaphragmatic hernia Congenital diaphragmatic hernia should be considered in neonates presenting with respiratory distress, particularly"
+        },
+        {
+          "score": 0.8688,
+          "relevant": true,
+          "document": "StatPearls: Diaphragmatic Hernia",
+          "page": null,
+          "text": "[StatPearls: Diaphragmatic Hernia | Evaluation] [60] When the diagnosis remains uncertain, additional imaging may be required to characterize the diaphragmatic defect and herniated organs. Acquired Diaphragmatic Hernia D"
+        },
+        {
+          "score": 0.862,
+          "relevant": true,
+          "document": "StatPearls: Diaphragmatic Hernia",
+          "page": null,
+          "text": "[StatPearls: Diaphragmatic Hernia | Evaluation] Pleural effusion may occur in patients with delayed traumatic diaphragmatic injury and can complicate interpretation of thoracic imaging. [62] Traumatic diaphragmatic herni"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pulmonary Infiltration chest X-ray",
+      "precision_at_k": 0.3333333333333333,
+      "top1_relevant": true,
+      "top1_score": 0.8659,
+      "passages": [
+        {
+          "score": 0.8659,
+          "relevant": true,
+          "document": "StatPearls: Community-Acquired Pneumonia",
+          "page": null,
+          "text": "[StatPearls: Community-Acquired Pneumonia | Evaluation] Chest radiography usually identifies an infiltrate or effusion, increasing diagnostic accuracy, but it can be falsely negative if taken early or in dehydrated or ne"
+        },
+        {
+          "score": 0.8597,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 19.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 19] 17 Chest radiography in tuberculosis detection 3. CHEST X-RAY AS A DIAGNOSTIC AID 3.1 Chest X-ray as a diagnostic aid for respiratory and other int"
+        },
+        {
+          "score": 0.857,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Lung Mass chest X-ray",
+      "precision_at_k": 0.6666666666666666,
+      "top1_relevant": false,
+      "top1_score": 0.859,
+      "passages": [
+        {
+          "score": 0.859,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        },
+        {
+          "score": 0.8571,
+          "relevant": true,
+          "document": "NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers",
+          "page": 10.0,
+          "text": "[NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers | p. 10] 1.1.3 Consider an urgent, direct access chest X-ray to assess for lung cancer in people aged 40 and over with any of t"
+        },
+        {
+          "score": 0.8549,
+          "relevant": true,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 19.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 19] 17 Chest radiography in tuberculosis detection 3. CHEST X-RAY AS A DIAGNOSTIC AID 3.1 Chest X-ray as a diagnostic aid for respiratory and other int"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pulmonary Nodule chest X-ray",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8825,
+      "passages": [
+        {
+          "score": 0.8825,
+          "relevant": true,
+          "document": "StatPearls: Solitary Pulmonary Nodule",
+          "page": null,
+          "text": "[StatPearls: Solitary Pulmonary Nodule | Evaluation] A chest CT scan is the imaging modality most likely to detect an SPN. CT scans are also used as the first-line modality when observing the nodule, as they can detect c"
+        },
+        {
+          "score": 0.8622,
+          "relevant": true,
+          "document": "StatPearls: Solitary Pulmonary Nodule",
+          "page": null,
+          "text": "[StatPearls: Solitary Pulmonary Nodule | Evaluation] [11] When encountering an SPN, assessing the patient's risk for malignancy is crucial. The lung imaging reporting and data system (Lung-RADS) is a classification tool "
+        },
+        {
+          "score": 0.8609,
+          "relevant": true,
+          "document": "StatPearls: Solitary Pulmonary Nodule",
+          "page": null,
+          "text": "[StatPearls: Solitary Pulmonary Nodule | Evaluation] Category 3 (probably benign) is for solid nodules between 6 mm and 8 mm, new solid nodules between 4 mm and 6 mm, subsolid nodules >6 mm with solid components <6 mm, n"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pleural Thickening chest X-ray",
+      "precision_at_k": 0.6666666666666666,
+      "top1_relevant": true,
+      "top1_score": 0.869,
+      "passages": [
+        {
+          "score": 0.869,
+          "relevant": true,
+          "document": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+          "page": null,
+          "text": "[Fleischner Society: Glossary of Terms for Thoracic Imaging | Pleura (Anatomy) (Figs 137–139)] Pleural thickening can also be caused by asbestos exposure or infection, as well as by neoplasms such as metastases, lymphoma"
+        },
+        {
+          "score": 0.8624,
+          "relevant": false,
+          "document": "StatPearls: Pleural Effusion",
+          "page": null,
+          "text": "[StatPearls: Pleural Effusion | Evaluation] A chest radiograph is an excellent initial imaging study for identifying pleural effusion. In an upright posteroanterior view, the meniscus sign indicates the presence of a sig"
+        },
+        {
+          "score": 0.8567,
+          "relevant": true,
+          "document": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+          "page": null,
+          "text": "[Fleischner Society: Glossary of Terms for Thoracic Imaging | Pleura (Anatomy) (Figs 137–139)] Pleural plaques are usually associated with previous exposure to natural fibrous silicates, usually asbestos. At imaging, ple"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pneumonia chest X-ray",
+      "precision_at_k": 0.3333333333333333,
+      "top1_relevant": false,
+      "top1_score": 0.8706,
+      "passages": [
+        {
+          "score": 0.8706,
+          "relevant": false,
+          "document": "StatPearls: Pneumomediastinum",
+          "page": null,
+          "text": "[StatPearls: Pneumomediastinum | Evaluation] Pneumomediastinum is usually diagnosed on chest X-ray. The most common finding is air outlining mediastinal structures (90% of cases). [8] Lateral chest x-rays are rarely need"
+        },
+        {
+          "score": 0.8687,
+          "relevant": true,
+          "document": "StatPearls: Community-Acquired Pneumonia",
+          "page": null,
+          "text": "[StatPearls: Community-Acquired Pneumonia | Evaluation] Chest radiography usually identifies an infiltrate or effusion, increasing diagnostic accuracy, but it can be falsely negative if taken early or in dehydrated or ne"
+        },
+        {
+          "score": 0.8615,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pneumothorax chest X-ray",
+      "precision_at_k": 0.6666666666666666,
+      "top1_relevant": true,
+      "top1_score": 0.8783,
+      "passages": [
+        {
+          "score": 0.8783,
+          "relevant": true,
+          "document": "StatPearls: Pneumothorax Overview",
+          "page": null,
+          "text": "[StatPearls: Pneumothorax Overview | Evaluation] Large pneumothorax: Visible rim greater than 2 cm between the lung margin and the chest wall. Chest x-rays underestimate the size of pneumothorax and may also reveal other"
+        },
+        {
+          "score": 0.8755,
+          "relevant": false,
+          "document": "StatPearls: Pneumomediastinum",
+          "page": null,
+          "text": "[StatPearls: Pneumomediastinum | Evaluation] Pneumomediastinum is usually diagnosed on chest X-ray. The most common finding is air outlining mediastinal structures (90% of cases). [8] Lateral chest x-rays are rarely need"
+        },
+        {
+          "score": 0.8749,
+          "relevant": true,
+          "document": "StatPearls: Pneumothorax Overview",
+          "page": null,
+          "text": "[StatPearls: Pneumothorax Overview | Evaluation] [14] Similarly, traumatic pneumothorax must be suspected in any case of blunt or penetrating chest trauma. The diagnostic approach varies depending on the clinical scenari"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pneumoperitoneum chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8723,
+      "passages": [
+        {
+          "score": 0.8723,
+          "relevant": false,
+          "document": "StatPearls: Pneumomediastinum",
+          "page": null,
+          "text": "[StatPearls: Pneumomediastinum | Evaluation] Pneumomediastinum is usually diagnosed on chest X-ray. The most common finding is air outlining mediastinal structures (90% of cases). [8] Lateral chest x-rays are rarely need"
+        },
+        {
+          "score": 0.86,
+          "relevant": false,
+          "document": "StatPearls: Pneumothorax Overview",
+          "page": null,
+          "text": "[StatPearls: Pneumothorax Overview | Evaluation] Large pneumothorax: Visible rim greater than 2 cm between the lung margin and the chest wall. Chest x-rays underestimate the size of pneumothorax and may also reveal other"
+        },
+        {
+          "score": 0.8561,
+          "relevant": false,
+          "document": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+          "page": null,
+          "text": "[Fleischner Society: Glossary of Terms for Thoracic Imaging | Pneumopericardium (Pathology) (Figs 143, 144)] Pneumopericardium is the accumulation of air in the pericardial cavity. Pneumopericardium has been described in"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pneumomediastinum chest X-ray",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8965,
+      "passages": [
+        {
+          "score": 0.8965,
+          "relevant": true,
+          "document": "StatPearls: Pneumomediastinum",
+          "page": null,
+          "text": "[StatPearls: Pneumomediastinum | Evaluation] Pneumomediastinum is usually diagnosed on chest X-ray. The most common finding is air outlining mediastinal structures (90% of cases). [8] Lateral chest x-rays are rarely need"
+        },
+        {
+          "score": 0.8715,
+          "relevant": true,
+          "document": "Fleischner Society: Glossary of Terms for Thoracic Imaging",
+          "page": null,
+          "text": "[Fleischner Society: Glossary of Terms for Thoracic Imaging | Pneumomediastinum (Pathology) (Figs 141, 142)] Pneumomediastinum is the abnormal collection of air or gas in the mediastinum*, outside of the esophagus and th"
+        },
+        {
+          "score": 0.8687,
+          "relevant": true,
+          "document": "StatPearls: Pneumomediastinum",
+          "page": null,
+          "text": "[StatPearls: Pneumomediastinum | Introduction] Pneumomediastinum is defined as air present in the mediastinum and less frequently referred to as mediastinal emphysema. The mediastinum is the space in the central thorax b"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Subcutaneous Emphysema chest X-ray",
+      "precision_at_k": 0.6666666666666666,
+      "top1_relevant": true,
+      "top1_score": 0.8554,
+      "passages": [
+        {
+          "score": 0.8554,
+          "relevant": true,
+          "document": "StatPearls: Pneumomediastinum",
+          "page": null,
+          "text": "[StatPearls: Pneumomediastinum | Evaluation] Pneumomediastinum is usually diagnosed on chest X-ray. The most common finding is air outlining mediastinal structures (90% of cases). [8] Lateral chest x-rays are rarely need"
+        },
+        {
+          "score": 0.851,
+          "relevant": true,
+          "document": "British Thoracic Society Guideline for pleural disease (summary)",
+          "page": 9.0,
+          "text": "[British Thoracic Society Guideline for pleural disease (summary) | p. 9] but may be an reduction in subcutaneous emphysema following NA (9/1000 (1 to 70) compared with 92/1000) No difference Not enough evidence No diffe"
+        },
+        {
+          "score": 0.8482,
+          "relevant": false,
+          "document": "NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers",
+          "page": 10.0,
+          "text": "[NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers | p. 10] 1.1.3 Consider an urgent, direct access chest X-ray to assess for lung cancer in people aged 40 and over with any of t"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Tortuous Aorta chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8433,
+      "passages": [
+        {
+          "score": 0.8433,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        },
+        {
+          "score": 0.8374,
+          "relevant": false,
+          "document": "NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers",
+          "page": 10.0,
+          "text": "[NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers | p. 10] 1.1.3 Consider an urgent, direct access chest X-ray to assess for lung cancer in people aged 40 and over with any of t"
+        },
+        {
+          "score": 0.8358,
+          "relevant": false,
+          "document": "British Thoracic Society Guideline for pleural disease (summary)",
+          "page": 10.0,
+          "text": "[British Thoracic Society Guideline for pleural disease (summary) | p. 10] It is recommended that all patients should be followed up by a respiratory physician to ensure resolution of the pneumothorax, to institute optim"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Aortic Calcification chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8519,
+      "passages": [
+        {
+          "score": 0.8519,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        },
+        {
+          "score": 0.8443,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 19.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 19] 17 Chest radiography in tuberculosis detection 3. CHEST X-RAY AS A DIAGNOSTIC AID 3.1 Chest X-ray as a diagnostic aid for respiratory and other int"
+        },
+        {
+          "score": 0.842,
+          "relevant": false,
+          "document": "StatPearls: Pleural Effusion",
+          "page": null,
+          "text": "[StatPearls: Pleural Effusion | Evaluation] A chest radiograph is an excellent initial imaging study for identifying pleural effusion. In an upright posteroanterior view, the meniscus sign indicates the presence of a sig"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "No Finding chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8502,
+      "passages": [
+        {
+          "score": 0.8502,
+          "relevant": false,
+          "document": "NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers",
+          "page": 10.0,
+          "text": "[NICE NG12 Suspected cancer: recognition and referral - section 1.1 Lung and pleural cancers | p. 10] 1.1.3 Consider an urgent, direct access chest X-ray to assess for lung cancer in people aged 40 and over with any of t"
+        },
+        {
+          "score": 0.8478,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 8.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 8] A thorough knowledge of anatomy is needed to identify an abnormality on an X-ray and understand where it is in the body. Common clinical application"
+        },
+        {
+          "score": 0.8454,
+          "relevant": false,
+          "document": "WHO Chest radiography in tuberculosis detection (chapters 1-3)",
+          "page": 13.0,
+          "text": "[WHO Chest radiography in tuberculosis detection (chapters 1-3) | p. 13] 11 Chest radiography in tuberculosis detection rule out a number of pulmonary conditions and prompts diagnostic evaluation for conditions consisten"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Melanoma skin lesion",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8627,
+      "passages": [
+        {
+          "score": 0.8627,
+          "relevant": true,
+          "document": "European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics - Update 2024",
+          "page": 7.0,
+          "text": "[European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics - Update 2024 | p. 7] The clinical differential diagnosis of melanoma involves other pigmented melanocytic lesions (congenital, atyp"
+        },
+        {
+          "score": 0.8622,
+          "relevant": true,
+          "document": "Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series)",
+          "page": 12.0,
+          "text": "[Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series) | p. 12] absent.62 Many studies show that only atypical network and regression are present in melanoma in situ.58,63 In a study by La"
+        },
+        {
+          "score": 0.8602,
+          "relevant": true,
+          "document": "European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics - Update 2024",
+          "page": 7.0,
+          "text": "[European consensus-based interdisciplinary guideline for melanoma. Part 1: Diagnostics - Update 2024 | p. 7] Dermatoscopy should be applied on all lesions and not only on clinically suspicious ones. This is because derm"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Basal Cell Carcinoma skin lesion",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8785,
+      "passages": [
+        {
+          "score": 0.8785,
+          "relevant": true,
+          "document": "Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series)",
+          "page": 6.0,
+          "text": "[Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series) | p. 6] Non-Melanoma Skin Cancers (NMSC) Basal Cell Carcinoma Basal cell carcinoma (BCC) is a slowly growing, malig nant skin cancer."
+        },
+        {
+          "score": 0.8742,
+          "relevant": true,
+          "document": "British Association of Dermatologists guidelines for the management of adults with basal cell carcinoma 2021",
+          "page": 6.0,
+          "text": "[British Association of Dermatologists guidelines for the management of adults with basal cell carcinoma 2021 | p. 6] actinic keratoses and SCC in situ (Bowen disease) Group 2: GPwER in skin lesion management A GP who ha"
+        },
+        {
+          "score": 0.8722,
+          "relevant": true,
+          "document": "NICE NG12 Suspected cancer: recognition and referral - section 1.7 Skin cancers",
+          "page": 30.0,
+          "text": "[NICE NG12 Suspected cancer: recognition and referral - section 1.7 Skin cancers | p. 30] Squamous cell carcinoma 1.7.4 Consider a suspected cancer pathway referral for people with a skin lesion that raises the suspicion"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Actinic Keratosis / Intraepithelial Carcinoma skin lesion",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8732,
+      "passages": [
+        {
+          "score": 0.8732,
+          "relevant": true,
+          "document": "British Association of Dermatologists' guidelines for the care of patients with actinic keratosis 2017",
+          "page": 2.0,
+          "text": "[British Association of Dermatologists' guidelines for the care of patients with actinic keratosis 2017 | p. 2] Multiple buds of epithelial cells may occur at the membrane zone, but no invasion is seen. Histological vari"
+        },
+        {
+          "score": 0.872,
+          "relevant": true,
+          "document": "British Association of Dermatologists' guidelines for the care of patients with actinic keratosis 2017",
+          "page": 2.0,
+          "text": "[British Association of Dermatologists' guidelines for the care of patients with actinic keratosis 2017 | p. 2] Limiting the review to Englishlanguage references was a pragmatic decision, but the authors recognize this m"
+        },
+        {
+          "score": 0.8683,
+          "relevant": true,
+          "document": "Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series)",
+          "page": 7.0,
+          "text": "[Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series) | p. 7] Actinic keratosis (AK) is a common condition preced ing the development of SCC. AK occurs most often in people with skin phot"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Benign Keratosis-like Lesion skin lesion",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8698,
+      "passages": [
+        {
+          "score": 0.8698,
+          "relevant": true,
+          "document": "StatPearls: Seborrheic Keratosis",
+          "page": null,
+          "text": "[StatPearls: Seborrheic Keratosis | History and Physical] Generally, seborrheic keratosis is benign, and its lesions are slow-growing; however, there should be concern if there is sudden growth or emergence of multiple s"
+        },
+        {
+          "score": 0.8683,
+          "relevant": true,
+          "document": "British Association of Dermatologists' guidelines for the care of patients with actinic keratosis 2017",
+          "page": 2.0,
+          "text": "[British Association of Dermatologists' guidelines for the care of patients with actinic keratosis 2017 | p. 2] Multiple buds of epithelial cells may occur at the membrane zone, but no invasion is seen. Histological vari"
+        },
+        {
+          "score": 0.866,
+          "relevant": true,
+          "document": "Dermoscopy for the Family Physician",
+          "page": 6.0,
+          "text": "[Dermoscopy for the Family Physician | p. 6] 446 American Family Physician www.aafp.org/afp Volume 88, Number 7 ◆ October 1, 2013 lesions: dermatofibroma, basal cell carcinoma, sebor rheic keratosis, and hemangioma36 (Ta"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Dermatofibroma skin lesion",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8903,
+      "passages": [
+        {
+          "score": 0.8903,
+          "relevant": true,
+          "document": "StatPearls: Dermatofibroma",
+          "page": null,
+          "text": "[StatPearls: Dermatofibroma | Introduction] Dermatofibroma, also known as fibrous histiocytoma, is a common, benign, cutaneous soft-tissue lesion characterized by firm subcutaneous nodules. The term \"fibrous histiocytoma"
+        },
+        {
+          "score": 0.8901,
+          "relevant": true,
+          "document": "StatPearls: Dermatofibroma",
+          "page": null,
+          "text": "[StatPearls: Dermatofibroma | History and Physical] Dermatofibromas are slow-growing lesions that can develop on any part of the body, although they commonly affect the extremities. Clinically, they present as firm, nont"
+        },
+        {
+          "score": 0.8873,
+          "relevant": true,
+          "document": "StatPearls: Dermatofibroma",
+          "page": null,
+          "text": "[StatPearls: Dermatofibroma | Histopathology] These entrapped collagen collections are frequently located at the periphery of the lesion. A delineated and unaffected zone typically separates the overlying epidermis—the G"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Melanocytic Nevus skin lesion",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8686,
+      "passages": [
+        {
+          "score": 0.8686,
+          "relevant": true,
+          "document": "Dermoscopy for the Family Physician",
+          "page": 3.0,
+          "text": "[Dermoscopy for the Family Physician | p. 3] Colors visible under dermoscopy depend on the quan tity and location of keratin, blood, collagen, and mela nin. Accordingly, colors visualized include yellow, red, and white f"
+        },
+        {
+          "score": 0.8634,
+          "relevant": true,
+          "document": "Dermoscopy for the Family Physician",
+          "page": 6.0,
+          "text": "[Dermoscopy for the Family Physician | p. 6] 446 American Family Physician www.aafp.org/afp Volume 88, Number 7 ◆ October 1, 2013 lesions: dermatofibroma, basal cell carcinoma, sebor rheic keratosis, and hemangioma36 (Ta"
+        },
+        {
+          "score": 0.8631,
+          "relevant": true,
+          "document": "Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series)",
+          "page": 12.0,
+          "text": "[Usefulness of Dermoscopy to Provide Accurate Assessment of Skin Cancers (case series) | p. 12] They are dark brown or black small areas visible in the middle parts of the lesion. Their shape is irregular and does not ma"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Vascular Lesion skin lesion",
+      "precision_at_k": 0.3333333333333333,
+      "top1_relevant": false,
+      "top1_score": 0.8536,
+      "passages": [
+        {
+          "score": 0.8536,
+          "relevant": false,
+          "document": "Dermoscopy for the Family Physician",
+          "page": 4.0,
+          "text": "[Dermoscopy for the Family Physician | p. 4] milky-red globules/ vascular blush 7 Structureless lesions36 No structures or blood vessels noted *—Although pigment network is a structure seen in melanocytic lesions, it can"
+        },
+        {
+          "score": 0.8534,
+          "relevant": true,
+          "document": "Dermoscopy for the Family Physician",
+          "page": 4.0,
+          "text": "[Dermoscopy for the Family Physician | p. 4] Similarly, angiokeratomas are dark violaceous to black papules that are often keratotic or firm on palpation. Dermoscopi cally, hemangiomas and angiokeratomas are distinguishe"
+        },
+        {
+          "score": 0.8525,
+          "relevant": false,
+          "document": "Dermoscopy for the Family Physician",
+          "page": 7.0,
+          "text": "[Dermoscopy for the Family Physician | p. 7] which, when combined, give the appearance of a blue-white veil Blue-white veil overlying raised areas Tends to be asymmetrically located or diffuse throughout the lesion with "
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "Myocardial Infarction Conduction Disturbance Ventricular Hypertrophy ECG diagnosis",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8839,
+      "passages": [
+        {
+          "score": 0.8839,
+          "relevant": true,
+          "document": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances",
+          "page": 1.0,
+          "text": "[AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances | p. 1] This statement was preceded by 2 articles, “The Electrocardiogram and Its Te"
+        },
+        {
+          "score": 0.8734,
+          "relevant": true,
+          "document": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances",
+          "page": 1.0,
+          "text": "[AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances | p. 1] americanheart.org/presenter.jhtml?identifier\u00013003999 by selecting either the"
+        },
+        {
+          "score": 0.8719,
+          "relevant": true,
+          "document": "StatPearls: Left Ventricular Hypertrophy",
+          "page": null,
+          "text": "[StatPearls: Left Ventricular Hypertrophy | Evaluation] Electrocardiography Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH. This condition can be diagnosed in about 1%"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Cardiomegaly Pulmonary Edema Pleural Effusion chest X-ray",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.8767,
+      "passages": [
+        {
+          "score": 0.8767,
+          "relevant": true,
+          "document": "StatPearls: Cardiomegaly",
+          "page": null,
+          "text": "[StatPearls: Cardiomegaly | Differential Diagnosis] Differentials for cardiomegaly include disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (posteroanterior) chest x-ray. These include: "
+        },
+        {
+          "score": 0.8649,
+          "relevant": true,
+          "document": "StatPearls: Pleural Effusion",
+          "page": null,
+          "text": "[StatPearls: Pleural Effusion | Differential Diagnosis] The differential diagnosis of pleural effusion includes the following: Transudative Effusions : Cardiovascular: Common causes include congestive heart failure and p"
+        },
+        {
+          "score": 0.8627,
+          "relevant": true,
+          "document": "StatPearls: Pulmonary Edema",
+          "page": null,
+          "text": "[StatPearls: Pulmonary Edema | Evaluation] Modest elevations are common in decompensated heart failure and ARDS without acute coronary occlusion. [2] Complete blood count : anemia as a precipitant; leukocytosis suggestin"
+        }
+      ]
+    }
+  ]
+}

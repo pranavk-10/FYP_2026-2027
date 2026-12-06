@@ -1,0 +1,1127 @@
+[
+ {
+  "file": "ecg_2to1_avblock.jpg",
+  "modality": "ecg",
+  "expected": "Conduction disturbance (2:1 AV block)",
+  "source": "https://commons.wikimedia.org/wiki/File:E288_(CardioNetworks_ECGpedia).jpg",
+  "licence": "CC BY-SA 3.0",
+  "primary": "Conduction Disturbance",
+  "p": 0.927,
+  "refer": false,
+  "detected": [
+   "Conduction Disturbance"
+  ],
+  "watchlist": [
+   "Myocardial Infarction",
+   "Ventricular Hypertrophy"
+  ],
+  "malignancy": null,
+  "normality": 0.0233,
+  "top3": [
+   [
+    "Conduction Disturbance",
+    0.93
+   ],
+   [
+    "Myocardial Infarction",
+    0.4
+   ],
+   [
+    "Ventricular Hypertrophy",
+    0.18
+   ]
+  ]
+ },
+ {
+  "file": "ecg_chest_pain_47m.jpg",
+  "modality": "ecg",
+  "expected": "Conduction disturbance (new RBBB, suspected massive PE)",
+  "source": "https://commons.wikimedia.org/wiki/File:E0007082_(CardioNetworks_ECGpedia).jpg",
+  "licence": "CC BY-SA 3.0",
+  "primary": "Myocardial Infarction",
+  "p": 0.96,
+  "refer": false,
+  "detected": [
+   "Myocardial Infarction"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.0162,
+  "top3": [
+   [
+    "Myocardial Infarction",
+    0.96
+   ],
+   [
+    "Conduction Disturbance",
+    0.1
+   ],
+   [
+    "ST/T-wave Changes",
+    0.09
+   ]
+  ]
+ },
+ {
+  "file": "ecg_extreme_lvh.jpg",
+  "modality": "ecg",
+  "expected": "Hypertrophy (extreme LVH)",
+  "source": "https://commons.wikimedia.org/wiki/File:Extreme_lvh2_(CardioNetworks_ECGpedia).jpg",
+  "licence": "CC BY-SA 3.0",
+  "primary": "Ventricular Hypertrophy",
+  "p": 0.961,
+  "refer": false,
+  "detected": [
+   "Ventricular Hypertrophy",
+   "Myocardial Infarction",
+   "ST/T-wave Changes"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.0013,
+  "top3": [
+   [
+    "Ventricular Hypertrophy",
+    0.96
+   ],
+   [
+    "Myocardial Infarction",
+    0.84
+   ],
+   [
+    "ST/T-wave Changes",
+    0.82
+   ]
+  ]
+ },
+ {
+  "file": "ecg_hypokalaemia.jpg",
+  "modality": "ecg",
+  "expected": "ST/T changes (hypokalaemia)",
+  "source": "https://commons.wikimedia.org/wiki/File:E313_(CardioNetworks_ECGpedia).jpg",
+  "licence": "CC BY-SA 3.0",
+  "primary": "ST/T-wave Changes",
+  "p": 0.696,
+  "refer": false,
+  "detected": [
+   "ST/T-wave Changes",
+   "Conduction Disturbance"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.1663,
+  "top3": [
+   [
+    "ST/T-wave Changes",
+    0.7
+   ],
+   [
+    "Conduction Disturbance",
+    0.61
+   ],
+   [
+    "Normal ECG",
+    0.17
+   ]
+  ]
+ },
+ {
+  "file": "ecg_lbbb_chapman.jpg",
+  "modality": "ecg",
+  "expected": "Conduction disturbance (LBBB) + MI sign",
+  "source": "https://commons.wikimedia.org/wiki/File:Left_bundle_branch_block_with_Chapman%27s_sign.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "Conduction Disturbance (watchlist - needs clinical correlation)",
+  "p": 0.279,
+  "refer": true,
+  "detected": [],
+  "watchlist": [
+   "Conduction Disturbance",
+   "ST/T-wave Changes",
+   "Ventricular Hypertrophy"
+  ],
+  "malignancy": null,
+  "normality": 0.4461,
+  "top3": [
+   [
+    "Normal ECG",
+    0.45
+   ],
+   [
+    "Conduction Disturbance",
+    0.28
+   ],
+   [
+    "ST/T-wave Changes",
+    0.26
+   ]
+  ]
+ },
+ {
+  "file": "ecg_long_qt.jpg",
+  "modality": "ecg",
+  "expected": "ST/T changes (long QT)",
+  "source": "https://commons.wikimedia.org/wiki/File:E315_(CardioNetworks_ECGpedia).jpg",
+  "licence": "CC BY-SA 3.0",
+  "primary": "Conduction Disturbance",
+  "p": 0.746,
+  "refer": false,
+  "detected": [
+   "Conduction Disturbance",
+   "ST/T-wave Changes"
+  ],
+  "watchlist": [
+   "Myocardial Infarction"
+  ],
+  "malignancy": null,
+  "normality": 0.2462,
+  "top3": [
+   [
+    "Conduction Disturbance",
+    0.75
+   ],
+   [
+    "ST/T-wave Changes",
+    0.44
+   ],
+   [
+    "Myocardial Infarction",
+    0.25
+   ]
+  ]
+ },
+ {
+  "file": "ecg_lvh_lah.jpg",
+  "modality": "ecg",
+  "expected": "Hypertrophy (LVH) + conduction (LAH)",
+  "source": "https://commons.wikimedia.org/wiki/File:LVH_with_LAH.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "Ventricular Hypertrophy",
+  "p": 0.819,
+  "refer": false,
+  "detected": [
+   "Ventricular Hypertrophy"
+  ],
+  "watchlist": [
+   "Myocardial Infarction"
+  ],
+  "malignancy": null,
+  "normality": 0.1533,
+  "top3": [
+   [
+    "Ventricular Hypertrophy",
+    0.82
+   ],
+   [
+    "Myocardial Infarction",
+    0.27
+   ],
+   [
+    "Conduction Disturbance",
+    0.16
+   ]
+  ]
+ },
+ {
+  "file": "ecg_lvh_repol.jpg",
+  "modality": "ecg",
+  "expected": "Hypertrophy + ST/T changes",
+  "source": "https://commons.wikimedia.org/wiki/File:Left_ventricular_hypertrophy_with_secondary_repolarization.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "Ventricular Hypertrophy",
+  "p": 0.995,
+  "refer": false,
+  "detected": [
+   "Ventricular Hypertrophy",
+   "ST/T-wave Changes"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.0009,
+  "top3": [
+   [
+    "Ventricular Hypertrophy",
+    0.99
+   ],
+   [
+    "ST/T-wave Changes",
+    0.97
+   ],
+   [
+    "Myocardial Infarction",
+    0.15
+   ]
+  ]
+ },
+ {
+  "file": "ecg_nsr.jpg",
+  "modality": "ecg",
+  "expected": "Normal",
+  "source": "https://commons.wikimedia.org/wiki/File:Nsr_(CardioNetworks_ECGpedia).jpg",
+  "licence": "CC BY-SA 3.0",
+  "primary": "Ventricular Hypertrophy",
+  "p": 0.562,
+  "refer": false,
+  "detected": [
+   "Ventricular Hypertrophy"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.3394,
+  "top3": [
+   [
+    "Ventricular Hypertrophy",
+    0.56
+   ],
+   [
+    "Normal ECG",
+    0.34
+   ],
+   [
+    "Myocardial Infarction",
+    0.19
+   ]
+  ]
+ },
+ {
+  "file": "ecg_rbbb_lphb.jpg",
+  "modality": "ecg",
+  "expected": "Conduction disturbance (RBBB + possible LPHB)",
+  "source": "https://commons.wikimedia.org/wiki/File:E000577_(CardioNetworks_ECGpedia).jpg",
+  "licence": "CC BY-SA 3.0",
+  "primary": "Conduction Disturbance",
+  "p": 0.993,
+  "refer": false,
+  "detected": [
+   "Conduction Disturbance",
+   "Ventricular Hypertrophy"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.013,
+  "top3": [
+   [
+    "Conduction Disturbance",
+    0.99
+   ],
+   [
+    "Ventricular Hypertrophy",
+    0.33
+   ],
+   [
+    "Myocardial Infarction",
+    0.12
+   ]
+  ]
+ },
+ {
+  "file": "ecg_stemi_anterior.jpg",
+  "modality": "ecg",
+  "expected": "MI (anterior STEMI)",
+  "source": "https://commons.wikimedia.org/wiki/File:12_Lead_EKG_ST_Elevation_tracing_only.jpg",
+  "licence": "Public domain",
+  "primary": "Myocardial Infarction",
+  "p": 0.967,
+  "refer": false,
+  "detected": [
+   "Myocardial Infarction",
+   "Conduction Disturbance"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.0041,
+  "top3": [
+   [
+    "Myocardial Infarction",
+    0.97
+   ],
+   [
+    "Conduction Disturbance",
+    0.8
+   ],
+   [
+    "Ventricular Hypertrophy",
+    0.14
+   ]
+  ]
+ },
+ {
+  "file": "skin_akiec_solar_1.jpg",
+  "modality": "skin",
+  "expected": "Solar or actinic keratosis (akiec)",
+  "source": "ISIC ISIC_0053478 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Melanocytic Nevus",
+  "p": 0.832,
+  "refer": false,
+  "detected": [
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [],
+  "malignancy": 0.0691,
+  "normality": null,
+  "top3": [
+   [
+    "Melanocytic Nevus",
+    0.83
+   ],
+   [
+    "Vascular Lesion",
+    0.08
+   ],
+   [
+    "Melanoma",
+    0.05
+   ]
+  ]
+ },
+ {
+  "file": "skin_akiec_solar_2.jpg",
+  "modality": "skin",
+  "expected": "Solar or actinic keratosis (akiec)",
+  "source": "ISIC ISIC_0053506 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Benign Keratosis-like Lesion",
+  "p": 0.599,
+  "refer": true,
+  "detected": [
+   "Benign Keratosis-like Lesion"
+  ],
+  "watchlist": [
+   "Melanoma",
+   "Actinic Keratosis / Intraepithelial Carcinoma"
+  ],
+  "malignancy": 0.3151,
+  "normality": null,
+  "top3": [
+   [
+    "Benign Keratosis-like Lesion",
+    0.6
+   ],
+   [
+    "Melanoma",
+    0.29
+   ],
+   [
+    "Melanocytic Nevus",
+    0.07
+   ]
+  ]
+ },
+ {
+  "file": "skin_bcc_basal_1.jpg",
+  "modality": "skin",
+  "expected": "Basal cell carcinoma (bcc)",
+  "source": "ISIC ISIC_0053472 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Basal Cell Carcinoma",
+  "p": 0.935,
+  "refer": false,
+  "detected": [
+   "Basal Cell Carcinoma"
+  ],
+  "watchlist": [],
+  "malignancy": 0.9507,
+  "normality": null,
+  "top3": [
+   [
+    "Basal Cell Carcinoma",
+    0.93
+   ],
+   [
+    "Benign Keratosis-like Lesion",
+    0.03
+   ],
+   [
+    "Melanocytic Nevus",
+    0.02
+   ]
+  ]
+ },
+ {
+  "file": "skin_bcc_basal_2.jpg",
+  "modality": "skin",
+  "expected": "Basal cell carcinoma (bcc)",
+  "source": "ISIC ISIC_0053474 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Melanoma (below decision threshold - needs clinical correlation)",
+  "p": 0.317,
+  "refer": true,
+  "detected": [],
+  "watchlist": [
+   "Melanoma",
+   "Actinic Keratosis / Intraepithelial Carcinoma",
+   "Basal Cell Carcinoma"
+  ],
+  "malignancy": 0.7332,
+  "normality": null,
+  "top3": [
+   [
+    "Melanoma",
+    0.32
+   ],
+   [
+    "Benign Keratosis-like Lesion",
+    0.25
+   ],
+   [
+    "Actinic Keratosis / Intraepithelial Carcinoma",
+    0.25
+   ]
+  ]
+ },
+ {
+  "file": "skin_bkl_seborrheic_1.jpg",
+  "modality": "skin",
+  "expected": "Seborrheic keratosis (bkl)",
+  "source": "ISIC ISIC_0053467 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Benign Keratosis-like Lesion",
+  "p": 0.622,
+  "refer": false,
+  "detected": [
+   "Benign Keratosis-like Lesion",
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [],
+  "malignancy": 0.212,
+  "normality": null,
+  "top3": [
+   [
+    "Benign Keratosis-like Lesion",
+    0.62
+   ],
+   [
+    "Melanoma",
+    0.16
+   ],
+   [
+    "Melanocytic Nevus",
+    0.16
+   ]
+  ]
+ },
+ {
+  "file": "skin_bkl_solar_1.jpg",
+  "modality": "skin",
+  "expected": "Solar lentigo (bkl)",
+  "source": "ISIC ISIC_0053462 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Benign Keratosis-like Lesion",
+  "p": 0.635,
+  "refer": true,
+  "detected": [
+   "Benign Keratosis-like Lesion",
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [
+   "Melanoma"
+  ],
+  "malignancy": 0.2479,
+  "normality": null,
+  "top3": [
+   [
+    "Benign Keratosis-like Lesion",
+    0.64
+   ],
+   [
+    "Melanoma",
+    0.25
+   ],
+   [
+    "Melanocytic Nevus",
+    0.12
+   ]
+  ]
+ },
+ {
+  "file": "skin_df_dermatofibroma_1.jpg",
+  "modality": "skin",
+  "expected": "Dermatofibroma (df)",
+  "source": "ISIC ISIC_0053519 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Benign Keratosis-like Lesion (below decision threshold - needs clinical correlation)",
+  "p": 0.478,
+  "refer": true,
+  "detected": [
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [
+   "Benign Keratosis-like Lesion",
+   "Actinic Keratosis / Intraepithelial Carcinoma"
+  ],
+  "malignancy": 0.1197,
+  "normality": null,
+  "top3": [
+   [
+    "Benign Keratosis-like Lesion",
+    0.48
+   ],
+   [
+    "Melanocytic Nevus",
+    0.32
+   ],
+   [
+    "Melanoma",
+    0.07
+   ]
+  ]
+ },
+ {
+  "file": "skin_df_dermatofibroma_2.jpg",
+  "modality": "skin",
+  "expected": "Dermatofibroma (df)",
+  "source": "ISIC ISIC_0053697 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Melanocytic Nevus",
+  "p": 0.43,
+  "refer": true,
+  "detected": [
+   "Melanocytic Nevus",
+   "Dermatofibroma"
+  ],
+  "watchlist": [
+   "Actinic Keratosis / Intraepithelial Carcinoma"
+  ],
+  "malignancy": 0.1789,
+  "normality": null,
+  "top3": [
+   [
+    "Melanocytic Nevus",
+    0.43
+   ],
+   [
+    "Dermatofibroma",
+    0.32
+   ],
+   [
+    "Basal Cell Carcinoma",
+    0.11
+   ]
+  ]
+ },
+ {
+  "file": "skin_mel_1.jpg",
+  "modality": "skin",
+  "expected": "Melanoma, NOS (mel)",
+  "source": "ISIC ISIC_0053454 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Melanoma",
+  "p": 0.732,
+  "refer": false,
+  "detected": [
+   "Melanoma"
+  ],
+  "watchlist": [],
+  "malignancy": 0.7603,
+  "normality": null,
+  "top3": [
+   [
+    "Melanoma",
+    0.73
+   ],
+   [
+    "Melanocytic Nevus",
+    0.11
+   ],
+   [
+    "Benign Keratosis-like Lesion",
+    0.09
+   ]
+  ]
+ },
+ {
+  "file": "skin_mel_2.jpg",
+  "modality": "skin",
+  "expected": "Melanoma, NOS (mel)",
+  "source": "ISIC ISIC_0053456 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Melanoma",
+  "p": 0.671,
+  "refer": false,
+  "detected": [
+   "Melanoma",
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [],
+  "malignancy": 0.6731,
+  "normality": null,
+  "top3": [
+   [
+    "Melanoma",
+    0.67
+   ],
+   [
+    "Melanocytic Nevus",
+    0.31
+   ],
+   [
+    "Benign Keratosis-like Lesion",
+    0.02
+   ]
+  ]
+ },
+ {
+  "file": "skin_mel_3.jpg",
+  "modality": "skin",
+  "expected": "Melanoma, NOS (mel)",
+  "source": "ISIC ISIC_0053460 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Melanocytic Nevus",
+  "p": 0.721,
+  "refer": false,
+  "detected": [
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [],
+  "malignancy": 0.1704,
+  "normality": null,
+  "top3": [
+   [
+    "Melanocytic Nevus",
+    0.72
+   ],
+   [
+    "Melanoma",
+    0.13
+   ],
+   [
+    "Benign Keratosis-like Lesion",
+    0.06
+   ]
+  ]
+ },
+ {
+  "file": "skin_nv_nevus_1.jpg",
+  "modality": "skin",
+  "expected": "Nevus (nv)",
+  "source": "ISIC ISIC_0053453 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Melanocytic Nevus",
+  "p": 0.934,
+  "refer": false,
+  "detected": [
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [],
+  "malignancy": 0.0351,
+  "normality": null,
+  "top3": [
+   [
+    "Melanocytic Nevus",
+    0.93
+   ],
+   [
+    "Benign Keratosis-like Lesion",
+    0.03
+   ],
+   [
+    "Basal Cell Carcinoma",
+    0.02
+   ]
+  ]
+ },
+ {
+  "file": "skin_nv_nevus_2.jpg",
+  "modality": "skin",
+  "expected": "Nevus (nv)",
+  "source": "ISIC ISIC_0053458 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Actinic Keratosis / Intraepithelial Carcinoma",
+  "p": 0.385,
+  "refer": true,
+  "detected": [
+   "Actinic Keratosis / Intraepithelial Carcinoma",
+   "Melanocytic Nevus"
+  ],
+  "watchlist": [],
+  "malignancy": 0.5964,
+  "normality": null,
+  "top3": [
+   [
+    "Actinic Keratosis / Intraepithelial Carcinoma",
+    0.38
+   ],
+   [
+    "Melanocytic Nevus",
+    0.26
+   ],
+   [
+    "Melanoma",
+    0.16
+   ]
+  ]
+ },
+ {
+  "file": "skin_vasc_1.jpg",
+  "modality": "skin",
+  "expected": "vasc (vasc)",
+  "source": "ISIC ISIC_0053779 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Melanoma",
+  "p": 0.647,
+  "refer": false,
+  "detected": [
+   "Melanoma"
+  ],
+  "watchlist": [],
+  "malignancy": 0.7341,
+  "normality": null,
+  "top3": [
+   [
+    "Melanoma",
+    0.65
+   ],
+   [
+    "Vascular Lesion",
+    0.14
+   ],
+   [
+    "Melanocytic Nevus",
+    0.11
+   ]
+  ]
+ },
+ {
+  "file": "skin_vasc_2.jpg",
+  "modality": "skin",
+  "expected": "vasc (vasc)",
+  "source": "ISIC ISIC_0053862 (BCN20000)",
+  "licence": "CC-BY-NC",
+  "confirm": "histopathology",
+  "primary": "Vascular Lesion",
+  "p": 0.945,
+  "refer": false,
+  "detected": [
+   "Vascular Lesion"
+  ],
+  "watchlist": [],
+  "malignancy": 0.0051,
+  "normality": null,
+  "top3": [
+   [
+    "Vascular Lesion",
+    0.95
+   ],
+   [
+    "Melanocytic Nevus",
+    0.05
+   ],
+   [
+    "Melanoma",
+    0.0
+   ]
+  ]
+ },
+ {
+  "file": "xray_cmv_pneumonia.jpg",
+  "modality": "xray",
+  "expected": "Pneumonia / infiltration",
+  "source": "https://commons.wikimedia.org/wiki/File:CMV-Pneumonie_27W_-_CR_pa_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "Pleural Effusion (watchlist — needs clinical correlation)",
+  "p": 0.214,
+  "refer": null,
+  "detected": [],
+  "watchlist": [
+   "Pleural Effusion"
+  ],
+  "malignancy": null,
+  "normality": 0.5733763575553894,
+  "top3": [
+   [
+    "Pleural Effusion",
+    0.21
+   ],
+   [
+    "Pulmonary Infiltration",
+    0.13
+   ],
+   [
+    "Pulmonary Edema",
+    0.04
+   ]
+  ]
+ },
+ {
+  "file": "xray_covid_pneumonia.jpg",
+  "modality": "xray",
+  "expected": "Pneumonia / infiltration (COVID-19)",
+  "source": "https://commons.wikimedia.org/wiki/File:Covid-19-Pneumonie_66M_-_CR_pa_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "No Finding (Normal)",
+  "p": 0.805,
+  "refer": null,
+  "detected": [],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.8050268888473511,
+  "top3": [
+   [
+    "Pulmonary Infiltration",
+    0.06
+   ],
+   [
+    "Pulmonary Nodule",
+    0.04
+   ],
+   [
+    "Lung Consolidation",
+    0.02
+   ]
+  ]
+ },
+ {
+  "file": "xray_edema_nstemi.jpg",
+  "modality": "xray",
+  "expected": "Pulmonary edema",
+  "source": "https://commons.wikimedia.org/wiki/File:Lungenoedem_nach_NSTEMI_73W_-_CR_ap_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "Pulmonary Infiltration",
+  "p": 0.567,
+  "refer": null,
+  "detected": [
+   "Pulmonary Infiltration"
+  ],
+  "watchlist": [
+   "Pulmonary Edema"
+  ],
+  "malignancy": null,
+  "normality": 0.2929793894290924,
+  "top3": [
+   [
+    "Pulmonary Infiltration",
+    0.57
+   ],
+   [
+    "Pulmonary Edema",
+    0.24
+   ],
+   [
+    "Pulmonary Nodule",
+    0.06
+   ]
+  ]
+ },
+ {
+  "file": "xray_edema_shock.jpg",
+  "modality": "xray",
+  "expected": "Pulmonary edema",
+  "source": "https://commons.wikimedia.org/wiki/File:Lungenoedem_bei_kardiogenem_Schock_73M_-_CR_ap_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "Pulmonary Infiltration (watchlist — needs clinical correlation)",
+  "p": 0.355,
+  "refer": null,
+  "detected": [],
+  "watchlist": [
+   "Pulmonary Infiltration",
+   "Pulmonary Edema"
+  ],
+  "malignancy": null,
+  "normality": 0.4365779757499695,
+  "top3": [
+   [
+    "Pulmonary Infiltration",
+    0.35
+   ],
+   [
+    "Pulmonary Edema",
+    0.26
+   ],
+   [
+    "Lung Consolidation",
+    0.04
+   ]
+  ]
+ },
+ {
+  "file": "xray_loculated_effusion.jpg",
+  "modality": "xray",
+  "expected": "Effusion (loculated)",
+  "source": "https://commons.wikimedia.org/wiki/File:Incomplete_border_sign_bei_abgeklebtem_Pleuraerguss_30M_-_CR_pa_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "Lung Mass (watchlist — needs clinical correlation)",
+  "p": 0.378,
+  "refer": null,
+  "detected": [],
+  "watchlist": [
+   "Lung Mass",
+   "Lung Consolidation",
+   "Pulmonary Infiltration"
+  ],
+  "malignancy": null,
+  "normality": 0.3143956661224365,
+  "top3": [
+   [
+    "Lung Mass",
+    0.38
+   ],
+   [
+    "Lung Consolidation",
+    0.25
+   ],
+   [
+    "Pulmonary Infiltration",
+    0.21
+   ]
+  ]
+ },
+ {
+  "file": "xray_mesothelioma.jpg",
+  "modality": "xray",
+  "expected": "Pleural mass / thickening (mesothelioma)",
+  "source": "https://commons.wikimedia.org/wiki/File:Pleuramesotheliom_im_Roentgenbild_85M_-_CR_pa_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "No Finding (Normal)",
+  "p": 0.657,
+  "refer": null,
+  "detected": [],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.6567403674125671,
+  "top3": [
+   [
+    "Pneumothorax",
+    0.14
+   ],
+   [
+    "Pleural Thickening",
+    0.11
+   ],
+   [
+    "Pulmonary Fibrosis",
+    0.04
+   ]
+  ]
+ },
+ {
+  "file": "xray_ptx_right.jpg",
+  "modality": "xray",
+  "expected": "Pneumothorax",
+  "source": "https://commons.wikimedia.org/wiki/File:Pneumothorax_rechts_nach_Sturz_30W_-_CR_pa_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "No Finding (Normal)",
+  "p": 0.946,
+  "refer": null,
+  "detected": [],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.9460596442222595,
+  "top3": [
+   [
+    "Pleural Thickening",
+    0.01
+   ],
+   [
+    "Pulmonary Nodule",
+    0.01
+   ],
+   [
+    "Pulmonary Infiltration",
+    0.01
+   ]
+  ]
+ },
+ {
+  "file": "xray_seropneumothorax.jpg",
+  "modality": "xray",
+  "expected": "Pneumothorax + effusion",
+  "source": "https://commons.wikimedia.org/wiki/File:Seropneumothorax_rechts_64W_-_CR_pa_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "Pleural Effusion",
+  "p": 0.508,
+  "refer": null,
+  "detected": [
+   "Pleural Effusion"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.44413667917251587,
+  "top3": [
+   [
+    "Pleural Effusion",
+    0.51
+   ],
+   [
+    "Pleural Thickening",
+    0.04
+   ],
+   [
+    "Lung Mass",
+    0.02
+   ]
+  ]
+ },
+ {
+  "file": "xray_tb_effusion.jpg",
+  "modality": "xray",
+  "expected": "Effusion (TB)",
+  "source": "https://commons.wikimedia.org/wiki/File:Pleural_effusion_of_primary_pulmonary_tuberculosis.jpg",
+  "licence": "CC BY 4.0",
+  "primary": "Pleural Effusion",
+  "p": 0.634,
+  "refer": null,
+  "detected": [
+   "Pleural Effusion"
+  ],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.33898577094078064,
+  "top3": [
+   [
+    "Pleural Effusion",
+    0.63
+   ],
+   [
+    "Pleural Thickening",
+    0.03
+   ],
+   [
+    "Pulmonary Infiltration",
+    0.01
+   ]
+  ]
+ },
+ {
+  "file": "xray_tension_ptx.jpg",
+  "modality": "xray",
+  "expected": "Pneumothorax (tension)",
+  "source": "https://commons.wikimedia.org/wiki/File:Spannungspneumothorax_links_76W_-_CR_ap_-_001.jpg",
+  "licence": "CC BY-SA 4.0",
+  "primary": "No Finding (Normal)",
+  "p": 0.781,
+  "refer": null,
+  "detected": [],
+  "watchlist": [],
+  "malignancy": null,
+  "normality": 0.7811870574951172,
+  "top3": [
+   [
+    "Lung Mass",
+    0.07
+   ],
+   [
+    "Pulmonary Infiltration",
+    0.05
+   ],
+   [
+    "Pneumothorax",
+    0.05
+   ]
+  ]
+ }
+]

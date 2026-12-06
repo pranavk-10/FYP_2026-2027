@@ -1,6 +1,6 @@
 import operator
 import re
-from typing import Annotated, Any, Dict, List, Optional
+from typing import Annotated, Any, Dict, List, Literal, Optional
 from typing_extensions import TypedDict
 from pydantic import BaseModel, Field
 
@@ -124,12 +124,17 @@ def format_patient_summary(input_data: Dict[str, Any]) -> str:
         if labs and isinstance(labs, dict) and "error" not in labs:
             # Lead with the out-of-range count so agents do not describe a partly abnormal panel as "all normal"
             abnormal = labs.get("other_abnormalities") or []
-            checked = len(labs.get("flags") or {}) or None
+            unverified = labs.get("unverified_values") or []
+            checked = len([f for f in (labs.get("flags") or {}).values()
+                           if isinstance(f, dict) and f.get("flag") != "unverified"]) or None
             if abnormal:
                 total = f" of {checked}" if checked else ""
                 lines.append(f"• [LABS] {len(abnormal)}{total} CBC values out of range: {'; '.join(abnormal[:6])}")
             elif checked:
                 lines.append(f"• [LABS] All {checked} extracted CBC values are within their reference ranges.")
+            if unverified:
+                lines.append(f"   Unreadable lab values (do not interpret, check the original report): "
+                             f"{'; '.join(unverified[:3])}")
             lab_items = []
             for k in ["hemoglobin", "wbc_count", "platelets"]:
                 if k in labs and labs[k]:
@@ -143,17 +148,47 @@ def format_patient_summary(input_data: Dict[str, Any]) -> str:
 
     return "\n".join(lines) if lines else str(input_data)[:400]
 
-class ModeratorVerdict(BaseModel):
+class ChallengeRuling(BaseModel):
+    """The Moderator's ruling on one numbered Skeptic challenge."""
+    id: str = Field(description="The Skeptic's challenge ID, e.g. 'C1'")
+    challenge: str = Field(description="The challenge in under 20 words")
+    based_on: str = Field(description="The model finding the challenge's ALTERNATIVE rests on (not the lead "
+                                      "finding), written as in the summary, e.g. 'ECG: Conduction Disturbance "
+                                      "63.7%' or 'ECG: Model referral flag'; 'none' if it rests on no reported finding")
+    about_lead: bool = Field(description="True only if accepting this challenge would change final_verdict")
+    ruling: Literal["accepted", "rejected", "open"] = Field(
+        description="accepted: the challenge holds and the verdict or findings were adjusted; rejected: the "
+                    "probabilities or the evidence check answer it; open: it rests on a reported finding and "
+                    "cannot be decided from the evidence so far")
+    reason: str = Field(description="Under 25 words: the probability, flag or evidence check that decided it")
+
+
+class ModeratorDecision(BaseModel):
+    """What the Moderator LLM returns (structured output)."""
     final_verdict: str = Field(description="The validated primary diagnosis or 'Refer to Specialist / Inconclusive'")
     confidence_score: float = Field(description="Final calibrated confidence score between 0.0 and 1.0")
     audit_trail: str = Field(description="Explanation of why this diagnosis was chosen and the next steps. "
                                          "At most 120 words.")
-    action: str = Field(description="'finalize' if consensus/max rounds reached, else 'continue_debate'")
+    action: str = Field(description="'finalize' or 'continue_debate' (the system sets the final value from the "
+                                    "challenge rulings)")
     secondary_findings: List[str] = Field(
         default_factory=list,
         description="Other clinically relevant findings, at most 4, one per item, each under 25 words, as "
                     "'MODALITY: finding (probability) - recommended follow-up'. Include findings from modalities "
                     "not used for the final_verdict.")
+    challenge_rulings: List[ChallengeRuling] = Field(
+        default_factory=list,
+        description="One ruling per numbered challenge being decided this round (see the instructions)")
+
+
+class ModeratorVerdict(ModeratorDecision):
+    """The verdict returned to the API: the LLM decision plus fields filled in code."""
+    open_questions: List[str] = Field(default_factory=list,
+                                      description="Unresolved questions about secondary findings, for the clinician")
+    challenge_log: List[Dict[str, Any]] = Field(default_factory=list,
+                                                description="Every Skeptic challenge with its final ruling, set in code")
+    debate_metrics: Dict[str, Any] = Field(default_factory=dict, description="Debate statistics, set in code")
+
 
 class DiagnosticState(TypedDict):
     input_data: Dict[str, Any]
@@ -162,3 +197,23 @@ class DiagnosticState(TypedDict):
     debate_history: Annotated[List[str], operator.add]
     retrieved_context: Optional[str]
     verdict: Optional[ModeratorVerdict]
+    # Every Skeptic challenge with its latest ruling (replaced by the Moderator each round), see nodes/moderator.py
+    challenges: Optional[List[Dict[str, Any]]]
+    # Final verdict text after round 1, to report whether later rounds changed it
+    round1_verdict: Optional[str]
+    # One entry per LLM call: {agent, round, model, tokens}
+    llm_calls: Annotated[List[Dict[str, Any]], operator.add]
+    # Rulings on IDs that were not carried into the round (new challenges), counted for the metrics
+    ignored_challenges: Annotated[int, operator.add]
+    # One quote/citation check per Evidence-Checker turn (verification.py)
+    evidence_checks: Annotated[List[Dict[str, Any]], operator.add]
+
+
+def carried_questions(challenges: Optional[List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+    """Challenges the Moderator left open and carried into the next round (at most 2, see nodes/moderator.py)."""
+    return [c for c in (challenges or []) if c.get("carried") and c.get("ruling") == "open"]
+
+
+def format_questions(questions: List[Dict[str, Any]]) -> str:
+    """'C2: <challenge> (based on ...)' lines for the round-2 prompts."""
+    return "\n".join(f"- {q['id']}: {q['challenge']} (based on {q.get('based_on') or 'n/a'})" for q in questions)

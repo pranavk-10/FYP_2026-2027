@@ -1,23 +1,18 @@
-import json
 from dotenv import load_dotenv
 from langchain_core.messages import SystemMessage, HumanMessage
-from langchain_groq import ChatGroq
-from state import DiagnosticState, clean_response, format_patient_summary, GROUNDING_RULE
-from dotenv import load_dotenv
+from llm import invoke, backup_note, call_record
+from state import (DiagnosticState, clean_response, format_patient_summary, GROUNDING_RULE, carried_questions,
+                   format_questions)
 
 load_dotenv()
 
 def advocate_node(state: DiagnosticState):
     current_round = state.get("current_round", 1)
     print(f"\n--- Round {current_round} : Advocate ---")
-    
-    # low reasoning effort: hidden reasoning tokens count against max_tokens and the 8k tokens/min limit
-    llm = ChatGroq(model_name="openai/gpt-oss-120b", temperature=0.2, max_tokens=1536, max_retries=3,
-                   reasoning_effort="low")
-    
+
     debate_history = state.get("debate_history", [])
     patient_summary = format_patient_summary(state.get("input_data", {}))
-    
+
     if current_round == 1 or not debate_history:
         # Initial Round: formulate primary diagnostic hypothesis
         system_prompt = (
@@ -38,23 +33,27 @@ def advocate_node(state: DiagnosticState):
         )
         human_prompt = f"Patient Clinical Summary:\n{patient_summary}"
     else:
-        # Multi-turn Round: directly counter the Skeptic and integrate RAG evidence
-        prior_context = "\n".join(debate_history[-3:])
+        # Later round: answer only the questions the Moderator left open (no new arguments, no restating the case)
+        questions = carried_questions(state.get("challenges"))
+        prior_context = "\n".join(debate_history[-2:])   # previous Evidence-Checker and Moderator turns
         system_prompt = (
-            "You are the Lead Diagnostician (Advocate). "
-            "Review the Skeptic's challenges, the Evidence-Checker's findings and the Moderator's notes from the previous round. "
-            "Directly address the Skeptic's counter-arguments and any open question the Moderator raised: defend why your "
-            "primary diagnosis remains most compelling, or explain why the Skeptic's alternatives are less likely based on the available data. "
-            "Do not merely repeat your previous statement; advance the clinical argument concisely (under 250 words).\n"
+            f"You are the Lead Diagnostician (Advocate). This is round {current_round}. The Moderator left the open "
+            "questions below unresolved. Answer ONLY these questions, one short paragraph each, starting with its ID "
+            "(e.g. 'C2:'). For each, say whether the reported probabilities, referral flags and the evidence check "
+            "settle it, and how. If the data cannot settle it, say so plainly and name the diagnostic test that "
+            "would. Do not restate your full case and do not raise new findings. Under 200 words.\n"
             + GROUNDING_RULE
         )
         human_prompt = (
             f"Patient Clinical Summary:\n{patient_summary}\n\n"
-            f"Recent Debate History:\n{prior_context}"
+            f"Open questions:\n{format_questions(questions)}\n\n"
+            f"Previous round (evidence check and Moderator):\n{prior_context}"
         )
-    
-    response = llm.invoke([SystemMessage(content=system_prompt), HumanMessage(content=human_prompt)])
-    clean_text = clean_response(response.content)
-    
+
+    response, model, tokens = invoke([SystemMessage(content=system_prompt), HumanMessage(content=human_prompt)],
+                                     temperature=0.2, max_tokens=1536)
+    clean_text = clean_response(response.content) + backup_note(model)
+
     print(clean_text)
-    return {"debate_history": [f"Advocate: {clean_text}"]}
+    return {"debate_history": [f"Advocate: {clean_text}"],
+            "llm_calls": [call_record("advocate", current_round, model, tokens)]}

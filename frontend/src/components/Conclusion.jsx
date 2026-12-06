@@ -27,6 +27,7 @@ export default function Conclusion({ results }) {
   const preds = results.individual_cnn_predictions || {};
   const modalities = results.modalities_processed || Object.keys(preds);
   const secondary = Array.isArray(verdict?.secondary_findings) ? verdict.secondary_findings : [];
+  const openQuestions = Array.isArray(verdict?.open_questions) ? verdict.open_questions : [];
 
   // Low-confidence flags raised by the image models themselves
   const flags = TESTS.filter((t) => preds[t.resultKey]?.prediction?.abstain)
@@ -60,6 +61,15 @@ export default function Conclusion({ results }) {
         <p className="mt-3 px-3 py-2 rounded border border-caution/30 bg-caution-wash text-sm text-caution">
           Specialist review advised. The panel did not reach a confident single conclusion.
         </p>
+      )}
+      {openQuestions.length > 0 && (
+        <div className="mt-3 px-3 py-2 rounded border border-caution/30 bg-caution-wash text-sm text-caution">
+          <p className="font-semibold">Open questions for the clinician</p>
+          <p className="text-xs">The panel could not settle these from the model outputs and guideline evidence.</p>
+          <ul className="mt-1 list-disc pl-5">
+            {openQuestions.map((q, i) => <li key={i}>{q}</li>)}
+          </ul>
+        </div>
       )}
       {flags.map((f) => (
         <p key={f.title} className="mt-3 px-3 py-2 rounded border border-caution/30 bg-caution-wash text-sm text-caution">

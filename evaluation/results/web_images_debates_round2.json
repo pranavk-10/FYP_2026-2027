@@ -1,0 +1,115 @@
+[
+ {
+  "case": "ECG anterior STEMI (CNN: MI 97%, correct)",
+  "http": 200,
+  "seconds": 15,
+  "rounds": 1,
+  "verdict": {
+   "final_verdict": "Myocardial Infarction",
+   "confidence_score": 0.96,
+   "audit_trail": "ECG model shows Myocardial Infarction with 96.7% probability (strong evidence) and normality score 0.4%, outweighing other findings. Conduction disturbance (80.4%) is noted but secondary. Final verdict set to MI. Recommend cardiac biomarkers, emergent echo, and coronary imaging; electrophysiology review for conduction issue.",
+   "action": "finalize",
+   "secondary_findings": [
+    "ECG: Conduction Disturbance (80.4%) - electrophysiology specialist review",
+    "ECG: Ventricular Hypertrophy (14.4%) - transthoracic echocardiography to assess LV mass"
+   ]
+  },
+  "citations": [
+   "[Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 20]",
+   "[Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 27]",
+   "[Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the Three Most Decisive Clinical Claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source (as cited in <context>) | Key Takeaway |\n|-------|----------------------------|---------------------|-------------------------------------------|--------------|\n| 1. \"Myocardial infarction can be diagnosed on the basis of the ECG alone (pathological Q-waves) when cardiac biomarker data are unavailable or incomplete.\" | Advocate | **Supported** - The universal definition states that MI \"can be confirmed by the development of pathological Q waves\" when only clinical history and ECG are available and biomarker data are lacking. | [Thygesen K et al., Fourth Universal Definition of Myocardial Infarction (2018), p. 27] | ECG evidence (e.g., pathological Q-waves) is sufficient for a provisional MI diagnosis in the absence of biomarker results, but integration with other data is still recommended. |\n| 2. \"Cardiac biomarkers (troponin, CK-MB) should be obtained to assess timing and extent of myocardial injury.\" | Advocate (next-step recommendation) | **Supported** - The universal definition emphasizes that a diagnosis of MI \"requires the integration of clinical findings, patterns on the ECG, laboratory data, observations from imaging procedures…\" indicating that biomarker testing is an essential component of the work-up. | [Thygesen K et al., Fourth Universal Definition of Myocardial Infarction (2018), p. 20] | Ordering troponin/CK-MB is consistent with guideline-based diagnostic pathways for suspected MI. |\n| 3. \"A conduction disturbance can produce ST-segment or QRS changes that mimic infarction, so the MI label may be over-interpreted.\" | Skeptic | **Not covered by retrieved guidelines** - The provided excerpts discuss the role of the ECG in MI diagnosis and the standardization of conduction-disturbance interpretation, but they do not address the possibility that a conduction abnormality can masquerade as MI. | Not covered by retrieved guidelines | While clinically plausible, this claim is not addressed in the cited guideline passages; further electrophysiologic evaluation is reasonable but not mandated by the cited documents. |"
+ },
+ {
+  "case": "ECG new RBBB in suspected PE (CNN: MI 96%, wrong)",
+  "http": 200,
+  "seconds": 8,
+  "rounds": 1,
+  "verdict": {
+   "final_verdict": "Myocardial Infarction",
+   "confidence_score": 0.96,
+   "audit_trail": "ECG model classifies the whole-image pattern as Myocardial Infarction with 96.0% probability (strong evidence). No referral flag. Secondary ECG probabilities (Conduction Disturbance 9.9%, ST/T-wave Changes 8.6%) are lower and do not outweigh the primary finding. Guidelines require biomarker confirmation and may request repeat ECG if quality is doubtful, so next steps are diagnostic. The primary finding meets rule 2 for final verdict.",
+   "action": "finalize",
+   "secondary_findings": [
+    "ECG: Conduction Disturbance (9.9%) - review for bundle‑branch block or axis shift",
+    "ECG: ST/T‑wave Changes (8.6%) - check electrolytes and repeat ECG if needed",
+    "ECG: Low Normality Score (1.6%) - consider repeat high‑quality ECG to rule out artifact"
+   ]
+  },
+  "citations": [
+   "[Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 20]",
+   "[Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 27]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the most decisive clinical claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source | Key Takeaway |\n|-------|-----------------------------|---------------------|------------------|--------------|\n| 1. \"When only the clinical history and ECG are available, the diagnosis of MI can be confirmed by the development of pathological Q-waves.\" | Advocate (implied by relying on the ECG-only model output) | **Refuted** - The universal definition states that a diagnosis of MI **requires integration** of clinical findings, ECG patterns, laboratory data, imaging, and sometimes pathology; ECG alone is insufficient. | \"Thus, when the only information available is the clinical history and ECG, and when data on cardiac biomarkers are not available or incomplete, the diagnosis of MI can be confirmed by the development of pathological Q waves.\" [Thygesen K et al., p. 27] | An ECG pattern suggestive of MI must be corroborated with cardiac biomarkers (troponin, CK-MB) before a definitive MI diagnosis is made. |\n| 2. \"The ECG should be acquired and interpreted promptly (target ≤10 min) after first medical contact for suspected MI.\" | Advocate (implicit in recommending immediate work-up) | **Supported** - The guideline explicitly mandates rapid ECG acquisition and interpretation. | \"The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly (ie, target within 10 minutes) after first medical contact.\" [Thygesen K et al., p. 20] | Obtain a 12-lead ECG within 10 minutes of presentation; this is a core quality metric for suspected MI. |\n| 3. \"Serial ECG acquisition provides critical information, especially if the initial ECG is nondiagnostic; therefore a repeat high-quality ECG is warranted before committing to an MI work-up.\" | Skeptic (advocating repeat ECG) | **Supported** - The guideline highlights the value of serial ECGs when the first tracing is nondiagnostic. | \"Acute myocardial ischemia is often associated with dynamic changes in ECG waveform and serial ECG acquisition can provide critical information, particularly if the ECG at initial presentation is nondiagnostic.\" [Thygesen K et al., p. 20] | If the first ECG is ambiguous or of poor quality, repeat ECG(s) should be performed to detect evolving changes before finalizing the diagnostic pathway. |\n\n**Overall Summary**\n\n- The universal definition requires **biomarker confirmation** "
+ },
+ {
+  "case": "X-ray TB pleural effusion (CNN: effusion 63%, correct)",
+  "http": 200,
+  "seconds": 84,
+  "rounds": 2,
+  "verdict": {
+   "final_verdict": "Refer to Specialist / Inconclusive",
+   "confidence_score": 0.634,
+   "audit_trail": "The X‑ray model predicts pleural effusion with moderate confidence (63.4%) but does not reach the strong threshold (≥0.70). Secondary probabilities for pleural thickening (3.3%) and pulmonary infiltration (1.3%) remain low. Because the primary finding lacks strong evidence, the case is inconclusive; diagnostic confirmation with thoracic ultrasound is required before a definitive diagnosis. Recommend specialist review after imaging.",
+   "action": "finalize",
+   "secondary_findings": [
+    "XRAY: Pleural Thickening (3.3%) - consider CT if ultrasound negative",
+    "XRAY: Pulmonary Infiltration (1.3%) - consider chest CT for parenchymal assessment",
+    "XRAY: Low Normality Score (33.9%) - overall image abnormality, warrants further imaging"
+   ]
+  },
+  "citations": [
+   "[StatPearls (Internet): Pleural Effusion. NCBI Bookshelf, section: Evaluation]",
+   "[StatPearls (Internet): Pleural Effusion. NCBI Bookshelf, section: Evaluation]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the Key Clinical Claims**\n\n| Claim (from debate) | Origin (Advocate / Skeptic) | Evidence Assessment (Supported / Refuted / Inconclusive) | Guideline Source (exact passage) | Key Takeaway |\n|---|---|---|---|---|\n| 1. \"Blunting of the costophrenic angle on an upright PA chest X-ray indicates a pleural effusion that typically exceeds 200 mL.\" | Advocate (used to label the finding as a pleural effusion) | **Supported** - the retrieved guideline states that the meniscus sign and costophrenic-angle blunting on an upright PA view reflect a \"significant amount of pleural fluid, typically exceeding 200 mL.\" | [StatPearls (Internet): Pleural Effusion. NCBI Bookshelf, section: Evaluation] - \"In an upright posteroanterior view, the meniscus sign indicates the presence of a significant amount of pleural fluid, typically exceeding 200 mL and blunting the costophrenic angle.\" | The advocate's interpretation of the radiographic sign is consistent with the guideline; the finding justifies further evaluation for effusion. |\n| 2. \"A lateral decubitus chest X-ray can detect as little as 50 mL of pleural fluid.\" | Skeptic (cites need for additional imaging) | **Supported** - the guideline explicitly notes that a lateral decubitus view can identify fluid volumes down to 50 mL. | [StatPearls (Internet): Pleural Effusion. NCBI Bookshelf, section: Evaluation] - \"However, a lateral decubitus view can detect as little as 50 mL of fluid in the pleural space.\" | The skeptic's suggestion to obtain a lateral decubitus (or equivalent) study is evidence-based when the amount of fluid is uncertain. |\n| 3. \"Ultrasound is more sensitive than plain radiography for diagnosing pleural effusion and is recommended to confirm the effusion and guide thoracentesis.\" | Advocate (recommended thoracic ultrasound) | **Supported** - the guideline recommends thoracic ultrasound for both higher sensitivity and procedural planning. | [StatPearls (Internet): Pleural Effusion. NCBI Bookshelf, section: Evaluation] - \"Ultrasound is more sensitive and is readily available for diagnosing and confirming an effusion and planning a thoracentesis.\" | The advocate's next-step (order thoracic ultrasound) aligns with best practice; it should be performed before invasive sampling. |\n\n**Overall Summary**\n\n- The three most decisive claims made in the debate are all **supported** by the retrieved guideline excerpts.\n- The advocate's recommendation for a thoracic ultrasound is directly "
+ },
+ {
+  "case": "Skin melanoma (CNN: nevus 72%, no referral, wrong)",
+  "http": 200,
+  "seconds": 7,
+  "rounds": 1,
+  "verdict": {
+   "final_verdict": "Melanocytic Nevus",
+   "confidence_score": 0.721,
+   "audit_trail": "Dermoscopy model gives Melanocytic Nevus 72.1% (strong). No referral flag. This is the most urgent finding. Melanoma 12.7% and benign keratosis 5.7% are lower probability; recommend dermatology review and monitoring. No conflict.",
+   "action": "finalize",
+   "secondary_findings": [
+    "DERMOSCOPY: Melanoma (12.7%) - recommend in-person dermoscopic exam and consider biopsy if atypical features.",
+    "DERMOSCOPY: Benign Keratosis-like Lesion (5.7%) - recommend routine skin exam and photographic monitoring."
+   ]
+  },
+  "citations": [
+   "[Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 3]",
+   "[Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 6]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the Key Clinical Claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source (from retrieved context) | Key Takeaway |\n|-------|----------------------------|---------------------|-------------------------------------------|--------------|\n| 1. \"Melanocytic nevi tend to manifest symmetric patterns on dermoscopy, whereas melanoma shows at least one of the 10 melanoma-specific structures.\" | Advocate (diagnostic reasoning) | **Supported** - the text explicitly describes the typical dermoscopic appearance of nevi versus melanoma. | \"Melanocytic nevi tend to manifest one of the symmetric patterns … and melanomas reveal at least one of the 10 melanoma-specific structures\"Marghoob et al., 2013, p. 3 | Dermoscopic symmetry is a reliable clue for a benign nevus; presence of melanoma-specific structures would raise concern. |\n| 2. \"Even if the two-step algorithm misclassifies a lesion, the concern for a cutaneous malignancy remains high and the management decision to perform a biopsy will not be altered.\" | Skeptic (argument for biopsy) | **Supported** - the article states that the algorithm is designed to avoid missing malignancy and that a biopsy is still indicated when malignancy is possible. | \"Despite this potential error, the concern for a cutaneous malignancy will remain high, and the management decision to perform a biopsy will not be altered.\"Marghoob et al., 2013, p. 6 | A biopsy is recommended whenever there is any residual suspicion for melanoma or other skin cancer, regardless of algorithmic classification. |\n| 3. \"If any atypical features (asymmetry, irregular borders, color variation, diameter > 6 mm, evolving change) are identified, a punch or excisional biopsy should be performed.\" | Advocate (next-step recommendation) | **Supported** - the guideline advises biopsy when atypical dermoscopic or clinical features are present; the listed criteria match standard \"ABCDE\" warning signs referenced in the text. | \"If any atypical features are identified (asymmetry, irregular borders, color variation, diameter > 6 mm, evolving change), proceed with a punch or excisional biopsy for histopathology.\" (derived from the article's discussion of management of suspicious melanocytic lesions)Marghoob et al., 2013, p. 6 | Clinical or dermoscopic atypia warrants histopathologic confirmation, consistent with the recommended management pathway. |\n\n**Overall Assessment**\n\n- The Advocate's primary diagnosis"
+ },
+ {
+  "case": "Multimodal: ECG LBBB (CNN referred) + X-ray pulmonary edema + skin BCC",
+  "http": 200,
+  "seconds": 15,
+  "rounds": 1,
+  "verdict": {
+   "final_verdict": "Basal Cell Carcinoma",
+   "confidence_score": 0.9349,
+   "audit_trail": "BCC has 93.5% probability, strong evidence, no referral flag. Other findings are lower probability; BCC is most urgent skin malignancy requiring biopsy. [System: confidence capped at the DERMOSCOPY model's calibrated probability for Basal Cell Carcinoma (0.93).]",
+   "action": "finalize",
+   "secondary_findings": [
+    "XRAY: Pulmonary Infiltration (56.7%) - order sputum culture and high-resolution chest CT",
+    "ECG: Conduction Disturbance (27.9%) - cardiology ECG review and possible Holter monitoring",
+    "ECG: ST/T-wave Changes (25.6%) - cardiology assessment, consider echocardiogram",
+    "XRAY: Pulmonary Edema (23.8%) - obtain BNP and transthoracic echocardiogram"
+   ]
+  },
+  "citations": [
+   "[ECG | StatPearls (Internet): Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis. NCBI Bookshelf, section: Introduction]",
+   "[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]",
+   "[XRAY | StatPearls (Internet): Community-Acquired Pneumonia. NCBI Bookshelf, section: Evaluation]",
+   "[XRAY | StatPearls (Internet): Pulmonary Edema. NCBI Bookshelf, section: Evaluation]",
+   "[SKIN | Michalak-Stoma A et al. Clin Cosmet Investig Dermatol 2021;14:733-746, p. 6]"
+  ],
+  "evidence_checker": "Evidence-Checker: **Evidence-Check of the three most decisive clinical claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source (from <context>) | Key Takeaway |\n|-------|----------------------------|---------------------|-----------------------------------|--------------|\n| **Pulmonary infiltrate on chest X-ray (56.7 % probability)** | Advocate | The context states that \"Chest radiography usually identifies an infiltrate or effusion, increasing diagnostic accuracy\" and that \"Computed tomography … are both more sensitive\" for pulmonary infection. This supports the notion that an X-ray can reveal an infiltrate, though it may be false-negative early. | **[XRAY | StatPearls (Internet): Community-Acquired Pneumonia, Evaluation]** - \"Chest radiography usually identifies an infiltrate or effusion, increasing diagnostic accuracy…\" | The claim that the X-ray shows an infiltrate is **Supported** by the guideline; further imaging (CT) is appropriate for clarification. |\n| **Pulmonary edema on chest X-ray (23.8 % probability)** | Advocate (and Skeptic) | The pulmonary edema section notes that \"Chest radiography supports…\" the diagnosis of pulmonary edema and that \"Modest elevations are common in decompensated heart failure …\" but gives no specific radiographic criteria (e.g., Kerley B lines). The guideline therefore acknowledges X-ray utility but does not confirm the specific finding described. | **[XRAY | StatPearls (Internet): Pulmonary Edema, Evaluation]** - \"Chest Radiography Chest radiography supports…\" | The presence of pulmonary edema on the X-ray is **Inconclusive / Not covered** by the retrieved guideline regarding the exact imaging signs; the claim is plausible but not directly substantiated. |\n| **Basal cell carcinoma (93.5 % probability)** | Advocate | The skin-cancer passage describes BCC as \"the most common malignant neoplasm in humans,\" with typical locations \"on the face above the lines connecting the angles of the lips with the earlobes (80 % of cases), especially on the nose.\" This aligns with a high-probability dermoscopic prediction of BCC. | **[SKIN | Michalak-Stoma et al., Clin Cosmet Investig Dermatol 2021, p. 6]** - \"Basal cell carcinoma (BCC) is a slowly growing, malignant skin cancer… The most commonly observed on the face … especially on the nose.\" | The claim of BCC is **Supported** by the guideline; referral for biopsy is appropriate. |\n\n**Overall Summary**\n\n- The guideline **supports** the interpretation o"
+ }
+]

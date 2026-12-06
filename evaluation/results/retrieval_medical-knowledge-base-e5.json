@@ -1,0 +1,1056 @@
+{
+  "index": "medical-knowledge-base-e5",
+  "k": 3,
+  "summary": {
+    "ecg": {
+      "queries": 6,
+      "mean_precision_at_k": 0.333,
+      "top1_relevant_rate": 0.667,
+      "queries_with_no_relevant_passage": 2,
+      "mean_top1_score": 0.8535
+    },
+    "xray": {
+      "queries": 21,
+      "mean_precision_at_k": 0.032,
+      "top1_relevant_rate": 0.048,
+      "queries_with_no_relevant_passage": 20,
+      "mean_top1_score": 0.8495
+    },
+    "skin": {
+      "queries": 7,
+      "mean_precision_at_k": 0.0,
+      "top1_relevant_rate": 0.0,
+      "queries_with_no_relevant_passage": 7,
+      "mean_top1_score": 0.8521
+    },
+    "all": {
+      "queries": 34,
+      "mean_precision_at_k": 0.078,
+      "top1_relevant_rate": 0.147,
+      "queries_with_no_relevant_passage": 29,
+      "mean_top1_score": 0.8508
+    }
+  },
+  "queries": [
+    {
+      "modality": "ecg",
+      "query": "Myocardial Infarction ECG diagnosis",
+      "precision_at_k": 1.0,
+      "top1_relevant": true,
+      "top1_score": 0.866,
+      "passages": [
+        {
+          "score": 0.866,
+          "relevant": true,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 113.0,
+          "text": "• Detection of a rise and/or fall of cardiac biomarker values and with at least one of the following: i) symptoms of ischaemia, ii) new or presumed new ST- segment-T wave changes or new left bundle branch block, iii) dev"
+        },
+        {
+          "score": 0.8599,
+          "relevant": true,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 113.0,
+          "text": "Annex 4: Endpoint definitions used for incidence rates Myocardial infarction Case definition Acute myocardial infarction (MI) – definite and possible MI according to the third universal definition of myocardial infarctio"
+        },
+        {
+          "score": 0.8405,
+          "relevant": true,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 51.0,
+          "text": "MI myocardial infarction NCR-RisC NCD Risk Factor Collaboration PEN Package of Essential Noncommunicable Disease Interventions SBP systolic blood pressure TC total cholesterol WHO/ISH World Health Organization / Internat"
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "ST/T-wave Changes ECG diagnosis",
+      "precision_at_k": 0.3333333333333333,
+      "top1_relevant": true,
+      "top1_score": 0.8683,
+      "passages": [
+        {
+          "score": 0.8683,
+          "relevant": true,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 113.0,
+          "text": "• Detection of a rise and/or fall of cardiac biomarker values and with at least one of the following: i) symptoms of ischaemia, ii) new or presumed new ST- segment-T wave changes or new left bundle branch block, iii) dev"
+        },
+        {
+          "score": 0.8258,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 48.0,
+          "text": "All reasonable precautions have been taken by WHO to verify the information contained in this publication. However, the published material is being distributed without warranty of any kind, either expressed or implied. T"
+        },
+        {
+          "score": 0.8184,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 87.0,
+          "text": "40-44 33445 5678 10 22333 55678 140-159 40-44 5679 10 10 11 14 17 20 55677 11 12 14 16 18 140-159 22334 44568 22222 34456 120-139 45568 7 9 10 12 15 34456 8 9 11 12 14 120-139 12223 33456 11122 33345 <120 33456 5689 12 3"
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "Conduction Disturbance ECG diagnosis",
+      "precision_at_k": 0.3333333333333333,
+      "top1_relevant": true,
+      "top1_score": 0.8404,
+      "passages": [
+        {
+          "score": 0.8404,
+          "relevant": true,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 113.0,
+          "text": "• Detection of a rise and/or fall of cardiac biomarker values and with at least one of the following: i) symptoms of ischaemia, ii) new or presumed new ST- segment-T wave changes or new left bundle branch block, iii) dev"
+        },
+        {
+          "score": 0.8158,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 48.0,
+          "text": "All reasonable precautions have been taken by WHO to verify the information contained in this publication. However, the published material is being distributed without warranty of any kind, either expressed or implied. T"
+        },
+        {
+          "score": 0.8121,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 114.0,
+          "text": "• Calibration – is there good agreement between predicted and observed incidence (absolute risk)? • Has the model been checked for overfitting (relevant for smaller sample sizes and can be checked by cross- validation)? "
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "Ventricular Hypertrophy ECG diagnosis",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8381,
+      "passages": [
+        {
+          "score": 0.8381,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 113.0,
+          "text": "• Detection of a rise and/or fall of cardiac biomarker values and with at least one of the following: i) symptoms of ischaemia, ii) new or presumed new ST- segment-T wave changes or new left bundle branch block, iii) dev"
+        },
+        {
+          "score": 0.8207,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 102.0,
+          "text": "12223 34456 11222 44445 120-139 11122 23345 11111 23333 <120 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 Men Women Body mass index (kg/m^2) Non-smoker Smoke"
+        },
+        {
+          "score": 0.8204,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 103.0,
+          "text": "5678 10 10 12 14 16 19 55556 12 13 14 15 16 ≥180 44567 7 8 10 12 14 33444 8 9 10 10 11 160-179 40-44 33345 5679 10 22233 66778 140-159 22233 44567 12222 44556 120-139 11222 33445 11111 33344 <120 <20 20-24 25-29 30-35 ≥ "
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "Normal ECG ECG diagnosis",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8575,
+      "passages": [
+        {
+          "score": 0.8575,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 113.0,
+          "text": "• Detection of a rise and/or fall of cardiac biomarker values and with at least one of the following: i) symptoms of ischaemia, ii) new or presumed new ST- segment-T wave changes or new left bundle branch block, iii) dev"
+        },
+        {
+          "score": 0.834,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 61.0,
+          "text": "value 1. Laboratory-based: • age • sex • smoking • systolic blood pressure • presence or absence of diabetes • total cholesterol 2. Non-laboratory-based: • age • sex • smoking • systolic blood pressure • BMI Risk levels "
+        },
+        {
+          "score": 0.8248,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 102.0,
+          "text": "12223 34456 11222 44445 120-139 11122 23345 11111 23333 <120 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 Men Women Body mass index (kg/m^2) Non-smoker Smoke"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Atelectasis chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8413,
+      "passages": [
+        {
+          "score": 0.8413,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 7.0,
+          "text": "5 Chest radiography in tuberculosis detection Abbreviations AFB acid-fast bacilli CAD computer -aided detection CXR chest X -ray or chest radiography HIV human immunodeficiency virus L TBI latent tuberculosis infection M"
+        },
+        {
+          "score": 0.8405,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        },
+        {
+          "score": 0.8397,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Cardiomegaly chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8478,
+      "passages": [
+        {
+          "score": 0.8478,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8442,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 225.0,
+          "text": "WHO consolidated guidelines on tuberculosis: systematic screening for tuberculosis disease viii Abbreviations and acronyms ART antiretroviral treatment CAD computer-aided detection of TB-related abnormalities on chest ra"
+        },
+        {
+          "score": 0.8401,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Lung Consolidation chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8598,
+      "passages": [
+        {
+          "score": 0.8598,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8594,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        },
+        {
+          "score": 0.8558,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 225.0,
+          "text": "WHO consolidated guidelines on tuberculosis: systematic screening for tuberculosis disease viii Abbreviations and acronyms ART antiretroviral treatment CAD computer-aided detection of TB-related abnormalities on chest ra"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pulmonary Edema chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8472,
+      "passages": [
+        {
+          "score": 0.8472,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 1.0,
+          "text": "CHEST RADIOGRAPHY IN TUBERCULOSIS DETECTION Summary of current WHO recommendations and guidance on programmatic approaches"
+        },
+        {
+          "score": 0.8452,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        },
+        {
+          "score": 0.8444,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pleural Effusion chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.852,
+      "passages": [
+        {
+          "score": 0.852,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8503,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 13.0,
+          "text": "11 Chest radiography in tuberculosis detection rule out a number of pulmonary conditions and prompts diagnostic evaluation for conditions consistent with no radiological findings, while an abnormal CXR prompts evaluation"
+        },
+        {
+          "score": 0.8484,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 32.0,
+          "text": "• International Commission on Radiology Education (42) • W orld Federation of Pediatric Imaging: TB resources (48) • Radiographic manifestations of tuberculosis: a primer for clinicians (9) • Screening chest X -ray inter"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Emphysema chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.851,
+      "passages": [
+        {
+          "score": 0.851,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8451,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 32.0,
+          "text": "• International Commission on Radiology Education (42) • W orld Federation of Pediatric Imaging: TB resources (48) • Radiographic manifestations of tuberculosis: a primer for clinicians (9) • Screening chest X -ray inter"
+        },
+        {
+          "score": 0.8447,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 19.0,
+          "text": "(such as lung cancer or pulmonary metastasis), occupational lung diseases (such as silicosis) or bronchiectasis. CXR is a useful diagnostic aid for several of these conditions, as well as for diseases that affect extrapu"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pulmonary Fibrosis chest X-ray",
+      "precision_at_k": 0.6666666666666666,
+      "top1_relevant": true,
+      "top1_score": 0.8588,
+      "passages": [
+        {
+          "score": 0.8588,
+          "relevant": true,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 246.0,
+          "text": "(existing recommendation: conditional recommendation, very low certainty of evidence). 8. People with an untreated fibrotic lesion seen on chest X-ray may be systematically screened for TB disease (existing recommendatio"
+        },
+        {
+          "score": 0.8578,
+          "relevant": true,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 277.0,
+          "text": "fibrotic chest X-ray lesion (conditional recommendation, very low-quality evidence). People with an untreated fibrotic lesion seen on chest X-ray may be systematically screened for TB disease (conditional recommendation,"
+        },
+        {
+          "score": 0.8552,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 7.0,
+          "text": "5 Chest radiography in tuberculosis detection Abbreviations AFB acid-fast bacilli CAD computer -aided detection CXR chest X -ray or chest radiography HIV human immunodeficiency virus L TBI latent tuberculosis infection M"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Diaphragmatic Hernia chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8453,
+      "passages": [
+        {
+          "score": 0.8453,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8407,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 41.0,
+          "text": "org/publications/toolbox/tools/access/XRayQAHandbook.pdf, accessed 5 October 2016). 36. T uberculosis Coalition for T echnical Assistance. Handbook for District Hospitals in Resource Constrained Settings for the Quality "
+        },
+        {
+          "score": 0.8365,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 1.0,
+          "text": "CHEST RADIOGRAPHY IN TUBERCULOSIS DETECTION Summary of current WHO recommendations and guidance on programmatic approaches"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pulmonary Infiltration chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8559,
+      "passages": [
+        {
+          "score": 0.8559,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 19.0,
+          "text": "17 Chest radiography in tuberculosis detection 3. CHEST X-RAY AS A DIAGNOSTIC AID 3.1 Chest X-ray as a diagnostic aid for respiratory and other intrathoracic diseases As discussed in Chapter 2, people with respiratory sy"
+        },
+        {
+          "score": 0.8555,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 32.0,
+          "text": "• International Commission on Radiology Education (42) • W orld Federation of Pediatric Imaging: TB resources (48) • Radiographic manifestations of tuberculosis: a primer for clinicians (9) • Screening chest X -ray inter"
+        },
+        {
+          "score": 0.8553,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Lung Mass chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8563,
+      "passages": [
+        {
+          "score": 0.8563,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8522,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 7.0,
+          "text": "5 Chest radiography in tuberculosis detection Abbreviations AFB acid-fast bacilli CAD computer -aided detection CXR chest X -ray or chest radiography HIV human immunodeficiency virus L TBI latent tuberculosis infection M"
+        },
+        {
+          "score": 0.8493,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 13.0,
+          "text": "11 Chest radiography in tuberculosis detection rule out a number of pulmonary conditions and prompts diagnostic evaluation for conditions consistent with no radiological findings, while an abnormal CXR prompts evaluation"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pulmonary Nodule chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.849,
+      "passages": [
+        {
+          "score": 0.849,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 1.0,
+          "text": "CHEST RADIOGRAPHY IN TUBERCULOSIS DETECTION Summary of current WHO recommendations and guidance on programmatic approaches"
+        },
+        {
+          "score": 0.8487,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 19.0,
+          "text": "(such as lung cancer or pulmonary metastasis), occupational lung diseases (such as silicosis) or bronchiectasis. CXR is a useful diagnostic aid for several of these conditions, as well as for diseases that affect extrapu"
+        },
+        {
+          "score": 0.8482,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 19.0,
+          "text": "17 Chest radiography in tuberculosis detection 3. CHEST X-RAY AS A DIAGNOSTIC AID 3.1 Chest X-ray as a diagnostic aid for respiratory and other intrathoracic diseases As discussed in Chapter 2, people with respiratory sy"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pleural Thickening chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8546,
+      "passages": [
+        {
+          "score": 0.8546,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        },
+        {
+          "score": 0.8527,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.847,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 1.0,
+          "text": "CHEST RADIOGRAPHY IN TUBERCULOSIS DETECTION Summary of current WHO recommendations and guidance on programmatic approaches"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pneumonia chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.86,
+      "passages": [
+        {
+          "score": 0.86,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8552,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 13.0,
+          "text": "11 Chest radiography in tuberculosis detection rule out a number of pulmonary conditions and prompts diagnostic evaluation for conditions consistent with no radiological findings, while an abnormal CXR prompts evaluation"
+        },
+        {
+          "score": 0.8552,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 19.0,
+          "text": "17 Chest radiography in tuberculosis detection 3. CHEST X-RAY AS A DIAGNOSTIC AID 3.1 Chest X-ray as a diagnostic aid for respiratory and other intrathoracic diseases As discussed in Chapter 2, people with respiratory sy"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pneumothorax chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8537,
+      "passages": [
+        {
+          "score": 0.8537,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8488,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 19.0,
+          "text": "17 Chest radiography in tuberculosis detection 3. CHEST X-RAY AS A DIAGNOSTIC AID 3.1 Chest X-ray as a diagnostic aid for respiratory and other intrathoracic diseases As discussed in Chapter 2, people with respiratory sy"
+        },
+        {
+          "score": 0.846,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 7.0,
+          "text": "5 Chest radiography in tuberculosis detection Abbreviations AFB acid-fast bacilli CAD computer -aided detection CXR chest X -ray or chest radiography HIV human immunodeficiency virus L TBI latent tuberculosis infection M"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pneumoperitoneum chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.843,
+      "passages": [
+        {
+          "score": 0.843,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8427,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 7.0,
+          "text": "5 Chest radiography in tuberculosis detection Abbreviations AFB acid-fast bacilli CAD computer -aided detection CXR chest X -ray or chest radiography HIV human immunodeficiency virus L TBI latent tuberculosis infection M"
+        },
+        {
+          "score": 0.8403,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 1.0,
+          "text": "CHEST RADIOGRAPHY IN TUBERCULOSIS DETECTION Summary of current WHO recommendations and guidance on programmatic approaches"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Pneumomediastinum chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8434,
+      "passages": [
+        {
+          "score": 0.8434,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 7.0,
+          "text": "5 Chest radiography in tuberculosis detection Abbreviations AFB acid-fast bacilli CAD computer -aided detection CXR chest X -ray or chest radiography HIV human immunodeficiency virus L TBI latent tuberculosis infection M"
+        },
+        {
+          "score": 0.8429,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 32.0,
+          "text": "• International Commission on Radiology Education (42) • W orld Federation of Pediatric Imaging: TB resources (48) • Radiographic manifestations of tuberculosis: a primer for clinicians (9) • Screening chest X -ray inter"
+        },
+        {
+          "score": 0.8428,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Subcutaneous Emphysema chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8422,
+      "passages": [
+        {
+          "score": 0.8422,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 32.0,
+          "text": "• International Commission on Radiology Education (42) • W orld Federation of Pediatric Imaging: TB resources (48) • Radiographic manifestations of tuberculosis: a primer for clinicians (9) • Screening chest X -ray inter"
+        },
+        {
+          "score": 0.84,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 1.0,
+          "text": "CHEST RADIOGRAPHY IN TUBERCULOSIS DETECTION Summary of current WHO recommendations and guidance on programmatic approaches"
+        },
+        {
+          "score": 0.8376,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Tortuous Aorta chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8393,
+      "passages": [
+        {
+          "score": 0.8393,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8393,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        },
+        {
+          "score": 0.8383,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 41.0,
+          "text": "org/publications/toolbox/tools/access/XRayQAHandbook.pdf, accessed 5 October 2016). 36. T uberculosis Coalition for T echnical Assistance. Handbook for District Hospitals in Resource Constrained Settings for the Quality "
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Aortic Calcification chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8481,
+      "passages": [
+        {
+          "score": 0.8481,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 8.0,
+          "text": "teeth to assess common dental pathologies, such as cavities or abscesses (14). 1.3 Chest X-ray for detecting TB Chest X-ray (CXR) is a rapid imaging technique that allows lung abnormalities to be identified. CXR is used "
+        },
+        {
+          "score": 0.8442,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 252.0,
+          "text": "3. Recommendations for tools for systematic screening for TB disease 25 In contrast, additional resources are needed to undertake chest radiography and mWRDs. Radiography involves exposure to some ionizing radiation, whi"
+        },
+        {
+          "score": 0.8441,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 262.0,
+          "text": "Annex B, T able 18, and Web Annex C, T able 8). Compared with a composite reference standard, chest radiography using abnormalities suggestive of TB as a positive screen had a pooled sensitivity of 0.84 (95% CI: 0.70–0.9"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "No Finding chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8488,
+      "passages": [
+        {
+          "score": 0.8488,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 246.0,
+          "text": "(existing recommendation: conditional recommendation, very low certainty of evidence). 8. People with an untreated fibrotic lesion seen on chest X-ray may be systematically screened for TB disease (existing recommendatio"
+        },
+        {
+          "score": 0.8475,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 13.0,
+          "text": "11 Chest radiography in tuberculosis detection rule out a number of pulmonary conditions and prompts diagnostic evaluation for conditions consistent with no radiological findings, while an abnormal CXR prompts evaluation"
+        },
+        {
+          "score": 0.8447,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 41.0,
+          "text": "org/publications/toolbox/tools/access/XRayQAHandbook.pdf, accessed 5 October 2016). 36. T uberculosis Coalition for T echnical Assistance. Handbook for District Hospitals in Resource Constrained Settings for the Quality "
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Melanoma skin lesion",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8589,
+      "passages": [
+        {
+          "score": 0.8589,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 157.0,
+          "text": "not provide the best environment to see the changes. ■ Obeserve the general condition of the patient. Is the patient comfortable or appear weak, in pain, or having difficulty breathing or walking? ■ Look at as much of th"
+        },
+        {
+          "score": 0.8478,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 157.0,
+          "text": "affect many parts of the skin? ■ Look closely at the following characteristics of skin lesions: What types of skin lesions do you see? Lumps, patches, ulcers, or swelling? What is their colour ? Flesh-coloured, red, whit"
+        },
+        {
+          "score": 0.8475,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 169.0,
+          "text": "is often that it is very itchy. In other cases, the itching is confined to a specific lesion such as a patch or a lump. Patients who itch usually scratch the affected area and leave visible scratch marks where the broken"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Basal Cell Carcinoma skin lesion",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8551,
+      "passages": [
+        {
+          "score": 0.8551,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 157.0,
+          "text": "not provide the best environment to see the changes. ■ Obeserve the general condition of the patient. Is the patient comfortable or appear weak, in pain, or having difficulty breathing or walking? ■ Look at as much of th"
+        },
+        {
+          "score": 0.8469,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 169.0,
+          "text": "is often that it is very itchy. In other cases, the itching is confined to a specific lesion such as a patch or a lump. Patients who itch usually scratch the affected area and leave visible scratch marks where the broken"
+        },
+        {
+          "score": 0.8464,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 152.0,
+          "text": "may feel rough to the touch. Patches may also itch. Raised patches vary in height above the skin surface from a few millimetres to one centimetre or more. The ability to recognize changes in skin colour associated with s"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Actinic Keratosis / Intraepithelial Carcinoma skin lesion",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8422,
+      "passages": [
+        {
+          "score": 0.8422,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 157.0,
+          "text": "not provide the best environment to see the changes. ■ Obeserve the general condition of the patient. Is the patient comfortable or appear weak, in pain, or having difficulty breathing or walking? ■ Look at as much of th"
+        },
+        {
+          "score": 0.842,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 129.0,
+          "text": "4. History-taking: asking patients about their condition and examiing their skin 26 4.1 Talking to a patient with skin problems 26 4.2 Examining the skin 27 5. Using key skin signs to make the diagnosis 29 5.1 Lumps in t"
+        },
+        {
+          "score": 0.8336,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 169.0,
+          "text": "is often that it is very itchy. In other cases, the itching is confined to a specific lesion such as a patch or a lump. Patients who itch usually scratch the affected area and leave visible scratch marks where the broken"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Benign Keratosis-like Lesion skin lesion",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8517,
+      "passages": [
+        {
+          "score": 0.8517,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 157.0,
+          "text": "not provide the best environment to see the changes. ■ Obeserve the general condition of the patient. Is the patient comfortable or appear weak, in pain, or having difficulty breathing or walking? ■ Look at as much of th"
+        },
+        {
+          "score": 0.8502,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 169.0,
+          "text": "is often that it is very itchy. In other cases, the itching is confined to a specific lesion such as a patch or a lump. Patients who itch usually scratch the affected area and leave visible scratch marks where the broken"
+        },
+        {
+          "score": 0.8478,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 163.0,
+          "text": "■ ■ ■ ■ ■ ■ 33 ■ ■ ■ ■ ■ ■ A TRAINING GUIDE FOR FRONT-LINE HEALTH WORKERS Patches on the skin Patches Non-itchy Scaly dry surface, reduced sensation, reduced pigmentation Leprosy − refer Raised, scaly, increased pigmenta"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Dermatofibroma skin lesion",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8508,
+      "passages": [
+        {
+          "score": 0.8508,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 157.0,
+          "text": "not provide the best environment to see the changes. ■ Obeserve the general condition of the patient. Is the patient comfortable or appear weak, in pain, or having difficulty breathing or walking? ■ Look at as much of th"
+        },
+        {
+          "score": 0.8433,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 169.0,
+          "text": "is often that it is very itchy. In other cases, the itching is confined to a specific lesion such as a patch or a lump. Patients who itch usually scratch the affected area and leave visible scratch marks where the broken"
+        },
+        {
+          "score": 0.8418,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 134.0,
+          "text": "■ ■ ■ ■ ■ 4 ■ ■ ■ ■ ■ ■ ■ RECOGNIZING NEGLECTED TROPICAL DISEASES THROUGH CHANGES ON THE SKIN 2.3 Post kala-azar dermal leishmaniasis Post kala-azar dermal leishmaniasis is a complication of systemic or visceral infectio"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Melanocytic Nevus skin lesion",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.848,
+      "passages": [
+        {
+          "score": 0.848,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 157.0,
+          "text": "not provide the best environment to see the changes. ■ Obeserve the general condition of the patient. Is the patient comfortable or appear weak, in pain, or having difficulty breathing or walking? ■ Look at as much of th"
+        },
+        {
+          "score": 0.8397,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 140.0,
+          "text": "However, yaws is not sexually transmitted. The disease is often first recognized in children but may affect all ages; it is spread by direct contact between individuals. Yaws presents with one or multiple skin lesions, w"
+        },
+        {
+          "score": 0.8387,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 163.0,
+          "text": "Front of shins or legs, speckled appearance with loss of pigment Onchocerciasis − refer Anywhere, with paler pigmentation but no loss of sensation; lumps or ulcers may be present Yaws − treat Itchy Raised, dark and scaly"
+        }
+      ]
+    },
+    {
+      "modality": "skin",
+      "query": "Vascular Lesion skin lesion",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8583,
+      "passages": [
+        {
+          "score": 0.8583,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 134.0,
+          "text": "visceral leishmaniasis develop skin lesions as a late complication of the internal infection. Although it is not completely clear whether these skin lesions are caused by the presence of viable organisms, they do contain"
+        },
+        {
+          "score": 0.858,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 169.0,
+          "text": "is often that it is very itchy. In other cases, the itching is confined to a specific lesion such as a patch or a lump. Patients who itch usually scratch the affected area and leave visible scratch marks where the broken"
+        },
+        {
+          "score": 0.857,
+          "relevant": false,
+          "document": "WHO Recognizing Skin NTDs Guide",
+          "page": 129.0,
+          "text": "4. History-taking: asking patients about their condition and examiing their skin 26 4.1 Talking to a patient with skin problems 26 4.2 Examining the skin 27 5. Using key skin signs to make the diagnosis 29 5.1 Lumps in t"
+        }
+      ]
+    },
+    {
+      "modality": "ecg",
+      "query": "Myocardial Infarction Conduction Disturbance Ventricular Hypertrophy ECG diagnosis",
+      "precision_at_k": 0.3333333333333333,
+      "top1_relevant": true,
+      "top1_score": 0.8509,
+      "passages": [
+        {
+          "score": 0.8509,
+          "relevant": true,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 113.0,
+          "text": "• Detection of a rise and/or fall of cardiac biomarker values and with at least one of the following: i) symptoms of ischaemia, ii) new or presumed new ST- segment-T wave changes or new left bundle branch block, iii) dev"
+        },
+        {
+          "score": 0.8372,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 114.0,
+          "text": "• Calibration – is there good agreement between predicted and observed incidence (absolute risk)? • Has the model been checked for overfitting (relevant for smaller sample sizes and can be checked by cross- validation)? "
+        },
+        {
+          "score": 0.837,
+          "relevant": false,
+          "document": "WHO HEARTS CVD Management Package",
+          "page": 93.0,
+          "text": "22233 34557 22222 44455 120-139 11122 23345 11111 33344 <120 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 <20 20-24 25-29 30-35 ≥ 35 Men Women Body mass index (kg/m^2) Non-smoker Smoke"
+        }
+      ]
+    },
+    {
+      "modality": "xray",
+      "query": "Cardiomegaly Pulmonary Edema Pleural Effusion chest X-ray",
+      "precision_at_k": 0.0,
+      "top1_relevant": false,
+      "top1_score": 0.8427,
+      "passages": [
+        {
+          "score": 0.8427,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 32.0,
+          "text": "• International Commission on Radiology Education (42) • W orld Federation of Pediatric Imaging: TB resources (48) • Radiographic manifestations of tuberculosis: a primer for clinicians (9) • Screening chest X -ray inter"
+        },
+        {
+          "score": 0.8422,
+          "relevant": false,
+          "document": "WHO Consolidated TB Screening Guidelines",
+          "page": 225.0,
+          "text": "WHO consolidated guidelines on tuberculosis: systematic screening for tuberculosis disease viii Abbreviations and acronyms ART antiretroviral treatment CAD computer-aided detection of TB-related abnormalities on chest ra"
+        },
+        {
+          "score": 0.8406,
+          "relevant": false,
+          "document": "WHO Chest Radiography in TB Detection",
+          "page": 41.0,
+          "text": "www.who.int/medical_devices/management_use/mde_tech_ spec/en/, accessed 22 September 2016). 40. P ande T , Cohen C, Pai M, Ahmad Khan F . Computer- aided detection of pulmonary tuberculosis on digital chest radiographs: "
+        }
+      ]
+    }
+  ]
+}
