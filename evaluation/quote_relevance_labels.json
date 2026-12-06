@@ -1,0 +1,766 @@
+{
+ "description": "Hand-labelled guideline quote / claim pairs from saved Evidence-Checker turns, used to set the relevance thresholds in multi_agent/verification.py. Labelled by the project team with Claude (not by a clinician).",
+ "definitions": {
+  "direct": "the quote bears on what the claim asserts (supports or contradicts it). For a claim that only states a model result ('the ECG shows X'), a quote saying the method detects X, or giving the ECG/X-ray signs that define X, is direct; a general description of X is related unless the claim asserts that property (e.g. 'malignant').",
+  "related": "same condition or topic, but the quote does not address the claim's assertion (e.g. claim: needs biopsy; quote: dermatoscopy should be used). Content-free fragments from the right passage count here.",
+  "irrelevant": "a different condition or topic, or no guideline content."
+ },
+ "pairs": [
+  {
+   "id": 1,
+   "claim": "ECG indicates Ventricular Hypertrophy (LVH) - probability 92.8 %",
+   "quote": "ECG is the least expensive and most readily available test for diagnosing LVH",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 2,
+   "claim": "ECG indicates Ventricular Hypertrophy (LVH) - probability 92.8 %",
+   "quote": "Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 3,
+   "claim": "ECG indicates Ventricular Hypertrophy (LVH) - probability 92.8 %",
+   "quote": "the low sensitivity of ECG somewhat limits its clinical utility, but its specificity is relatively high. QRS changes",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 4,
+   "claim": "ECG indicates Ventricular Hypertrophy (LVH) - probability 92.8 %",
+   "quote": "include high amplitudes of R waves in leads I, aVL, V5, and V6",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 5,
+   "claim": "ECG indicates Ventricular Hypertrophy (LVH) - probability 92.8 %",
+   "quote": "and deep S waves in V1 and V2.",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": false
+  },
+  {
+   "id": 6,
+   "claim": "ECG indicates Myocardial Infarction - probability 87.1 %",
+   "quote": "integral part of the diagnostic work-up of patients with suspected MI",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 7,
+   "claim": "ECG indicates Myocardial Infarction - probability 87.1 %",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 8,
+   "claim": "ECG indicates Myocardial Infarction - probability 87.1 %",
+   "quote": "Acute myocardial ischemia is often associated with dynamic changes in ECG waveform and serial ECG acquisition can prov",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 9,
+   "claim": "Chest X-ray shows Cardiomegaly - probability 72.3 %",
+   "quote": "Differentials for cardiomegaly include disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (posteroanterior) chest x-ray",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 10,
+   "claim": "The ECG-predicted Myocardial Infarction (97.8 %) indicates a high likelihood of true ischemic injury and requires urgent cardiac biomarker testing and repeat ECG.",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI",
+   "label": "related",
+   "note": "quote is about the ECG in MI work-up; the claim asserts biomarker testing and repeat ECG",
+   "source": "debate_v2_tests.json#1",
+   "verified_in_context": true
+  },
+  {
+   "id": 11,
+   "claim": "The ECG-predicted Myocardial Infarction (97.8 %) indicates a high likelihood of true ischemic injury and requires urgent cardiac biomarker testing and repeat ECG.",
+   "quote": "Pre-hospital ECGs reduce the time to diagnosis and treatment.",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#1",
+   "verified_in_context": true
+  },
+  {
+   "id": 12,
+   "claim": "The ECG shows left-ventricular hypertrophy (LVH).",
+   "quote": "Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#3",
+   "verified_in_context": true
+  },
+  {
+   "id": 13,
+   "claim": "The ECG shows left-ventricular hypertrophy (LVH).",
+   "quote": "QRS changes on the ECG include high amplitudes of R waves in leads I, aVL, V5, and V6",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#3",
+   "verified_in_context": true
+  },
+  {
+   "id": 14,
+   "claim": "The ECG shows ST- and T-wave abnormalities that are secondary to the hypertrophy (rather than primary ischemia).",
+   "quote": "ST- and T-wave changes associated with hypertrophy",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#3",
+   "verified_in_context": true
+  },
+  {
+   "id": 15,
+   "claim": "The ECG shows ST- and T-wave abnormalities that are secondary to the hypertrophy (rather than primary ischemia).",
+   "quote": "can be attributed to one of these factors.",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#3",
+   "verified_in_context": true
+  },
+  {
+   "id": 16,
+   "claim": "Pulmonary infiltration (ill-defined opacities on CXR)",
+   "quote": "usually identifies an infiltrate or effusion, increasing diagnostic accuracy",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#4",
+   "verified_in_context": true
+  },
+  {
+   "id": 17,
+   "claim": "Pulmonary infiltration (ill-defined opacities on CXR)",
+   "quote": "Chest radiography usually identifies an infiltrate or effusion, increasing diagnostic accuracy",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#4",
+   "verified_in_context": true
+  },
+  {
+   "id": 18,
+   "claim": "Pulmonary edema (bilateral perihilar haziness, Kerley B lines) on CXR",
+   "quote": "the evaluation of pulmonary edema and that",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#4",
+   "verified_in_context": false
+  },
+  {
+   "id": 19,
+   "claim": "Basal cell carcinoma (dermoscopic diagnosis, high malignancy score)",
+   "quote": "the most common malignant neoplasm in humans",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#4",
+   "verified_in_context": true
+  },
+  {
+   "id": 20,
+   "claim": "Basal cell carcinoma (dermoscopic diagnosis, high malignancy score)",
+   "quote": "Basal cell carcinoma (BCC) is a slowly growing, malignant skin cancer",
+   "label": "direct",
+   "note": "claim states a high malignancy score; quote says BCC is malignant",
+   "source": "debate_v2_tests.json#4",
+   "verified_in_context": false
+  },
+  {
+   "id": 21,
+   "claim": "The ECG shows a myocardial infarction (96.7 % probability) and therefore requires **urgent** Tier-1 action.",
+   "quote": "the ECG is an integral part of the diagnostic work-up of patients with suspected MI",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#5",
+   "verified_in_context": true
+  },
+  {
+   "id": 22,
+   "claim": "The ECG shows a myocardial infarction (96.7 % probability) and therefore requires **urgent** Tier-1 action.",
+   "quote": "pre-hospital ECGs reduce the time to diagnosis and treatment",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#5",
+   "verified_in_context": true
+  },
+  {
+   "id": 23,
+   "claim": "The dermoscopic lesion (benign-keratosis-like, 48.6 % probability) warrants dermatology referral because of low confidence and the model's specialist-review flag.",
+   "quote": "however, there should be concern if there is sudden growth or emergence of multiple seborrheic keratoses",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#5",
+   "verified_in_context": true
+  },
+  {
+   "id": 24,
+   "claim": "The ECG-predicted Myocardial Infarction (97.8 % confidence) indicates a high likelihood of true ischemic injury.",
+   "quote": "The ECG is an integral part of the diagnostic work-up of patients with suspected MI",
+   "label": "related",
+   "note": "claim is about the model's reliability; quote only places the ECG in MI work-up",
+   "source": "debate_v2_tests.json#6",
+   "verified_in_context": true
+  },
+  {
+   "id": 25,
+   "claim": "The enlarged cardiac silhouette on chest X-ray (cardiomegaly 72 %) likely reflects acute volume overload secondary to the infarction.",
+   "quote": "Pericardial effusion, anterior mediastinal mass, prominent epicardial fat pad, mediastinal widening, thymus tumor, cardiac neoplasms, myocarditis",
+   "label": "related",
+   "note": "lists other causes of cardiomegaly but does not address volume overload",
+   "source": "debate_v2_tests.json#6",
+   "verified_in_context": false
+  },
+  {
+   "id": 26,
+   "claim": "The ECG shows a myocardial infarction (probability 96.7 %). This is the most urgent finding and suggests an ischemic event.",
+   "quote": "the ECG is an integral part of the diagnostic work-up of patients with suspected MI, and should be acquired and interpreted promptly",
+   "label": "related",
+   "note": "quote is about how fast to record the ECG, not the urgency of the finding",
+   "source": "debate_v2_tests.json#7",
+   "verified_in_context": true
+  },
+  {
+   "id": 27,
+   "claim": "The dermoscopic lesion (benign-keratosis-like probability 48.6 %) carries a referral flag; specialist dermatology review is warranted.",
+   "quote": "there should be concern if there is sudden growth or emergence of multiple seborrheic keratoses",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#7",
+   "verified_in_context": true
+  },
+  {
+   "id": 28,
+   "claim": "C1 - A repeat 12-lead ECG interpreted by a cardiologist (looking for new ST-elevation, new LBBB, or pathologic Q-waves) together with serial cardiac troponin measurements is required to clarify the presence and hierarchy of ischemia versus intrinsic conduction disease.",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#7",
+   "verified_in_context": true
+  },
+  {
+   "id": 29,
+   "claim": "The ECG indicates left ventricular hypertrophy (LVH).",
+   "quote": "QRS changes on the ECG include high amplitudes of R waves in leads I, aVL, V5, and V6",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#8",
+   "verified_in_context": true
+  },
+  {
+   "id": 30,
+   "claim": "The ST- and T-wave abnormalities are secondary to the LVH (not ischemia).",
+   "quote": "ST- and T-wave changes associated with hypertrophy",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#8",
+   "verified_in_context": true
+  },
+  {
+   "id": 31,
+   "claim": "The ST- and T-wave abnormalities are secondary to the LVH (not ischemia).",
+   "quote": "can be attributed to one of these factors,",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#8",
+   "verified_in_context": true
+  },
+  {
+   "id": 32,
+   "claim": "C2** - \"Repolarisation abnormalities can be explained by hypertrophy; the ECG model does not settle eosinophilic myocarditis",
+   "quote": "The changes are often associated with",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#8",
+   "verified_in_context": true
+  },
+  {
+   "id": 33,
+   "claim": "The ECG indicates a Myocardial Infarction (probability 96.7 %).",
+   "quote": "the ECG is an integral part of the diagnostic work-up of patients with suspected MI",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#9",
+   "verified_in_context": true
+  },
+  {
+   "id": 34,
+   "claim": "The ECG indicates a Myocardial Infarction (probability 96.7 %).",
+   "quote": "and should be acquired and interpreted promptly",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#9",
+   "verified_in_context": true
+  },
+  {
+   "id": 35,
+   "claim": "The dermoscopic image is most consistent with a benign keratosis-like lesion (probability 48.6 %; low-urgency).",
+   "quote": "seborrheic keratosis is benign, and its lesions are slow-growing; however, there should be concern if there is sudden growth or emergence of multiple seborrheic keratoses",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#9",
+   "verified_in_context": true
+  },
+  {
+   "id": 36,
+   "claim": "Conduction disturbance on ECG (probability 99.2 %)",
+   "quote": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#10",
+   "verified_in_context": true
+  },
+  {
+   "id": 37,
+   "claim": "Basal cell carcinoma on dermoscopy (probability 93.5 %)",
+   "quote": "Basal cell carcinoma (BCC) is a slowly growing, malignant skin cancer. This is the most common malignant neoplasm in humans",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#10",
+   "verified_in_context": true
+  },
+  {
+   "id": 38,
+   "claim": "Basal cell carcinoma on dermoscopy (probability 93.5 %)",
+   "quote": "BCC is the most commonly observed on the face",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#10",
+   "verified_in_context": true
+  },
+  {
+   "id": 39,
+   "claim": "The ECG pattern indicates a myocardial infarction (MI) and warrants immediate cardiac work-up.",
+   "quote": "an integral part of the diagnostic workup of patients with suspected MI",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#11",
+   "verified_in_context": true
+  },
+  {
+   "id": 40,
+   "claim": "The dermoscopic image is most consistent with a benign keratosis-like lesion; melanoma risk is low.",
+   "quote": "generally, seborrheic keratosis is benign, and its lesions are slow-growing",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#11",
+   "verified_in_context": true
+  },
+  {
+   "id": 41,
+   "claim": "The ECG shows a high-confidence myocardial-infarction pattern; MI is the most compelling primary diagnosis and requires urgent cardiology work-up.",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly (target within 10 min)",
+   "label": "related",
+   "note": "quote is about how fast to record the ECG, not the urgency of cardiology work-up",
+   "source": "debate_v2_tests.json#12",
+   "verified_in_context": true
+  },
+  {
+   "id": 42,
+   "claim": "The ECG shows a high-confidence myocardial-infarction pattern; MI is the most compelling primary diagnosis and requires urgent cardiology work-up.",
+   "quote": "Pre-hospital ECGs reduce the time to diagnosis and treatment.",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#12",
+   "verified_in_context": true
+  },
+  {
+   "id": 43,
+   "claim": "The dermoscopic lesion is most likely a benign keratosis (48.6 %); however, the model's referral flag warrants specialist dermatology review.",
+   "quote": "there should be concern if there is sudden growth or emergence of multiple seborrheic keratoses.",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#12",
+   "verified_in_context": true
+  },
+  {
+   "id": 44,
+   "claim": "The ECG shows a myocardial infarction (MI) - probability 96.7 % (primary diagnosis, tier 1).",
+   "quote": "The ECG is an integral part of the diagnostic work-up of patients with suspected MI",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#13",
+   "verified_in_context": true
+  },
+  {
+   "id": 45,
+   "claim": "The dermoscopic image is most consistent with a benign keratosis-like lesion (48.6 % probability); melanoma and nevus are less likely.",
+   "quote": "Generally, seborrheic keratosis is benign, and its lesions are slow-growing",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_tests.json#13",
+   "verified_in_context": true
+  },
+  {
+   "id": 46,
+   "claim": "Ventricular hypertrophy can be diagnosed on the ECG** (probability 99.5 %).",
+   "quote": "least expensive and most readily available test for diagnosing LVH",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#14",
+   "verified_in_context": true
+  },
+  {
+   "id": 47,
+   "claim": "Ventricular hypertrophy can be diagnosed on the ECG** (probability 99.5 %).",
+   "quote": "Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#14",
+   "verified_in_context": true
+  },
+  {
+   "id": 48,
+   "claim": "Ventricular hypertrophy can be diagnosed on the ECG** (probability 99.5 %).",
+   "quote": "the low sensitivity of ECG somewhat limits its clinical utility, but its specificity is relatively high.",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#14",
+   "verified_in_context": true
+  },
+  {
+   "id": 49,
+   "claim": "ST- and T-wave abnormalities on the ECG are often secondary to hypertrophy** (probability 97.5 %).",
+   "quote": "ST- and T-wave changes associated with hypertrophy, hypokalemia, and drugs can be attributed to one of these factors.",
+   "label": "direct",
+   "note": "",
+   "source": "debate_v2_tests.json#14",
+   "verified_in_context": true
+  },
+  {
+   "id": 50,
+   "claim": "The ECG shows a **conduction disturbance** that is the primary urgent finding (Tier 1).",
+   "quote": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_random_case.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 51,
+   "claim": "The dermoscopic image is **melanoma** (73.2 % probability, Tier 2) and warrants excisional/punch biopsy.",
+   "quote": "Dermatoscopy should always be used in the clinical assessment of skin tumors",
+   "label": "related",
+   "note": "claim asserts biopsy; quote is about using dermatoscopy (the example in PENDING.md)",
+   "source": "debate_v2_random_case.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 52,
+   "claim": "The **myocardial infarction watch-list (39.7 %)** should be prioritized for immediate cardiac enzyme testing and repeat ECG.",
+   "quote": "integral part of the diagnostic workup of patients with suspected MI",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_random_case.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 53,
+   "claim": "The **myocardial infarction watch-list (39.7 %)** should be prioritized for immediate cardiac enzyme testing and repeat ECG.",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly",
+   "label": "related",
+   "note": "",
+   "source": "debate_v2_random_case.json#0",
+   "verified_in_context": true
+  },
+  {
+   "id": 54,
+   "claim": "Electrocardiography can be used to diagnose left ventricular hypertrophy (LVH).",
+   "quote": "least expensive and most readily available test for diagnosing LVH",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#0",
+   "verified_in_context": null
+  },
+  {
+   "id": 55,
+   "claim": "Electrocardiography can be used to diagnose left ventricular hypertrophy (LVH).",
+   "quote": "Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#0",
+   "verified_in_context": null
+  },
+  {
+   "id": 56,
+   "claim": "Electrocardiography can be used to diagnose left ventricular hypertrophy (LVH).",
+   "quote": "the low sensitivity of ECG somewhat limits its clinical utility, but its specificity is relatively high.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#0",
+   "verified_in_context": null
+  },
+  {
+   "id": 57,
+   "claim": "ST- and T-wave abnormalities seen on the ECG may be secondary to ventricular hypertrophy and should be interpreted in that context.",
+   "quote": "ST- and T-wave changes associated with hypertrophy",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#0",
+   "verified_in_context": null
+  },
+  {
+   "id": 58,
+   "claim": "ST- and T-wave abnormalities seen on the ECG may be secondary to ventricular hypertrophy and should be interpreted in that context.",
+   "quote": "can be attributed to one of these factors",
+   "label": "related",
+   "note": "",
+   "source": "web_images_debates.json#0",
+   "verified_in_context": null
+  },
+  {
+   "id": 59,
+   "claim": "Actinic keratoses are premalignant lesions with low individual risk of invasive cancer and may regress spontaneously.",
+   "quote": "generally considered to be premalignant lesions with low individual potential for invasive malignancy and potential for spontaneous regression.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#2",
+   "verified_in_context": null
+  },
+  {
+   "id": 60,
+   "claim": "Left ventricular hypertrophy (LVH) identified on ECG (probability 92.8 %)",
+   "quote": "high amplitudes of R waves in leads I, aVL, V5, and V6",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#3",
+   "verified_in_context": null
+  },
+  {
+   "id": 61,
+   "claim": "Left ventricular hypertrophy (LVH) identified on ECG (probability 92.8 %)",
+   "quote": "deep S waves in V1 and V2",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#3",
+   "verified_in_context": null
+  },
+  {
+   "id": 62,
+   "claim": "Myocardial infarction (MI) identified on ECG (probability 87.1 %)",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#3",
+   "verified_in_context": null
+  },
+  {
+   "id": 63,
+   "claim": "Myocardial infarction (MI) identified on ECG (probability 87.1 %)",
+   "quote": "Acute myocardial ischemia is often associated with dynamic changes in ECG waveform",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates.json#3",
+   "verified_in_context": null
+  },
+  {
+   "id": 64,
+   "claim": "Myocardial infarction can be diagnosed on the basis of the ECG alone (pathological Q-waves) when cardiac biomarker data are unavailable or incomplete.",
+   "quote": "can be confirmed by the development of pathological Q waves",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#0",
+   "verified_in_context": null
+  },
+  {
+   "id": 65,
+   "claim": "Cardiac biomarkers (troponin, CK-MB) should be obtained to assess timing and extent of myocardial injury.",
+   "quote": "requires the integration of clinical findings, patterns on the ECG, laboratory data, observations from imaging procedures",
+   "label": "related",
+   "note": "",
+   "source": "web_images_debates_round2.json#0",
+   "verified_in_context": null
+  },
+  {
+   "id": 66,
+   "claim": "When only the clinical history and ECG are available, the diagnosis of MI can be confirmed by the development of pathological Q-waves.",
+   "quote": "Thus, when the only information available is the clinical history and ECG, and when data on cardiac biomarkers are not available or incomplete, the diagnosis of MI can be confirmed by the development of pathological Q waves.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#1",
+   "verified_in_context": null
+  },
+  {
+   "id": 67,
+   "claim": "The ECG should be acquired and interpreted promptly (target ≤10 min) after first medical contact for suspected MI.",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly (ie, target within 10 minutes) after first medical contact.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#1",
+   "verified_in_context": null
+  },
+  {
+   "id": 68,
+   "claim": "Serial ECG acquisition provides critical information, especially if the initial ECG is nondiagnostic; therefore a repeat high-quality ECG is warranted before committing to an MI work-up.",
+   "quote": "Acute myocardial ischemia is often associated with dynamic changes in ECG waveform and serial ECG acquisition can provide critical information, particularly if the ECG at initial presentation is nondiagnostic.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#1",
+   "verified_in_context": null
+  },
+  {
+   "id": 69,
+   "claim": "Blunting of the costophrenic angle on an upright PA chest X-ray indicates a pleural effusion that typically exceeds 200 mL.",
+   "quote": "significant amount of pleural fluid, typically exceeding 200 mL.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#2",
+   "verified_in_context": null
+  },
+  {
+   "id": 70,
+   "claim": "Blunting of the costophrenic angle on an upright PA chest X-ray indicates a pleural effusion that typically exceeds 200 mL.",
+   "quote": "In an upright posteroanterior view, the meniscus sign indicates the presence of a significant amount of pleural fluid, typically exceeding 200 mL and blunting the costophrenic angle.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#2",
+   "verified_in_context": null
+  },
+  {
+   "id": 71,
+   "claim": "A lateral decubitus chest X-ray can detect as little as 50 mL of pleural fluid.",
+   "quote": "However, a lateral decubitus view can detect as little as 50 mL of fluid in the pleural space.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#2",
+   "verified_in_context": null
+  },
+  {
+   "id": 72,
+   "claim": "Ultrasound is more sensitive than plain radiography for diagnosing pleural effusion and is recommended to confirm the effusion and guide thoracentesis.",
+   "quote": "Ultrasound is more sensitive and is readily available for diagnosing and confirming an effusion and planning a thoracentesis.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#2",
+   "verified_in_context": null
+  },
+  {
+   "id": 73,
+   "claim": "Melanocytic nevi tend to manifest symmetric patterns on dermoscopy, whereas melanoma shows at least one of the 10 melanoma-specific structures.",
+   "quote": "Melanocytic nevi tend to manifest one of the symmetric patterns",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#3",
+   "verified_in_context": null
+  },
+  {
+   "id": 74,
+   "claim": "Melanocytic nevi tend to manifest symmetric patterns on dermoscopy, whereas melanoma shows at least one of the 10 melanoma-specific structures.",
+   "quote": "and melanomas reveal at least one of the 10 melanoma-specific structures",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#3",
+   "verified_in_context": null
+  },
+  {
+   "id": 75,
+   "claim": "Even if the two-step algorithm misclassifies a lesion, the concern for a cutaneous malignancy remains high and the management decision to perform a biopsy will not be altered.",
+   "quote": "Despite this potential error, the concern for a cutaneous malignancy will remain high, and the management decision to perform a biopsy will not be altered.",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#3",
+   "verified_in_context": null
+  },
+  {
+   "id": 76,
+   "claim": "If any atypical features (asymmetry, irregular borders, color variation, diameter > 6 mm, evolving change) are identified, a punch or excisional biopsy should be performed.",
+   "quote": "warning signs referenced in the text. |",
+   "label": "irrelevant",
+   "note": "malformed quote with no guideline content",
+   "source": "web_images_debates_round2.json#3",
+   "verified_in_context": null
+  },
+  {
+   "id": 77,
+   "claim": "Pulmonary infiltrate on chest X-ray (56.7 % probability)",
+   "quote": "Chest radiography usually identifies an infiltrate or effusion, increasing diagnostic accuracy",
+   "label": "direct",
+   "note": "",
+   "source": "web_images_debates_round2.json#4",
+   "verified_in_context": null
+  },
+  {
+   "id": 78,
+   "claim": "Pulmonary edema on chest X-ray (23.8 % probability)",
+   "quote": "Modest elevations are common in decompensated heart failure",
+   "label": "irrelevant",
+   "note": "about blood-test elevations in heart failure, not the X-ray finding",
+   "source": "web_images_debates_round2.json#4",
+   "verified_in_context": null
+  },
+  {
+   "id": 79,
+   "claim": "Basal cell carcinoma (93.5 % probability)",
+   "quote": "the most common malignant neoplasm in humans,",
+   "label": "related",
+   "note": "",
+   "source": "web_images_debates_round2.json#4",
+   "verified_in_context": null
+  },
+  {
+   "id": 80,
+   "claim": "Basal cell carcinoma (93.5 % probability)",
+   "quote": "on the face above the lines connecting the angles of the lips with the earlobes (80 % of cases), especially on the nose.",
+   "label": "related",
+   "note": "",
+   "source": "web_images_debates_round2.json#4",
+   "verified_in_context": null
+  },
+  {
+   "id": 81,
+   "claim": "Basal cell carcinoma (93.5 % probability)",
+   "quote": "Basal cell carcinoma (BCC) is a slowly growing, malignant skin cancer",
+   "label": "related",
+   "note": "",
+   "source": "web_images_debates_round2.json#4",
+   "verified_in_context": null
+  },
+  {
+   "id": 82,
+   "claim": "Basal cell carcinoma (93.5 % probability)",
+   "quote": "The most commonly observed on the face",
+   "label": "related",
+   "note": "",
+   "source": "web_images_debates_round2.json#4",
+   "verified_in_context": null
+  },
+  {
+   "id": 83,
+   "claim": "The ECG indicates a myocardial infarction (MI) with 97.8 % probability",
+   "quote": "the ECG is an integral part of the diagnostic work-up of patients with suspected MI",
+   "label": "direct",
+   "note": "",
+   "source": "e2e",
+   "verified_in_context": true
+  },
+  {
+   "id": 84,
+   "claim": "The ECG indicates a myocardial infarction (MI) with 97.8 % probability",
+   "quote": "and should be acquired and interpreted promptly",
+   "label": "related",
+   "note": "",
+   "source": "e2e",
+   "verified_in_context": true
+  }
+ ]
+}

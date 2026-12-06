@@ -29,6 +29,8 @@ def advocate_node(state: DiagnosticState):
             "5. Use one bullet per finding, with that finding's own probability and tier. For labs, state how many values "
             "are out of range and name them; do not call the panel normal if any value is flagged.\n"
             "6. End with diagnostic next steps only (tests, imaging, specialist review), never treatment.\n"
+            "7. Make the very last line 'Lead diagnosis: <the finding's label exactly as written in the summary>' "
+            "(the system reads it to set up the Skeptic's challenges).\n"
             + GROUNDING_RULE
         )
         human_prompt = f"Patient Clinical Summary:\n{patient_summary}"

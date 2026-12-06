@@ -1,0 +1,206 @@
+{
+ "description": "Fresh test: quote/claim pairs from the 2026-12-06 live runs (evaluation/results/debate_v3_tests.json) that are not in quote_relevance_labels.json. Labelled with the same definitions BEFORE the rule's predictions were looked at; the rule was not changed afterwards.",
+ "all": {
+  "n": 20,
+  "accuracy": 0.95,
+  "direct_vs_not_accuracy": 0.95,
+  "direct_precision": 1.0
+ },
+ "verified_quotes_only": {
+  "n": 17,
+  "accuracy": 0.941,
+  "direct_vs_not_accuracy": 0.941,
+  "direct_precision": 1.0
+ },
+ "confusion (true -> predicted)": {
+  "related": {
+   "related": 10
+  },
+  "direct": {
+   "direct": 9,
+   "related": 1
+  }
+ },
+ "pairs": [
+  {
+   "id": "f1",
+   "case": "Random: ECG 2:1 AV block, X-ray lobar pn",
+   "claim": "The ECG shows a conduction disturbance (92.7 % probability) and this is the primary abnormality that must be addressed first.",
+   "quote": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f2",
+   "case": "Random: ECG 2:1 AV block, X-ray lobar pn",
+   "claim": "The ECG watch-list probability for myocardial infarction (39.7 %) requires cardiac biomarker testing and repeat ECG to exclude an acute or recent MI.",
+   "quote": "integral part of the diagnostic work-up",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f3",
+   "case": "Random: ECG 2:1 AV block, X-ray lobar pn",
+   "claim": "The ECG watch-list probability for myocardial infarction (39.7 %) requires cardiac biomarker testing and repeat ECG to exclude an acute or recent MI.",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f4",
+   "case": "Random: ECG 2:1 AV block, X-ray lobar pn",
+   "claim": "The dermoscopic image suggests melanoma (73.2 % probability) and warrants urgent dermatology referral for excisional biopsy.",
+   "quote": "Dermatoscopy should always be used in the clinical assessment of skin tumors.",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f5",
+   "case": "Skin melanoma in situ (referred) + ECG S",
+   "claim": "The ECG finding of myocardial infarction (96.7 % probability) is the most urgent issue and should drive immediate cardiac work-up.",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f6",
+   "case": "Skin melanoma in situ (referred) + ECG S",
+   "claim": "The dermoscopic image is classified as a benign-keratosis-like lesion (48.6 %) with a referral flag; specialist review (and possible biopsy) is warranted.",
+   "quote": "there should be concern if there is sudden growth or emergence of multiple seborrheic keratoses",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f7",
+   "case": "Skin melanoma in situ (referred) + ECG S",
+   "claim": "The appropriate next step is to obtain objective confirmatory testing - serial 12-lead ECGs (including right-sided leads if a BBB is suspected), cardiac troponin measurements, and bedside echocardiography - to differentiate an isolated MI from an MI obscured by a conduction abnormality or from a pur",
+   "quote": "the ECG is an integral part of the diagnostic workup of patients with suspected MI",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f8",
+   "case": "Skin melanoma in situ (referred) + ECG S",
+   "claim": "The appropriate next step is to obtain objective confirmatory testing - serial 12-lead ECGs (including right-sided leads if a BBB is suspected), cardiac troponin measurements, and bedside echocardiography - to differentiate an isolated MI from an MI obscured by a conduction abnormality or from a pur",
+   "quote": "and that further imaging (e.g., echocardiography) should be interpreted in conjunction with clinical findings.",
+   "verified_in_context": false,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f9",
+   "case": "Sample 1",
+   "claim": "ECG indicates Myocardial Infarction (MI) - probability 97.8 %",
+   "quote": "The ECG is an integral part of the diagnostic work-up of patients with suspected MI",
+   "verified_in_context": true,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f10",
+   "case": "Sample 1",
+   "claim": "ECG indicates Myocardial Infarction (MI) - probability 97.8 %",
+   "quote": "Pre-hospital ECGs reduce the time to diagnosis and treatment",
+   "verified_in_context": true,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f11",
+   "case": "Sample 1",
+   "claim": "ECG shows a Conduction Disturbance (63.7 %) that may mask or mimic MI",
+   "quote": "conduction disturbances can mimic or mask infarction patterns.",
+   "verified_in_context": false,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f12",
+   "case": "Sample 1",
+   "claim": "Chest X-ray shows Cardiomegaly (probability 72 %)",
+   "quote": "disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (postero-anterior) chest x-ray",
+   "verified_in_context": true,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f13",
+   "case": "Sample 1",
+   "claim": "The ECG model outputs a high-probability MI (97.8 %) together with a moderate-probability conduction disturbance (63.7 %). The guideline note that conduction abnormalities can mask or mimic infarction patterns. Because the model cannot differentiate whether the findings coexist or which is dominant,",
+   "quote": "the ECG is an integral part of the diagnostic workup of patients with suspected MI",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f14",
+   "case": "Sample 3",
+   "claim": "The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).",
+   "quote": "high amplitudes of R waves in leads I, aVL, V5, and V6",
+   "verified_in_context": true,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f15",
+   "case": "Sample 3",
+   "claim": "The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).",
+   "quote": "and deep S waves in leads V1 and V2.",
+   "verified_in_context": false,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f16",
+   "case": "Sample 3",
+   "claim": "The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).",
+   "quote": "QRS changes on the ECG include high amplitudes of R waves in leads I, aVL, V5, and V6",
+   "verified_in_context": true,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f17",
+   "case": "Sample 3",
+   "claim": "The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).",
+   "quote": "and deep S waves in the leads",
+   "verified_in_context": true,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f18",
+   "case": "Sample 3",
+   "claim": "The ECG also shows ST- and T-wave abnormalities (97.5%) that may represent secondary repolarisation changes rather than primary ischemia.",
+   "quote": "ST- and T-wave changes associated with hypertrophy",
+   "verified_in_context": true,
+   "label": "direct",
+   "predicted": "direct"
+  },
+  {
+   "id": "f19",
+   "case": "Sample 3",
+   "claim": "The ECG also shows ST- and T-wave abnormalities (97.5%) that may represent secondary repolarisation changes rather than primary ischemia.",
+   "quote": "can be attributed to one of these factors.",
+   "verified_in_context": true,
+   "label": "related",
+   "predicted": "related"
+  },
+  {
+   "id": "f20",
+   "case": "Sample 1",
+   "claim": "An ECG showing Myocardial Infarction (97.8 % probability) is sufficient to label the patient as having an MI and to trigger urgent work-up.",
+   "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly.",
+   "verified_in_context": true,
+   "label": "direct",
+   "predicted": "related"
+  }
+ ]
+}

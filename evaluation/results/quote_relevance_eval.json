@@ -1,0 +1,323 @@
+{
+ "chosen_DIRECT_TERM_OVERLAP": 0.2,
+ "in_verification_py": 0.25,
+ "data": {
+  "real_pairs": 84,
+  "constructed_mismatches": 20,
+  "labels": {
+   "direct": 47,
+   "related": 35,
+   "irrelevant": 22
+  }
+ },
+ "leave_one_out_real_pairs": {
+  "n": 84,
+  "accuracy": 0.881,
+  "direct_vs_not_accuracy": 0.917,
+  "per_label": {
+   "direct": {
+    "precision": 1.0,
+    "recall": 0.851,
+    "n": 47
+   },
+   "related": {
+    "precision": 0.791,
+    "recall": 0.971,
+    "n": 35
+   },
+   "irrelevant": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "n": 2
+   }
+  },
+  "confusion (true -> predicted)": {
+   "direct": {
+    "direct": 40,
+    "related": 7
+   },
+   "related": {
+    "related": 34,
+    "irrelevant": 1
+   },
+   "irrelevant": {
+    "related": 2
+   }
+  }
+ },
+ "leave_one_out_constructed": {
+  "n": 20,
+  "accuracy": 1.0,
+  "direct_vs_not_accuracy": 1.0,
+  "per_label": {
+   "direct": {
+    "precision": null,
+    "recall": null,
+    "n": 0
+   },
+   "related": {
+    "precision": null,
+    "recall": null,
+    "n": 0
+   },
+   "irrelevant": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "n": 20
+   }
+  },
+  "confusion (true -> predicted)": {
+   "direct": {},
+   "related": {},
+   "irrelevant": {
+    "irrelevant": 20
+   }
+  }
+ },
+ "leave_one_out_all": {
+  "n": 104,
+  "accuracy": 0.904,
+  "direct_vs_not_accuracy": 0.933,
+  "per_label": {
+   "direct": {
+    "precision": 1.0,
+    "recall": 0.851,
+    "n": 47
+   },
+   "related": {
+    "precision": 0.791,
+    "recall": 0.971,
+    "n": 35
+   },
+   "irrelevant": {
+    "precision": 0.952,
+    "recall": 0.909,
+    "n": 22
+   }
+  },
+  "confusion (true -> predicted)": {
+   "direct": {
+    "direct": 40,
+    "related": 7
+   },
+   "related": {
+    "related": 34,
+    "irrelevant": 1
+   },
+   "irrelevant": {
+    "related": 2,
+    "irrelevant": 20
+   }
+  }
+ },
+ "rule_as_in_verification_py_all": {
+  "n": 104,
+  "accuracy": 0.904,
+  "direct_vs_not_accuracy": 0.933,
+  "per_label": {
+   "direct": {
+    "precision": 1.0,
+    "recall": 0.851,
+    "n": 47
+   },
+   "related": {
+    "precision": 0.791,
+    "recall": 0.971,
+    "n": 35
+   },
+   "irrelevant": {
+    "precision": 0.952,
+    "recall": 0.909,
+    "n": 22
+   }
+  },
+  "confusion (true -> predicted)": {
+   "direct": {
+    "direct": 40,
+    "related": 7
+   },
+   "related": {
+    "related": 34,
+    "irrelevant": 1
+   },
+   "irrelevant": {
+    "related": 2,
+    "irrelevant": 20
+   }
+  }
+ },
+ "threshold_sensitivity (accuracy, direct precision)": {
+  "0.05": [
+   0.913,
+   1.0
+  ],
+  "0.1": [
+   0.913,
+   1.0
+  ],
+  "0.15": [
+   0.913,
+   1.0
+  ],
+  "0.2": [
+   0.913,
+   1.0
+  ],
+  "0.25": [
+   0.904,
+   1.0
+  ],
+  "0.3": [
+   0.904,
+   1.0
+  ],
+  "0.35": [
+   0.894,
+   1.0
+  ],
+  "0.4": [
+   0.894,
+   1.0
+  ],
+  "0.5": [
+   0.875,
+   1.0
+  ],
+  "0.6": [
+   0.865,
+   1.0
+  ]
+ },
+ "e5_similarity_only_baseline": {
+  "auroc_direct_vs_not": 0.775,
+  "leave_one_out_direct_vs_not_accuracy": 0.721,
+  "majority_class_accuracy": 0.548,
+  "similarity_by_label": {
+   "direct": {
+    "min": 0.778,
+    "median": 0.842,
+    "max": 0.944
+   },
+   "related": {
+    "min": 0.741,
+    "median": 0.827,
+    "max": 0.881
+   },
+   "irrelevant": {
+    "min": 0.747,
+    "median": 0.791,
+    "max": 0.816
+   }
+  }
+ },
+ "errors_leave_one_out": [
+  {
+   "id": 6,
+   "label": "direct",
+   "predicted": "related",
+   "claim_kind": "model result",
+   "shared_conditions": [
+    "myocardial infarction"
+   ],
+   "term_overlap": 0.0,
+   "claim": "ECG indicates Myocardial Infarction - probability 87.1 %",
+   "quote": "integral part of the diagnostic work-up of patients with suspected MI"
+  },
+  {
+   "id": 16,
+   "label": "direct",
+   "predicted": "related",
+   "claim_kind": "model result",
+   "shared_conditions": [
+    "pneumonia"
+   ],
+   "term_overlap": 0.0,
+   "claim": "Pulmonary infiltration (ill-defined opacities on CXR)",
+   "quote": "usually identifies an infiltrate or effusion, increasing diagnostic accuracy"
+  },
+  {
+   "id": 25,
+   "label": "related",
+   "predicted": "irrelevant",
+   "claim_kind": "assertion",
+   "shared_conditions": [],
+   "term_overlap": 0.0,
+   "claim": "The enlarged cardiac silhouette on chest X-ray (cardiomegaly 72 %) likely reflects acute volume overload secondary to th",
+   "quote": "Pericardial effusion, anterior mediastinal mass, prominent epicardial fat pad, mediastinal widening, thymus tumor, cardi"
+  },
+  {
+   "id": 35,
+   "label": "direct",
+   "predicted": "related",
+   "claim_kind": "assertion",
+   "shared_conditions": [
+    "keratosis"
+   ],
+   "term_overlap": 0.0,
+   "claim": "The dermoscopic image is most consistent with a benign keratosis-like lesion (probability 48.6 %; low-urgency).",
+   "quote": "seborrheic keratosis is benign, and its lesions are slow-growing; however, there should be concern if there is sudden gr"
+  },
+  {
+   "id": 40,
+   "label": "direct",
+   "predicted": "related",
+   "claim_kind": "assertion",
+   "shared_conditions": [
+    "keratosis"
+   ],
+   "term_overlap": 0.0,
+   "claim": "The dermoscopic image is most consistent with a benign keratosis-like lesion; melanoma risk is low.",
+   "quote": "generally, seborrheic keratosis is benign, and its lesions are slow-growing"
+  },
+  {
+   "id": 48,
+   "label": "direct",
+   "predicted": "related",
+   "claim_kind": "assertion",
+   "shared_conditions": [],
+   "term_overlap": 0.0,
+   "claim": "Ventricular hypertrophy can be diagnosed on the ECG** (probability 99.5 %).",
+   "quote": "the low sensitivity of ECG somewhat limits its clinical utility, but its specificity is relatively high."
+  },
+  {
+   "id": 56,
+   "label": "direct",
+   "predicted": "related",
+   "claim_kind": "assertion",
+   "shared_conditions": [],
+   "term_overlap": 0.0,
+   "claim": "Electrocardiography can be used to diagnose left ventricular hypertrophy (LVH).",
+   "quote": "the low sensitivity of ECG somewhat limits its clinical utility, but its specificity is relatively high."
+  },
+  {
+   "id": 64,
+   "label": "direct",
+   "predicted": "related",
+   "claim_kind": "assertion",
+   "shared_conditions": [],
+   "term_overlap": 0.222,
+   "claim": "Myocardial infarction can be diagnosed on the basis of the ECG alone (pathological Q-waves) when cardiac biomarker data ",
+   "quote": "can be confirmed by the development of pathological Q waves"
+  },
+  {
+   "id": 76,
+   "label": "irrelevant",
+   "predicted": "related",
+   "claim_kind": "assertion",
+   "shared_conditions": [],
+   "term_overlap": 0.0,
+   "claim": "If any atypical features (asymmetry, irregular borders, color variation, diameter > 6 mm, evolving change) are identifie",
+   "quote": "warning signs referenced in the text. |"
+  },
+  {
+   "id": 78,
+   "label": "irrelevant",
+   "predicted": "related",
+   "claim_kind": "model result",
+   "shared_conditions": [],
+   "term_overlap": 0.0,
+   "claim": "Pulmonary edema on chest X-ray (23.8 % probability)",
+   "quote": "Modest elevations are common in decompensated heart failure"
+  }
+ ]
+}

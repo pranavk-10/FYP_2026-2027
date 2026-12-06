@@ -1,0 +1,1065 @@
+[
+ {
+  "case": "Random: ECG 2:1 AV block, X-ray lobar pneumonia, skin melanoma, CBC iron deficiency",
+  "http": 200,
+  "seconds": 58,
+  "cnn": {
+   "ecg": [
+    [
+     "Conduction Disturbance",
+     0.927,
+     "detected"
+    ],
+    [
+     "Myocardial Infarction",
+     0.397,
+     "watchlist"
+    ],
+    [
+     "Ventricular Hypertrophy",
+     0.178,
+     "watchlist"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ],
+   "xray": [
+    [
+     "Pulmonary Infiltration",
+     0.086,
+     "unlikely"
+    ],
+    [
+     "Atelectasis (Lung Collapse)",
+     0.036,
+     "unlikely"
+    ],
+    [
+     "Pneumothorax (Collapsed Lung)",
+     0.02,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     null
+    ]
+   ],
+   "dermoscopy": [
+    [
+     "Melanoma",
+     0.732,
+     "detected"
+    ],
+    [
+     "Melanocytic Nevus",
+     0.11,
+     "unlikely"
+    ],
+    [
+     "Benign Keratosis-like Lesion",
+     0.089,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ]
+  },
+  "verdict": "Conduction Disturbance",
+  "confidence": 0.92,
+  "open_questions": [],
+  "secondary": [
+   "ECG: Myocardial Infarction (39.7%) - order troponin, CK‑MB and repeat 12‑lead ECG",
+   "ECG: Ventricular Hypertrophy (17.8%) - perform transthoracic echocardiography",
+   "DERMOSCOPY: Melanoma (73.2%) - refer to dermatology for excisional biopsy",
+   "LABS: Iron‑deficiency anemia (low Hb, low MCV) - obtain iron studies and consider GI evaluation"
+  ],
+  "metrics": {
+   "rounds_used": 1,
+   "max_rounds": 2,
+   "challenges_raised": 3,
+   "challenges_from_system": 3,
+   "challenges_from_skeptic": 0,
+   "challenge_types": {
+    "ranking": 1,
+    "watch-list": 2
+   },
+   "accepted": 2,
+   "rejected": 1,
+   "rejected_by_system_rule": 0,
+   "passed_to_clinician": 0,
+   "reopened_by_system_rule": 0,
+   "not_ruled": 0,
+   "carried_to_next_round": 0,
+   "resolved_in_later_rounds": 0,
+   "unresolved_at_end": 0,
+   "new_challenges_ignored": 0,
+   "verdict_after_round1": "Conduction Disturbance",
+   "verdict_changed_after_round1": false,
+   "quotes_checked": 5,
+   "quotes_verified": 5,
+   "quotes_paraphrased": 0,
+   "quotes_not_found": 0,
+   "quotes_direct": 0,
+   "quotes_related_only": 4,
+   "quotes_irrelevant": 0,
+   "citations_checked": 4,
+   "citations_matched": 4,
+   "llm_calls": 4,
+   "backup_model_calls": 0,
+   "tokens_used": 12641
+  },
+  "challenge_log": [
+   {
+    "id": "C1",
+    "challenge": "Skin Melanoma (73.2%) is a strong finding in a different organ system: should it lead instead of Conduction Disturbance (92.7%), or be reported beside it as equally urgent?",
+    "based_on": "Skin: Melanoma 73.2%",
+    "about_lead": true,
+    "ruling": "rejected",
+    "reason": "Melanoma probability lower than cardiac lead and different organ system; guidelines do not rank urgency across systems.",
+    "backed": true,
+    "finding_probability": 0.732,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "ranking",
+    "likelihood": "Lower (73.2% vs lead 92.7%); different models",
+    "source": "system"
+   },
+   {
+    "id": "C2",
+    "challenge": "ECG Myocardial Infarction (39.7%) is on the watch-list (the model cannot rule it out): does it need its own diagnostic follow-up?",
+    "based_on": "ECG: Myocardial Infarction 39.7%",
+    "about_lead": false,
+    "ruling": "accepted",
+    "reason": "Guideline supports biomarkers and repeat ECG for possible MI; accepted as secondary follow‑up.",
+    "backed": true,
+    "finding_probability": 0.397,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "watch-list",
+    "likelihood": "Lower (39.7% vs lead 92.7%)",
+    "source": "system"
+   },
+   {
+    "id": "C3",
+    "challenge": "ECG Ventricular Hypertrophy (17.8%) is on the watch-list (the model cannot rule it out): does it need its own diagnostic follow-up?",
+    "based_on": "ECG: Ventricular Hypertrophy 17.8%",
+    "about_lead": false,
+    "ruling": "accepted",
+    "reason": "Guideline‑based echo recommended to assess hypertrophy; accepted as secondary follow‑up.",
+    "backed": true,
+    "finding_probability": 0.1778,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "watch-list",
+    "likelihood": "Lower (17.8% vs lead 92.7%)",
+    "source": "system"
+   }
+  ],
+  "quote_checks": [
+   {
+    "round": 1,
+    "quote": "AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances",
+    "claim": "The ECG shows a conduction disturbance (92.7 % probability) and this is the primary abnormality that must be addressed first.",
+    "label": "related"
+   },
+   {
+    "round": 1,
+    "quote": "integral part of the diagnostic work-up",
+    "claim": "The ECG watch-list probability for myocardial infarction (39.7 %) requires cardiac biomarker testing and repeat ECG to exclude an acute or recent MI.",
+    "label": "related"
+   },
+   {
+    "round": 1,
+    "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI",
+    "claim": "The ECG watch-list probability for myocardial infarction (39.7 %) requires cardiac biomarker testing and repeat ECG to exclude an acute or recent MI.",
+    "label": "related"
+   },
+   {
+    "round": 1,
+    "quote": "Dermatoscopy should always be used in the clinical assessment of skin tumors.",
+    "claim": "The dermoscopic image suggests melanoma (73.2 % probability) and warrants urgent dermatology referral for excisional biopsy.",
+    "label": "related"
+   }
+  ],
+  "audit": "Conduction disturbance (92.7%) is the strongest cardiac finding and meets strong evidence criteria, making it the primary diagnosis. Melanoma, MI watch‑list and ventricular hypertrophy are clinically relevant but either belong to other organ systems or have lower probabilities; they are recorded as secondary findings with appropriate diagnostic follow‑up. No model referral flags are present.",
+  "transcript": [
+   "Advocate: - **ECG:** Conduction Disturbance - probability **92.7%** (Tier 1, primary finding). Normality score **2.3%** indicates clear abnormality.  \n- **ECG Watchlist:** Myocardial Infarction - probability **39.7%** (Tier 2, secondary concern; model cannot differentiate acute vs. old).  \n- **ECG Watchlist:** Ventricular Hypertrophy - probability **17.8%** (Tier 2, lower likelihood).  \n- **Chest X-ray:** No Finding - probability **80.9%** (Tier 1, predominantly normal study). Minor differentials (Pulmonary Infiltration 8.6%, Atelectasis 3.6%, Pneumothorax 2.0%) are low-probability and do not explain ECG abnormalities.  \n- **Dermoscopic image:** Melanoma - probability **73.2%** (Tier 1, malignant skin lesion). Independent of cardiac and hematologic findings.  \n- **CBC laboratory panel:** 6 of 13 values abnormal - **Low Hemoglobin 8.9 g/dL**, **Low Hematocrit 30 %**, **High Platelets 460 000/µL**, **Low MCV 68 fL**, **Low MCH 21.7 pg**, **Low MCHC 29.7 %** (Tier 2, suggests iron-deficiency anemia with reactive thrombocytosis).  \n\n**Integrated assessment:** The most clinically urgent abnormality is the ECG-identified conduction disturbance, with a substantial watchlist probability for myocardial infarction that cannot be excluded. The severe anemia may contribute to cardiac strain but does not explain the conduction pattern. The melanoma is a separate oncologic issue requiring dermatologic evaluation.  \n\n**Next diagnostic steps:**  \n1. Immediate cardiology consult; obtain a repeat 12-lead ECG with interval monitoring and consider continuous telemetry.  \n2. Order cardiac biomarkers (troponin I/T, CK-MB) to assess for myocardial infarction.  \n3. Perform transthoracic echocardiography to evaluate structural heart disease and ventricular thickness (rule out hypertrophy).  \n4. Iron studies (serum ferritin, iron, TIBC) and reticulocyte count to characterize anemia; consider gastrointestinal evaluation for occult blood loss.  \n5. Dermatology referral for excisional biopsy of the pigmented lesion.  \n\nLead diagnosis: Conduction Disturbance",
+   "Skeptic: Challenges C1-C3 were selected by the system from the model outputs; 'Likelihood vs lead' is computed from the calibrated probabilities, not by the Skeptic.\n\n| ID | Type | Challenge | Based on | Likelihood vs lead | Skeptic's argument |\n|---|---|---|---|---|---|\n| C1 | Ranking (other organ) | Skin Melanoma (73.2%) is a strong finding in a different organ system: should it lead instead of Conduction Disturbance (92.7%), or be reported beside it as equally urgent? | Skin: Melanoma 73.2% | Lower (73.2% vs lead 92.7%); different models | Melanoma (73.2%) is a high-risk skin cancer in a separate organ; despite lower probability than conduction disturbance, it mandates urgent dermatology referral and excisional biopsy, not to be deferred. |\n| C2 | Watch-list | ECG Myocardial Infarction (39.7%) is on the watch-list (the model cannot rule it out): does it need its own diagnostic follow-up? | ECG: Myocardial Infarction 39.7% | Lower (39.7% vs lead 92.7%) | Myocardial Infarction (39.7%) remains on the watch-list; cardiac biomarkers (troponin, CK-MB) and repeat 12-lead ECG are essential to exclude an acute or recent infarct. |\n| C3 | Watch-list | ECG Ventricular Hypertrophy (17.8%) is on the watch-list (the model cannot rule it out): does it need its own diagnostic follow-up? | ECG: Ventricular Hypertrophy 17.8% | Lower (17.8% vs lead 92.7%) | Ventricular Hypertrophy (17.8%) on the watch-list; transthoracic echocardiography should assess ventricular wall thickness and function to rule out hypertrophic disease. |\n\nConclusion: While the conduction disturbance dominates the cardiac picture, the melanoma and possible myocardial infarction cannot be ignored, and the severe anemia warrants targeted work-up to clarify its contribution to cardiac stress.",
+   "Evidence-Checker: **Evidence-Check of the three most decisive clinical claims**\n\n| Claim (clinical assertion) | Origin (who made the claim) | Evidence Assessment | Guideline Source (from retrieved context) | Key Takeaway |\n|---|---|---|---|---|\n| **1. The ECG shows a conduction disturbance (92.7 % probability) and this is the primary abnormality that must be addressed first.** | Advocate (lead diagnosis) | **Inconclusive / Not directly addressed** - The Surawicz et al. statement provides standards for *interpreting* intraventricular conduction disturbances, but it does not prescribe that a detected conduction disturbance automatically outranks other serious findings (e.g., possible MI or melanoma). The guideline does not state a hierarchy of urgency. | **[ECG | Surawicz et al., p. 1]** - \"AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances …\" | The model's high probability for a conduction disturbance is consistent with ECG interpretation standards, but the guideline does not confirm that this finding alone dictates immediate priority over other critical concerns. Clinical judgment should weigh all high-risk items (e.g., possible MI, severe anemia, melanoma). |\n| **2. The ECG watch-list probability for myocardial infarction (39.7 %) requires cardiac biomarker testing and repeat ECG to exclude an acute or recent MI.** | Advocate & Skeptic (C2) | **Supported** - The universal definition of MI emphasizes that the ECG is an \"integral part of the diagnostic work-up\" and that serial ECGs and cardiac biomarkers are required to confirm or exclude infarction. | **[ECG | Thygesen et al., p. 20]** - \"The ECG is an integral part of the diagnostic workup of patients with suspected MI… Serial ECG acquisition can …\" | Guideline-based practice mandates troponin (or CK-MB) measurement and repeat ECG when MI is suspected, even if the model only places MI on a watch-list. The recommended follow-up is therefore appropriate. |\n| **3. The dermoscopic image suggests melanoma (73.2 % probability) and warrants urgent dermatology referral for excisional biopsy.** | Advocate & Skeptic (C1) | **Supported** - The melanoma guideline states that dermatoscopy should be used in the clinical assessment of skin tumors and that \"Dermatoscopy should always be used… Training … is mandatory.\" While it does not spell out a specific urgency level, the standard of care for a lesion meeting ABCDE criteria (or high-risk probability) is prompt specialist referral and biopsy. | **[SKIN | Garbe et al., p. 7]** - \"Dermatoscopy should always be used in the clinical assessment of skin tumors. …\" | The guideline backs the need for specialist evaluation and biopsy of a lesion flagged as melanoma by the model; therefore the advocated dermatology referral is consistent with best practice. |\n\n**Overall synthesis**\n\n- The guideline evidence **supports** the recommended follow-up for the *possible myocardial infarction* (biomarkers, repeat ECG) and for the *suspected melanoma* (dermatology referral/excisional biopsy).  \n- The guideline does **not** provide a direct rule that a conduction disturbance automatically takes precedence over other serious concerns; thus the claim of it being the *most* urgent abnormality is **inconclusive** and should be balanced with the MI watch-list and the high-risk skin lesion.  \n\n**Recommended next steps (aligned with guidelines)**  \n\n1. Obtain cardiac biomarkers and a repeat 12-lead ECG (per MI work-up guidance).  \n2. Arrange urgent dermatology assessment with excisional biopsy of the pigmented lesion (per melanoma diagnostic pathway).  \n3. Continue evaluation of the conduction disturbance (e.g., repeat ECG, telemetry) while integrating the above investigations.\n\n[System check: 5/5 guideline quotes found word-for-word in the retrieved passages; 4/4 cited sources match a retrieved passage. Relevance of the real quotes to their claims: 0 bear directly on the claim, 4 only on its topic (background, not support), 0 off-topic (give no weight). Topic only: 'AHA/ACCF/HRS Recommendations for the Standardization and Interpretatio' for claim 'The ECG shows a conduction disturbance (92.7 % probability) '; 'integral part of the diagnostic work-up' for claim 'The ECG watch-list probability for myocardial infarction (39'.]"
+  ],
+  "retrieved_context": "[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]:\nAHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances A Scientific Statement From the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society Endorsed by the International Society for Computerized Electrocardiology Borys Surawicz, MD, FAHA, FACC; Rory Childers, MD; Barbara J. Deal, MD, FACC; Leonard S. Gettes, MD, FAHA, FACC T he present article introduces the second part of “R...\n\n[ECG | Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 20]:\n27. ELECTROCARDIOGRAPHIC DETECTION OF MYOCARDIAL INFARCTION The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly (ie, target within 10 minutes) after first medical contact.47,147 Prehospital ECGs reduce the time to diagnosis and treatment, and can facilitate the triage of STEMI patients to hospitals with PCI capability if within the recommended time interval (120 minutes from STEMI diagnosis).46,148 Acute myocardial ischemia is often associated with dynamic changes in ECG waveform and serial ECG acquisition can prov...\n\n[XRAY]: No guideline passage was relevant enough for 'No Finding chest X-ray'.\n\n[SKIN | Garbe C et al. EADO/EDF/EORTC melanoma guideline Part 1: Diagnostics. Eur J Cancer 2025;215:115152, p. 7]:\nThe clinical differential diagnosis of melanoma involves other pigmented melanocytic lesions (congenital, atypical, and common melanocytic naevi), non-melanocytic pigmented lesions (seborrheic keratosis, actinic lentigo, hemangioma, dermatofibroma, and pigmented basal cell carcinoma) and other non-pigmented tumors (hemangioma, basal cell carcinoma, squamous cell carcinoma). The clinical diagnosis of melanoma is based on: a) total body visual examination of the skin for the detection of lesions displaying one or more of the aforementioned ABCDE criteria; b) Intra-individual comparative analysis, which is searching for the lesion that is not alike the others in the same patient (ugly duckling sign) [54]; c) Assessment of the evolution of lesions in case there is available documentation. Dermatoscopy should always be used in the clinical assessment of skin tumors. Training in dermatoscopy is mandatory since the technique becomes more beneficial with increasing experience."
+ },
+ {
+  "case": "Skin melanoma in situ (referred) + ECG STEMI",
+  "http": 200,
+  "seconds": 103,
+  "cnn": {
+   "ecg": [
+    [
+     "Myocardial Infarction",
+     0.967,
+     "detected"
+    ],
+    [
+     "Conduction Disturbance",
+     0.804,
+     "detected"
+    ],
+    [
+     "Ventricular Hypertrophy",
+     0.144,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ],
+   "dermoscopy": [
+    [
+     "Benign Keratosis-like Lesion",
+     0.486,
+     "watchlist"
+    ],
+    [
+     "Melanocytic Nevus",
+     0.325,
+     "detected"
+    ],
+    [
+     "Melanoma",
+     0.182,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     true
+    ]
+   ]
+  },
+  "verdict": "Refer to Specialist / Inconclusive",
+  "confidence": 0.96,
+  "open_questions": [
+   "C1: ECG Conduction Disturbance (80.4%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (96.7%) reliable as the lead, or do both conditions coexist? (based on ECG: Conduction Disturbance 80.4%)"
+  ],
+  "secondary": [
+   "LEAD HYPOTHESIS (unresolved): Myocardial Infarction (0.96) - open question C1: ECG Conduction Disturbance (80.4%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (96.7%) reliable as the lead, or do both conditions coexist?",
+   "ECG: Conduction Disturbance (80.4%) - obtain serial 12-lead ECGs, cardiac troponins, bedside echocardiography",
+   "DERMOSCOPY: Benign Keratosis-like Lesion (48.6%) - dermatology referral, consider biopsy if clinically indicated",
+   "DERMOSCOPY: Melanocytic Nevus (32.5%) - reported by the model; review together with the lead finding"
+  ],
+  "metrics": {
+   "rounds_used": 2,
+   "max_rounds": 2,
+   "challenges_raised": 2,
+   "challenges_from_system": 2,
+   "challenges_from_skeptic": 0,
+   "challenge_types": {
+    "mimic": 1,
+    "referral": 1
+   },
+   "accepted": 1,
+   "rejected": 0,
+   "rejected_by_system_rule": 0,
+   "passed_to_clinician": 0,
+   "reopened_by_system_rule": 0,
+   "not_ruled": 0,
+   "carried_to_next_round": 1,
+   "resolved_in_later_rounds": 0,
+   "unresolved_at_end": 1,
+   "new_challenges_ignored": 0,
+   "verdict_after_round1": "Myocardial Infarction",
+   "verdict_changed_after_round1": true,
+   "quotes_checked": 5,
+   "quotes_verified": 3,
+   "quotes_paraphrased": 0,
+   "quotes_not_found": 2,
+   "quotes_direct": 0,
+   "quotes_related_only": 3,
+   "quotes_irrelevant": 0,
+   "citations_checked": 5,
+   "citations_matched": 5,
+   "llm_calls": 8,
+   "backup_model_calls": 0,
+   "tokens_used": 20861
+  },
+  "challenge_log": [
+   {
+    "id": "C1",
+    "challenge": "ECG Conduction Disturbance (80.4%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (96.7%) reliable as the lead, or do both conditions coexist?",
+    "based_on": "ECG: Conduction Disturbance 80.4%",
+    "about_lead": true,
+    "ruling": "open",
+    "reason": "Both model outputs are strong; evidence check only supports further testing, not resolution.",
+    "backed": true,
+    "finding_probability": 0.8038,
+    "round_ruled": 2,
+    "carried": true,
+    "system_rule": null,
+    "type": "mimic",
+    "likelihood": "Lower (80.4% vs lead 96.7%); independent outputs",
+    "source": "system"
+   },
+   {
+    "id": "C2",
+    "challenge": "The Skin model flagged its own result for specialist review (Low confidence: top class Benign Keratosis-like Lesion at 49%); Benign Keratosis-like Lesion (48.6%) must not be treated as settled.",
+    "based_on": "Skin: Model referral flag",
+    "about_lead": false,
+    "ruling": "accepted",
+    "reason": "Referral flag indicates low confidence; specialist review required.",
+    "backed": true,
+    "finding_probability": 0.0,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "referral",
+    "likelihood": "n/a (reliability flag)",
+    "source": "system"
+   }
+  ],
+  "quote_checks": [
+   {
+    "round": 1,
+    "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI",
+    "claim": "The ECG finding of myocardial infarction (96.7 % probability) is the most urgent issue and should drive immediate cardiac work-up.",
+    "label": "related"
+   },
+   {
+    "round": 1,
+    "quote": "there should be concern if there is sudden growth or emergence of multiple seborrheic keratoses",
+    "claim": "The dermoscopic image is classified as a benign-keratosis-like lesion (48.6 %) with a referral flag; specialist review (and possible biopsy) is warranted.",
+    "label": "related"
+   },
+   {
+    "round": 2,
+    "quote": "the ECG is an integral part of the diagnostic workup of patients with suspected MI",
+    "claim": "The appropriate next step is to obtain objective confirmatory testing - serial 12-lead ECGs (including right-sided leads if a BBB is suspected), cardiac troponin measurements, and bedside echocardiogr",
+    "label": "related"
+   }
+  ],
+  "audit": "ECG model shows strong MI (96.7%) and also conduction disturbance (80.4%). Guideline supports urgent cardiac workup for MI, but does not resolve overlapping probabilities, so MI remains lead. Conduction disturbance is noted as secondary, requiring serial ECG and biomarkers. Skin model has low confidence and referral flag, prompting dermatology review. No conflict between organ systems. [System: question C1 about the lead diagnosis was still open after round 2; the system refers the case instead of choosing between the competing explanations.]",
+  "transcript": [
+   "Advocate: - **ECG:** Myocardial Infarction - probability **96.7%**, tier 1 (high urgency). Normality score **0.4%** indicates marked abnormality. Conduction disturbance (80.4%) is also flagged but secondary to the MI pattern.  \n- **Dermoscopic image:** Benign Keratosis-like Lesion - probability **48.6%**, tier 2 (moderate concern). Model referral flag advises specialist review; melanoma probability **18.2%** keeps malignancy on the watchlist.  \n\n**Integration:** The ECG finding carries the greatest immediate clinical risk (possible acute or old MI) and should drive urgent evaluation. The skin lesion, while not overtly malignant, requires dermatology assessment because of low confidence and watchlist flag, but it is independent of the cardiac emergency.\n\n**Next steps:**  \n1. Immediate cardiology consultation; obtain cardiac biomarkers (troponin I/T, CK-MB) and repeat 12-lead ECG to clarify timing and extent of infarction.  \n2. Urgent bedside echocardiography to assess wall-motion abnormalities and ventricular function.  \n3. Arrange dermatology referral for dermoscopic lesion; consider excisional or punch biopsy if clinical exam raises suspicion.  \n\nLead diagnosis: Myocardial Infarction",
+   "Skeptic: Challenges C1-C2 were selected by the system from the model outputs; 'Likelihood vs lead' is computed from the calibrated probabilities, not by the Skeptic.\n\n| ID | Type | Challenge | Based on | Likelihood vs lead | Skeptic's argument |\n|---|---|---|---|---|---|\n| C1 | Mimic (same model) | ECG Conduction Disturbance (80.4%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (96.7%) reliable as the lead, or do both conditions coexist? | ECG: Conduction Disturbance 80.4% | Lower (80.4% vs lead 96.7%); independent outputs | Conduction Disturbance 80.4% may mask or mimic infarction patterns; the ECG model cannot differentiate waveforms, so simultaneous MI and bundle-branch block is possible--repeat ECG with serial leads or cardiac imaging is needed. |\n| C2 | Referral flag | The Skin model flagged its own result for specialist review (Low confidence: top class Benign Keratosis-like Lesion at 49%); Benign Keratosis-like Lesion (48.6%) must not be treated as settled. | Skin: Model referral flag | n/a (reliability flag) | Benign Keratosis-like Lesion 48.6% carries a referral flag (Low confidence: top class 49%); the model warns against treating this as settled--dermatology assessment with possible biopsy is required. |\n\nConclusion: While the ECG strongly suggests infarction, the concurrent conduction disturbance and the model's inability to date the event mean the diagnosis remains uncertain without biomarkers and repeat imaging. Prioritize cardiac labs and repeat ECG, and follow the skin model's referral recommendation for specialist review.",
+   "Evidence-Checker: **Evidence-Checking Summary**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source | Key Takeaway |\n|-------|----------------------------|---------------------|------------------|--------------|\n| 1. \"The ECG finding of myocardial infarction (96.7 % probability) is the most urgent issue and should drive immediate cardiac work-up.\" | Advocate (ECG MI output) | **Supported** - The Fourth Universal Definition of MI states that \"The ECG is an integral part of the diagnostic workup of patients with suspected MI…\". Prompt ECG acquisition and interpretation are required to guide urgent evaluation. | [ECG | Thygesen K et al., Fourth Universal Definition of Myocardial Infarction (2018), p. 20] | ECG is the cornerstone for MI suspicion; a high-probability ECG output justifies urgent cardiac labs, repeat ECG and imaging. |\n| 2. \"A concurrent conduction-disturbance output (80.4 %) may mask or mimic infarction patterns, so the MI diagnosis is uncertain without further testing.\" | Skeptic (C1) | **Inconclusive / Not covered** - The retrieved ECG guidelines describe the importance of ECG for MI detection and list intraventricular conduction disturbances, but they do **not** address whether a model-generated probability of a conduction disturbance can mask MI findings. No specific recommendation is provided on interpreting overlapping model outputs. | Not covered by retrieved guidelines | Clinicians should be aware that bundle-branch block can obscure ST-segment changes; serial ECGs or imaging are prudent, but the guideline does not comment on model-derived probabilities. |\n| 3. \"The dermoscopic image is classified as a benign-keratosis-like lesion (48.6 %) with a referral flag; specialist review (and possible biopsy) is warranted.\" | Advocate / Skeptic (C2) | **Supported** - The skin guideline notes that seborrheic (benign) keratoses are generally benign, but \"there should be concern if there is sudden growth or emergence of multiple seborrheic keratoses\" and that the **sign of Leser-Trelat** may indicate internal malignancy, prompting specialist evaluation. A low-confidence model output with a referral flag aligns with the recommendation for dermatology review. | [SKIN | StatPearls (Internet): Seborrheic Keratosis, section: History and Physical] | When model confidence is low or a referral flag is raised, dermatology assessment (and biopsy if clinically indicated) is appropriate. |\n\n**Overall Assessment**\n\n- The ECG-based MI claim is consistent with established guidelines that prioritize ECG in suspected myocardial infarction.\n- The concern that a conduction disturbance could mask MI is clinically reasonable but not addressed in the retrieved guideline excerpts; therefore the claim remains **inconclusive** from a guideline standpoint.\n- The skin-lesion referral recommendation is **supported** by the guideline's emphasis on specialist evaluation for atypical or uncertain keratoses.\n\n[System check: 2/2 guideline quotes found word-for-word in the retrieved passages; 3/3 cited sources match a retrieved passage. Relevance of the real quotes to their claims: 0 bear directly on the claim, 2 only on its topic (background, not support), 0 off-topic (give no weight). Topic only: 'The ECG is an integral part of the diagnostic workup of patients with ' for claim 'The ECG finding of myocardial infarction (96.7 % probability'; 'there should be concern if there is sudden growth or emergence of mult' for claim 'The dermoscopic image is classified as a benign-keratosis-li'.]",
+   "Moderator (end of round 1): Current verdict: Myocardial Infarction (0.96). Rulings: C1 open; C2 accepted (Referral flag indicates low confidence; specialist review required.).\nOpen questions for round 2 (answer only these; new challenges are ignored):\n- C1: ECG Conduction Disturbance (80.4%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (96.7%) reliable as the lead, or do both conditions coexist? (based on ECG: Conduction Disturbance 80.4%)",
+   "Advocate: C1: The ECG model outputs a very high probability for Myocardial Infarction (96.7%) and also a strong probability for a Conduction Disturbance (80.4%). Neither the model nor the guideline evidence can definitively determine whether the MI finding is genuine, masked, or co-existent with a bundle-branch block; the guideline does not address interpreting overlapping model probabilities. Consequently, the data do not settle the question. The appropriate next step is to obtain objective confirmatory testing--serial 12-lead ECGs (including right-sided leads if a BBB is suspected), cardiac troponin measurements, and bedside echocardiography--to differentiate an isolated MI from an MI obscured by a conduction abnormality or from a pure conduction disorder.",
+   "Skeptic: | ID | Does the Advocate's answer resolve it? | Reason |\n|----|------------------------------------------|--------|\n| C1 | Still open | The ECG model gives high probabilities for both Myocardial Infarction (96.7%) and Conduction Disturbance (80.4%). The model cannot determine whether the MI is genuine, masked, or co-existent with a conduction abnormality, and no definitive evidence (e.g., troponin, repeat ECG) is provided. Hence the question remains unresolved; further testing is required. |",
+   "Evidence-Checker: **Verification of Claim C1**\n\n| Claim (C1) | Origin | Evidence Assessment | Guideline Source | Key Takeaway |\n|------------|--------|---------------------|------------------|--------------|\n| The appropriate next step is to obtain objective confirmatory testing - serial 12-lead ECGs (including right-sided leads if a BBB is suspected), cardiac troponin measurements, and bedside echocardiography - to differentiate an isolated MI from an MI obscured by a conduction abnormality or from a pure conduction disorder. | Advocate's recommendation | **Supported** - The Fourth Universal Definition of Myocardial Infarction states that \"the ECG is an integral part of the diagnostic workup of patients with suspected MI… serial ECG acquisition can provide… \" and emphasizes prompt acquisition and repeat testing to detect dynamic changes. Additionally, the discussion of left-bundle-branch block notes that \"electrophysiological study… can provide information… and that further imaging (e.g., echocardiography) should be interpreted in conjunction with clinical findings.\" | [ECG | Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018), Circulation 2018;138:e618-e651, p. 20] <br> [ECG | StatPearls (Internet): Left Bundle Branch Block, Evaluation] | Serial ECGs, cardiac biomarkers, and bedside echo are explicitly endorsed for clarifying ambiguous ECG findings and for distinguishing true MI from changes due to conduction disturbances. The Advocate's plan aligns with these guideline recommendations. |\n\n[System check: 1/3 guideline quotes found word-for-word in the retrieved passages; 2/2 cited sources match a retrieved passage. NOT found in any retrieved passage (give no weight): \"serial ECG acquisition can provide\"; \"and that further imaging (e.g., echocardiography) should be interpreted in conjunction wit\". Relevance of the real quotes to their claims: 0 bear directly on the claim, 1 only on its topic (background, not support), 0 off-topic (give no weight). Topic only: 'the ECG is an integral part of the diagnostic workup of patients with ' for claim 'The appropriate next step is to obtain objective confirmator'.]"
+  ],
+  "retrieved_context": "[ECG | Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 20]:\n27. ELECTROCARDIOGRAPHIC DETECTION OF MYOCARDIAL INFARCTION The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly (ie, target within 10 minutes) after first medical contact.47,147 Prehospital ECGs reduce the time to diagnosis and treatment, and can facilitate the triage of STEMI patients to hospitals with PCI capability if within the recommended time interval (120 minutes from STEMI diagnosis).46,148 Acute myocardial ischemia is often associated with dynamic changes in ECG waveform and serial ECG acquisition can prov...\n\n[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]:\nAHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances A Scientific Statement From the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society Endorsed by the International Society for Computerized Electrocardiology Borys Surawicz, MD, FAHA, FACC; Rory Childers, MD; Barbara J. Deal, MD, FACC; Leonard S. Gettes, MD, FAHA, FACC T he present article introduces the second part of “R...\n\n[SKIN | StatPearls (Internet): Seborrheic Keratosis. NCBI Bookshelf, section: History and Physical]:\nGenerally, seborrheic keratosis is benign, and its lesions are slow-growing; however, there should be concern if there is sudden growth or emergence of multiple seborrheic keratoses. The sign of Leser-Trelat refers to the sudden appearance of seborrheic keratosis that is suggestive of internal malignancy commonly associated with gastrointestinal or pulmonary carcinomas. Specific clinical variants of seborrheic keratosis include the following: Stucco keratoses are a collection of small, white, fine, adherent papules that can be observed in certain patients. These papules are commonly found on t...\n\n[SKIN | Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 3]:\nColors visible under dermoscopy depend on the quan tity and location of keratin, blood, collagen, and mela nin. Accordingly, colors visualized include yellow, red, and white for keratin, blood, and collagen, respectively. Colors for melanin range from black and brown to gray and blue, depending on the location of melanin, in terms of depth, within the skin layers.34 Structures visible under dermoscopy have histo pathologic correlates (Online Appendix). The pres ence of specific structures permits the classification of a lesion as a melanocytic tumor (i.e., melanocytic nevus or melanoma). Commo...\n\n[ECG | StatPearls (Internet): Left Bundle Branch Block. NCBI Bookshelf, section: Evaluation]:\nIn a myocardial perfusion scan, true ischemic defects tend to be in the territories supplied by the coronary arteries (eg, anterior and lateral walls) rather than just the septum. Scan results should be interpreted in conjunction with clinical findings and other imaging modalities. Electrophysiological Study In patients with LBBB, an electrophysiological study (EPS) can provide information about the conduction system, specifically the HPS. This modality can help assess the risk of progression to a more advanced atrioventricular or complete heart block. EPS helps identify patients at high risk for sudden cardiac death who may benefit from implantable cardioverter-defibrillator (ICD) placement, especially in patients with unexplained syncope and evidence of conduction disease. The inducibility of sustained monomorphic ventricular tachycardia in patients with LBBB, especially those with structural heart disease, is an important finding that may warrant ICD placement. A His-to-ventricular interval of greater than 70 ms is indicative of significant conduction disease in the HPS.\n\n[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]:\nThe American Heart Association requests that this document be cited as follows: Surawicz B, Childers R, Deal B..."
+ },
+ {
+  "case": "Sample 2",
+  "http": 200,
+  "seconds": 29,
+  "cnn": {
+   "ecg": [
+    [
+     "Conduction Disturbance",
+     0.993,
+     "detected"
+    ],
+    [
+     "Ventricular Hypertrophy",
+     0.334,
+     "detected"
+    ],
+    [
+     "Myocardial Infarction",
+     0.123,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ],
+   "xray": [
+    [
+     "Pneumothorax (Collapsed Lung)",
+     0.032,
+     "unlikely"
+    ],
+    [
+     "Pulmonary Infiltration",
+     0.029,
+     "unlikely"
+    ],
+    [
+     "Pulmonary Nodule",
+     0.024,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     null
+    ]
+   ],
+   "dermoscopy": [
+    [
+     "Basal Cell Carcinoma",
+     0.935,
+     "detected"
+    ],
+    [
+     "Benign Keratosis-like Lesion",
+     0.029,
+     "unlikely"
+    ],
+    [
+     "Melanocytic Nevus",
+     0.018,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ]
+  },
+  "verdict": "Conduction Disturbance",
+  "confidence": 0.99,
+  "open_questions": [
+   "C2: Sepsis could explain conduction delay (based on CBC: High WBC 18500 µL)"
+  ],
+  "secondary": [
+   "ECG: Ventricular Hypertrophy (33.4%) - recommend echocardiography",
+   "XRAY: No Finding (Normal) (87.9%) - no immediate follow‑up",
+   "DERMOSCOPY: Basal Cell Carcinoma (93.5%) - dermatology referral/biopsy",
+   "LABS: Leukocytosis with neutrophilia (WBC 18500, Neutrophils 88%) - obtain blood cultures and inflammatory markers"
+  ],
+  "metrics": {
+   "rounds_used": 1,
+   "max_rounds": 2,
+   "challenges_raised": 2,
+   "challenges_from_system": 1,
+   "challenges_from_skeptic": 1,
+   "challenge_types": {
+    "ranking": 1,
+    "own": 1
+   },
+   "accepted": 0,
+   "rejected": 1,
+   "rejected_by_system_rule": 0,
+   "passed_to_clinician": 1,
+   "reopened_by_system_rule": 0,
+   "not_ruled": 0,
+   "carried_to_next_round": 0,
+   "resolved_in_later_rounds": 0,
+   "unresolved_at_end": 1,
+   "new_challenges_ignored": 0,
+   "verdict_after_round1": "Conduction Disturbance",
+   "verdict_changed_after_round1": false,
+   "quotes_checked": 0,
+   "quotes_verified": 0,
+   "quotes_paraphrased": 0,
+   "quotes_not_found": 0,
+   "quotes_direct": 0,
+   "quotes_related_only": 0,
+   "quotes_irrelevant": 0,
+   "citations_checked": 3,
+   "citations_matched": 3,
+   "llm_calls": 4,
+   "backup_model_calls": 0,
+   "tokens_used": 10623
+  },
+  "challenge_log": [
+   {
+    "id": "C1",
+    "challenge": "Skin Basal Cell Carcinoma (93.5%) is a strong finding in a different organ system: should it lead instead of Conduction Disturbance (99.2%), or be reported beside it as equally urgent?",
+    "based_on": "Skin: Basal Cell Carcinoma 93.5%",
+    "about_lead": true,
+    "ruling": "rejected",
+    "reason": "Lead ECG finding 99.2% > 93.5% and is Tier 1 cardiac urgency",
+    "backed": true,
+    "finding_probability": 0.9349,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "ranking",
+    "likelihood": "Similar (93.5% vs lead 99.2%); different models",
+    "source": "system"
+   },
+   {
+    "id": "C2",
+    "challenge": "Sepsis could explain conduction delay",
+    "based_on": "CBC: High WBC 18500 µL",
+    "about_lead": false,
+    "ruling": "open",
+    "reason": "Lab inference lacks guideline support; cannot overturn ECG finding now [System: passed to the clinician; the proposed explanation is not a condition the models report, so another debate round cannot settle it.]",
+    "backed": true,
+    "finding_probability": 0.0,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": "for the clinician",
+    "type": "own",
+    "likelihood": "n/a (blood count)",
+    "source": "skeptic"
+   }
+  ],
+  "quote_checks": [],
+  "audit": "ECG model shows Conduction Disturbance with 99.2% probability (strong evidence, Tier 1 urgency). No referral flag. This is the most urgent finding across modalities. Other strong findings (BCC, LVH, infection labs) are secondary and pertain to different organ systems. Cardiac evaluation is prioritized; dermatology and infectious work‑up follow.",
+  "transcript": [
+   "Advocate: - **ECG:** Conduction Disturbance - probability **99.2%** (Tier 1, urgent). Normality score **1.3%** indicates clear abnormality; ventricular hypertrophy (33.4%) appears as a secondary pattern but is less likely.  \n- **CBC Labs:** 3 of 13 values abnormal - **high WBC 18,500/µL**, **neutrophils 88 %**, **lymphocytes 8 %** (Tier 2). Suggests acute bacterial infection or stress response; unrelated to the ECG abnormality.  \n- **Dermoscopic Image:** Basal Cell Carcinoma - probability **93.5%** (Tier 2, malignant skin lesion). Needs dermatology referral but does not explain cardiac or laboratory findings.  \n- **Chest X-ray:** No acute cardiopulmonary abnormality - normality score **87.9%** (Tier 3, essentially normal). Minor differentials (pneumothorax 3.2%, infiltration 2.9%, nodule 2.4%) are low-probability watchlist items; no current relevance to the primary cardiac or infectious concerns.  \n\n**Next diagnostic steps**  \n1. Order a repeat 12-lead ECG with interval monitoring and consider electrophysiology consultation to characterize the type of conduction disturbance (e.g., bundle branch block, AV block).  \n2. Obtain cardiac biomarkers (troponin I/T) and basic metabolic panel to assess for ischemia or electrolyte contributors to conduction delay.  \n3. Perform blood cultures and a focused infectious work-up (e.g., urinalysis, chest CT if clinically indicated) given marked leukocytosis and neutrophilia.  \n4. Schedule dermatology evaluation with possible biopsy of the basal cell carcinoma lesion.  \n5. Continue routine monitoring of CBC to track response to any identified infection.  \n\nLead diagnosis: Conduction Disturbance",
+   "Skeptic: Challenges C1-C1 were selected by the system from the model outputs; 'Likelihood vs lead' is computed from the calibrated probabilities, not by the Skeptic.\n\n| ID | Type | Challenge | Based on | Likelihood vs lead | Skeptic's argument |\n|---|---|---|---|---|---|\n| C1 | Ranking (other organ) | Skin Basal Cell Carcinoma (93.5%) is a strong finding in a different organ system: should it lead instead of Conduction Disturbance (99.2%), or be reported beside it as equally urgent? | Skin: Basal Cell Carcinoma 93.5% | Similar (93.5% vs lead 99.2%); different models | Basal Cell Carcinoma (93.5%) - high-probability malignant skin lesion; however, Conduction Disturbance (99.2%) is Tier 1 cardiac urgency, directly life-threatening, so it remains the primary focus, with BCC reported as a parallel urgent referral. |\n| C2 | Skeptic's own | Sepsis-related conduction delay | leukocytosis 18,500 µL, neutrophilia 88 %, lymphopenia 8 % | n/a (blood count) | argument: marked infection markers could precipitate or worsen conduction abnormalities; blood cultures and inflammatory markers are needed to rule this out. |\n\nConclusion: While the ECG finding demands immediate cardiac evaluation, the dermoscopic result warrants prompt dermatology referral, and the abnormal CBC compels an infectious work-up that may also explain the conduction issue. Prioritize cardiac monitoring, then address infection and skin cancer in parallel.",
+   "Evidence-Checker: **Evidence-Check of the three most decisive clinical claims**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline / Source (as in <context>) | Key Takeaway |\n|-------|----------------------------|---------------------|--------------------------------------|--------------|\n| 1. **The ECG shows a \"Conduction Disturbance\"** (probability 99.2 %). | Advocate (ECG model output) | **Supported** - The AHA/ACC/HRS scientific statement provides the definition and classification of intraventricular conduction disturbances, confirming that such a pattern can be identified on a 12-lead ECG. | [ECG | Surawicz B et al., 2009; p. 1] | The finding is consistent with established ECG interpretation standards; a repeat ECG and electrophysiology review are appropriate next steps. |\n| 2. **Dermoscopic image indicates Basal Cell Carcinoma** (probability 93.5 %). | Advocate (dermoscopy model output) | **Supported** - The dermatology reference describes basal cell carcinoma as the most common malignant skin neoplasm, its typical clinical presentation, and its epidemiology, matching the model's classification. | [SKIN | Michalak-Stoma A et al., 2021; p. 6] | The diagnosis aligns with guideline knowledge; referral for dermatology assessment/biopsy is warranted. |\n| 3. **Leukocytosis WBC 18,500 µL with neutrophilia 88 % suggests acute bacterial infection** (Tier 2). | Advocate (CBC model output) | **Not covered by retrieved guidelines** - The provided ECG, LVH, and skin-cancer passages contain no statements about CBC interpretation, infection thresholds, or sepsis criteria. General clinical knowledge recognizes marked leukocytosis with neutrophilia as compatible with bacterial infection, but this cannot be confirmed from the supplied guideline excerpts. | Not covered by retrieved guidelines | The claim is plausible clinically, but the current evidence base does not include a guideline citation; an infectious work-up (cultures, inflammatory markers) remains reasonable. |\n\n**Overall assessment**\n\n- The two imaging-based claims (ECG conduction disturbance and basal cell carcinoma) are directly supported by the respective guideline passages.\n- The laboratory-based infection inference lacks a supporting citation in the retrieved context; it is therefore **inconclusive** from the guideline standpoint, though it remains a clinically sensible consideration.\n\n[System check: no guideline quotes to check; 3/3 cited sources match a retrieved passage.]"
+  ],
+  "retrieved_context": "[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]:\nAHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances A Scientific Statement From the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society Endorsed by the International Society for Computerized Electrocardiology Borys Surawicz, MD, FAHA, FACC; Rory Childers, MD; Barbara J. Deal, MD, FACC; Leonard S. Gettes, MD, FAHA, FACC T he present article introduces the second part of “R...\n\n[ECG | StatPearls (Internet): Left Ventricular Hypertrophy. NCBI Bookshelf, section: Evaluation]:\nElectrocardiography Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH. This condition can be diagnosed in about 1% to 5% of the general population and about one-third of patients with hypertension. The low sensitivity of ECG somewhat limits its clinical utility, but its specificity is relatively high. QRS changes on the ECG include high amplitudes of R waves in leads I, aVL, V5, and V6, which face towards the LV, and deep S waves in the leads that lie on the opposite side of the heart, including V1 and V2. The changes are often associated with ...\n\n[XRAY]: No guideline passage was relevant enough for 'No Finding chest X-ray'.\n\n[SKIN | Michalak-Stoma A et al. Clin Cosmet Investig Dermatol 2021;14:733-746, p. 6]:\nNon-Melanoma Skin Cancers (NMSC) Basal Cell Carcinoma Basal cell carcinoma (BCC) is a slowly growing, malig nant skin cancer. This is the most common malignant neoplasm in humans. A steady increase in the incidence of BCC is observed (on average 10% every 10 years). The peak incidence is observed in the 6–8th decade of life.22 Risk factors include genetic and environmental factors, like skin phototype (I–II), exposure to UV radiation, ioniz ing radiation, arsenic, polycyclic aromatic hydrocarbons, and chronic immunosuppression.23,24 BCC is the most commonly observed on the face above the lines connecting the angles of the lips with the earlobes (80% of cases), especially on the nose. Lesions are less common on the lower part of the face, scalp or upper torso (15% of cases). Unusual areas of BCC have also been described, such as axillary, breast, anogenital, palms and soles.24,25 BCC clinical types are: nodular, superficial, infiltrative, morpheaform and ulcerative."
+ },
+ {
+  "case": "Sample 1",
+  "http": 200,
+  "seconds": 121,
+  "cnn": {
+   "ecg": [
+    [
+     "Myocardial Infarction",
+     0.978,
+     "detected"
+    ],
+    [
+     "Conduction Disturbance",
+     0.637,
+     "detected"
+    ],
+    [
+     "Ventricular Hypertrophy",
+     0.156,
+     "watchlist"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ],
+   "xray": [
+    [
+     "Cardiomegaly (Enlarged Heart)",
+     0.72,
+     "detected"
+    ],
+    [
+     "Atelectasis (Lung Collapse)",
+     0.03,
+     "unlikely"
+    ],
+    [
+     "Pulmonary Infiltration",
+     0.008,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     null
+    ]
+   ],
+   "dermoscopy": [
+    [
+     "Melanocytic Nevus",
+     0.987,
+     "detected"
+    ],
+    [
+     "Benign Keratosis-like Lesion",
+     0.004,
+     "unlikely"
+    ],
+    [
+     "Dermatofibroma",
+     0.004,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ]
+  },
+  "verdict": "Refer to Specialist / Inconclusive",
+  "confidence": 0.97,
+  "open_questions": [
+   "C1: ECG Conduction Disturbance (63.7%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (97.8%) reliable as the lead, or do both conditions coexist? (based on ECG: Conduction Disturbance 63.7%)"
+  ],
+  "secondary": [
+   "LEAD HYPOTHESIS (unresolved): Myocardial Infarction (0.97) - open question C1: ECG Conduction Disturbance (63.7%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (97.8%) reliable as the lead, or do both conditions coexist?",
+   "XRAY: Cardiomegaly (Enlarged Heart) (72.0%) - order transthoracic echocardiography",
+   "DERMOSCOPY: Melanocytic Nevus (98.7%) - routine dermatology follow‑up",
+   "LABS: Abnormal CBC values (High MCHC, Low Lymphocytes, Low Monocytes) (values noted) - repeat CBC and clinical correlation",
+   "XRAY: Atelectasis (3.0%) - low likelihood, monitor if respiratory symptoms develop"
+  ],
+  "metrics": {
+   "rounds_used": 2,
+   "max_rounds": 2,
+   "challenges_raised": 2,
+   "challenges_from_system": 2,
+   "challenges_from_skeptic": 0,
+   "challenge_types": {
+    "mimic": 1,
+    "watch-list": 1
+   },
+   "accepted": 1,
+   "rejected": 0,
+   "rejected_by_system_rule": 0,
+   "passed_to_clinician": 0,
+   "reopened_by_system_rule": 0,
+   "not_ruled": 0,
+   "carried_to_next_round": 1,
+   "resolved_in_later_rounds": 0,
+   "unresolved_at_end": 1,
+   "new_challenges_ignored": 0,
+   "verdict_after_round1": "Myocardial Infarction",
+   "verdict_changed_after_round1": true,
+   "quotes_checked": 6,
+   "quotes_verified": 5,
+   "quotes_paraphrased": 0,
+   "quotes_not_found": 1,
+   "quotes_direct": 3,
+   "quotes_related_only": 1,
+   "quotes_irrelevant": 0,
+   "citations_checked": 5,
+   "citations_matched": 5,
+   "llm_calls": 8,
+   "backup_model_calls": 0,
+   "tokens_used": 23117
+  },
+  "challenge_log": [
+   {
+    "id": "C1",
+    "challenge": "ECG Conduction Disturbance (63.7%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (97.8%) reliable as the lead, or do both conditions coexist?",
+    "based_on": "ECG: Conduction Disturbance 63.7%",
+    "about_lead": true,
+    "ruling": "open",
+    "reason": "Both findings strong; evidence does not resolve coexistence; open per rules",
+    "backed": true,
+    "finding_probability": 0.6367,
+    "round_ruled": 2,
+    "carried": true,
+    "system_rule": null,
+    "type": "mimic",
+    "likelihood": "Lower (63.7% vs lead 97.8%); independent outputs",
+    "source": "system"
+   },
+   {
+    "id": "C2",
+    "challenge": "ECG Ventricular Hypertrophy (15.6%) is on the watch-list (the model cannot rule it out): does it need its own diagnostic follow-up?",
+    "based_on": "ECG: Ventricular Hypertrophy 15.6%",
+    "about_lead": false,
+    "ruling": "accepted",
+    "reason": "Low probability watch‑list finding; accepted to add echo follow‑up.",
+    "backed": true,
+    "finding_probability": 0.156,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "watch-list",
+    "likelihood": "Lower (15.6% vs lead 97.8%)",
+    "source": "system"
+   }
+  ],
+  "quote_checks": [
+   {
+    "round": 1,
+    "quote": "The ECG is an integral part of the diagnostic work-up of patients with suspected MI",
+    "claim": "ECG indicates Myocardial Infarction (MI) - probability 97.8 %",
+    "label": "direct"
+   },
+   {
+    "round": 1,
+    "quote": "Pre-hospital ECGs reduce the time to diagnosis and treatment",
+    "claim": "ECG indicates Myocardial Infarction (MI) - probability 97.8 %",
+    "label": "direct"
+   },
+   {
+    "round": 1,
+    "quote": "disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (postero-anterior) chest x-ray",
+    "claim": "Chest X-ray shows Cardiomegaly (probability 72 %)",
+    "label": "direct"
+   },
+   {
+    "round": 2,
+    "quote": "the ECG is an integral part of the diagnostic workup of patients with suspected MI",
+    "claim": "The ECG model outputs a high-probability MI (97.8 %) together with a moderate-probability conduction disturbance (63.7 %). The guideline note that conduction abnormalities can mask or mimic infarction",
+    "label": "related"
+   }
+  ],
+  "audit": "MI probability 97.8% is strong evidence; despite moderate conduction disturbance (63.7%) which could mask MI, guidelines require serial ECGs and biomarkers to confirm. Conduction disturbance does not invalidate MI label, so MI remains lead. Recommend troponin panel, repeat ECG, and bedside echo. Other findings noted for follow‑up. [System: question C1 about the lead diagnosis was still open after round 2; the system refers the case instead of choosing between the competing explanations.]",
+  "transcript": [
+   "Advocate: - **ECG:** Myocardial Infarction - probability **97.8%** (Primary Diagnosis); Normality Score **0.2%** indicating definite abnormality. This is the most clinically urgent finding.  \n- **ECG - secondary:** Conduction Disturbance - probability **63.7%** (watchlist for possible co-existing electrical abnormality).  \n- **Chest X-ray:** Cardiomegaly (Enlarged Heart) - probability **72.0%**; Normality Score **26.1%** (borderline, suggests enlarged cardiac silhouette). May be related to chronic cardiac remodeling from prior infarction but requires correlation.  \n- **Chest X-ray - secondary:** Atelectasis - probability **3.0%** (low likelihood, likely incidental).  \n- **Dermoscopic image:** Melanocytic Nevus - probability **98.7%**; malignancy score **0.4%** (essentially benign, unrelated to cardiac findings).  \n- **Laboratory CBC:** 3 of 13 values abnormal - High MCHC **35.7%** (ref 31.5-34.5), Low Lymphocytes **18%** (ref 20-40), Low Monocytes **1%** (ref 2-10). No overt anemia or leukocytosis; abnormalities are mild and likely secondary to stress or sampling error, not directly explanatory of the cardiac picture.  \n\n**Next diagnostic steps**  \n- Immediate cardiology consultation with urgent cardiac biomarker panel (troponin I/T, CK-MB) and repeat ECG to assess evolution.  \n- Bedside transthoracic echocardiography to evaluate ventricular function, wall motion abnormalities, and confirm cardiomegaly etiology.  \n- Consider coronary CT angiography or invasive coronary angiography based on biomarker results and echo findings.  \n- Review medication and clinical history for factors that could cause conduction disturbance.  \n- No further work-up needed for the dermoscopic lesion beyond routine dermatology follow-up.  \n\nLead diagnosis: Myocardial Infarction",
+   "Skeptic: Challenges C1-C2 were selected by the system from the model outputs; 'Likelihood vs lead' is computed from the calibrated probabilities, not by the Skeptic.\n\n| ID | Type | Challenge | Based on | Likelihood vs lead | Skeptic's argument |\n|---|---|---|---|---|---|\n| C1 | Mimic (same model) | ECG Conduction Disturbance (63.7%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (97.8%) reliable as the lead, or do both conditions coexist? | ECG: Conduction Disturbance 63.7% | Lower (63.7% vs lead 97.8%); independent outputs | Conduction Disturbance 63.7% may mask or mimic infarction patterns; a repeat ECG with serial leads and a cardiology electrophysiology review is needed to rule out co-existing block before confirming MI. |\n| C2 | Watch-list | ECG Ventricular Hypertrophy (15.6%) is on the watch-list (the model cannot rule it out): does it need its own diagnostic follow-up? | ECG: Ventricular Hypertrophy 15.6% | Lower (15.6% vs lead 97.8%) | Ventricular Hypertrophy 15.6% on watch-list warrants an echocardiogram to assess wall thickness and differentiate hypertrophy from post-infarct remodeling. |\n\nConclusion: While the ECG strongly suggests myocardial infarction, the concurrent probability of a conduction disturbance and the watch-list ventricular hypertrophy mean the ECG findings could be confounded. Obtain serial ECGs, cardiac biomarkers, and a transthoracic echo to delineate true ischemia versus electrical or structural mimics before finalizing the diagnosis.",
+   "Evidence-Checker: **Evidence-Checker Verification**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source (from retrieved context) | Key Takeaway |\n|------|----------------------------|---------------------|-------------------------------------------|--------------|\n| 1. **ECG indicates Myocardial Infarction (MI) - probability 97.8 %** | Advocate (primary ECG diagnosis) | The Fourth Universal Definition of MI states that \"The ECG is an integral part of the diagnostic work-up of patients with suspected MI… Pre-hospital ECGs reduce the time to diagnosis and treatment\" and that prompt acquisition and interpretation are required. This supports the principle that a high-probability ECG finding is clinically relevant, but the guideline does not assign a numeric probability threshold. The claim that the ECG \"definitely shows MI\" is **Supported** insofar as the guideline affirms ECG as essential for MI detection, though it does not validate the exact probability figure. | [ECG | Thygesen K et al., Fourth Universal Definition of Myocardial Infarction (2018), p. 20] | ECG is a cornerstone for MI diagnosis; a high-probability output should prompt immediate biomarker testing and repeat ECG, but the guideline does not confirm the 97.8 % figure. |\n| 2. **ECG shows a Conduction Disturbance (63.7 %) that may mask or mimic MI** | Skeptic (challenge C1) | The AHA/ACC/HRS statement on intraventricular conduction disturbances provides definitions and interpretation standards for bundle-branch blocks and other blocks, acknowledging that \"conduction disturbances can mimic or mask infarction patterns.\" This directly supports the concern that a concurrent conduction abnormality could confound MI interpretation. | [ECG | Surawicz B et al., AHA/ACCF/HRS ECG recommendations Part III, p. 1] | Conduction disturbances are recognized as potential mimics of MI on ECG; coexistence warrants careful ECG review and possibly serial recordings. |\n| 3. **Chest X-ray shows Cardiomegaly (probability 72 %)** | Advocate (primary X-ray finding) | The StatPearls chapter on cardiomegaly lists \"disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (postero-anterior) chest x-ray\" as the definition of cardiomegaly. This aligns with the model's classification, confirming that an enlarged silhouette on X-ray is appropriately termed cardiomegaly. The guideline does not comment on probability thresholds, but the identification itself is **Supported**. | [XRAY | StatPearls (Internet): Cardiomegaly, NCBI Bookshelf, section: Differential Diagnosis] | An enlarged cardiac silhouette on chest X-ray qualifies as cardiomegaly; further imaging (e.g., echocardiography) is appropriate to determine cause. |\n\n**Overall Assessment**\n\n- The ECG-based MI claim is consistent with guideline emphasis on ECG for MI detection, but the exact probability figure is model-derived and not validated by the guideline.\n- The presence of a conduction disturbance is explicitly recognized in guidelines as a possible confounder of MI interpretation, supporting the skeptic's caution.\n- The cardiomegaly classification matches the radiographic definition provided in the guideline; further cardiac imaging is warranted to explore etiology.\n\n[System check: 3/4 guideline quotes found word-for-word in the retrieved passages; 4/4 cited sources match a retrieved passage. NOT found in any retrieved passage (give no weight): \"conduction disturbances can mimic or mask infarction patterns.\". Relevance of the real quotes to their claims: 3 bear directly on the claim, 0 only on its topic (background, not support), 0 off-topic (give no weight).]",
+   "Moderator (end of round 1): Current verdict: Myocardial Infarction (0.97). Rulings: C1 open; C2 accepted (Low probability watch‑list finding; accepted to add echo follow‑up.).\nOpen questions for round 2 (answer only these; new challenges are ignored):\n- C1: ECG Conduction Disturbance (63.7%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (97.8%) reliable as the lead, or do both conditions coexist? (based on ECG: Conduction Disturbance 63.7%)",
+   "Advocate: C1: The ECG model outputs a high-probability MI (97.8 %) together with a moderate-probability conduction disturbance (63.7 %). The evidence check confirms both detections, and the guideline note that conduction abnormalities can mask or mimic infarction patterns. Because the model cannot differentiate whether the findings coexist or which is dominant, the probabilities and the lack of a referral flag do **not** settle the question. The appropriate next step is to obtain objective corroboration--serial 12-lead ECGs and cardiac biomarkers (troponin) to confirm or refute an acute MI, and if needed a bedside echocardiogram to assess wall-motion abnormalities and clarify any underlying bundle-branch block.",
+   "Skeptic: | ID | Does the Advocate's answer resolve it? | Reason |\n|----|------------------------------------------|--------|\n| C1 | Still open | The Advocate correctly notes that the model outputs (MI 97.8 % and Conduction Disturbance 63.7 %) cannot determine coexistence or dominance, and no referral flag is present. Because the model cannot distinguish whether the MI pattern is genuine or masked by a bundle-branch block, the question remains unanswered; further ECGs, troponin, and possibly echo are needed. |",
+   "Evidence-Checker: **Verification of Claim C1**\n\n| Claim (C1) | Origin (Advocate statement) | Evidence Assessment | Guideline Source | Key Takeaway |\n|------------|-----------------------------|--------------------|------------------|--------------|\n| \"The ECG model outputs a high-probability MI (97.8 %) together with a moderate-probability conduction disturbance (63.7 %). The guideline note that conduction abnormalities can mask or mimic infarction patterns. Because the model cannot differentiate whether the findings coexist or which is dominant, the probabilities and the lack of a referral flag do **not** settle the question. The appropriate next step is to obtain objective corroboration - serial 12-lead ECGs and cardiac biomarkers (troponin) to confirm or refute an acute MI, and if needed a bedside echocardiogram to assess wall-motion abnormalities and clarify any underlying bundle-branch block.\" | Advocate's recommendation for further testing based on model output. | **Supported** - The Fourth Universal Definition of Myocardial Infarction states that \"the ECG is an integral part of the diagnostic workup of patients with suspected MI… serial ECG acquisition can prov…[e]\" (i.e., serial ECGs are recommended to detect dynamic changes). It also emphasizes the need for \"objective corroboration\" with cardiac biomarkers. While the guideline does not explicitly mention conduction disturbances masking MI, the need for serial ECGs and troponin to resolve ambiguous ECG findings is directly endorsed. | Thygesen K et al., *Fourth Universal Definition of Myocardial Infarction* (2018), Circulation 138:e618-e651, p. 20. | Serial 12-lead ECGs and troponin measurement are guideline-supported next steps when an ECG model suggests MI but a concurrent conduction abnormality may confound interpretation. Echo may be added for wall-motion assessment, consistent with standard practice. |\n\n[System check: 2/2 guideline quotes found word-for-word in the retrieved passages; 1/1 cited sources match a retrieved passage. Relevance of the real quotes to their claims: 0 bear directly on the claim, 1 only on its topic (background, not support), 0 off-topic (give no weight). Topic only: 'the ECG is an integral part of the diagnostic workup of patients with ' for claim 'The ECG model outputs a high-probability MI (97.8 %) togethe'.]"
+  ],
+  "retrieved_context": "[ECG | Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 20]:\n27. ELECTROCARDIOGRAPHIC DETECTION OF MYOCARDIAL INFARCTION The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly (ie, target within 10 minutes) after first medical contact.47,147 Prehospital ECGs reduce the time to diagnosis and treatment, and can facilitate the triage of STEMI patients to hospitals with PCI capability if within the recommended time interval (120 minutes from STEMI diagnosis).46,148 Acute myocardial ischemia is often associated with dynamic changes in ECG waveform and serial ECG acquisition can prov...\n\n[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]:\nAHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances A Scientific Statement From the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society Endorsed by the International Society for Computerized Electrocardiology Borys Surawicz, MD, FAHA, FACC; Rory Childers, MD; Barbara J. Deal, MD, FACC; Leonard S. Gettes, MD, FAHA, FACC T he present article introduces the second part of “R...\n\n[XRAY | StatPearls (Internet): Cardiomegaly. NCBI Bookshelf, section: Differential Diagnosis]:\nDifferentials for cardiomegaly include disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (posteroanterior) chest x-ray. These include: Pericardial effusion Anterior mediastinal mass Prominent epicardial fat pad Mediastinal widening secondary to pulmonary/aortic pathology Expiratory radiograph AP projection Thymus tumor [37] Cardiac neoplasms Myocarditis\n\n[SKIN | Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 3]:\nColors visible under dermoscopy depend on the quan tity and location of keratin, blood, collagen, and mela nin. Accordingly, colors visualized include yellow, red, and white for keratin, blood, and collagen, respectively. Colors for melanin range from black and brown to gray and blue, depending on the location of melanin, in terms of depth, within the skin layers.34 Structures visible under dermoscopy have histo pathologic correlates (Online Appendix). The pres ence of specific structures permits the classification of a lesion as a melanocytic tumor (i.e., melanocytic nevus or melanoma). Common structures visualized in melanocytic lesions are provided in Table 421,22,35-39 and Figure 2. When a lesion has been determined to be mela nocytic, the next step is to determine if it is a nevus or a melanoma. Melanocytic nevi tend to manifest one of the symmetric patterns depicted in Figure 3, and mela nomas reveal at least one of the 10 melanoma-specific structures provided in Table 5.\n\n[ECG | StatPearls (Internet): Left Bundle Branch Block. NCBI Bookshelf, section: Evaluation]:\nIn a myocardial perfusion scan, true ischemic defects tend to be in the territories supplied by the coronary arteries (eg, anterior and lateral walls) rather than just the septum. Scan results should be interpreted in conjunction with clinical findings and other imaging modalities. Electrophysiological Study In patients with LBBB, an electrophysiological study (EPS) can provide information about the conduction system, specifically the HPS. This modality can help assess the risk of progression to a more advanced atrioventricular or complete heart block. EPS helps identify patients at high risk for sudden cardiac death who may benefit from implantable cardioverter-defibrillator (ICD) placement, especially in patients with unexplained syncope and evidence of conduction disease. The inducibility of sustained monomorphic ventricular tachycardia in patients with LBBB, especially those with structural heart disease, is an important finding that may warrant ICD placement. A His-to-ventricular interval of greater than 70 ms is indicative of significant conduction disease in the HPS.\n\n[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]:\nThe American Heart Association requests that this document be cited as follows: Surawicz B, Childers R, Deal B...",
+  "note": "before the moderate-mimic fix (CD 63.7% mimic was treated as about the lead -> round 2 -> referral)"
+ },
+ {
+  "case": "Sample 3",
+  "http": 200,
+  "seconds": 34,
+  "cnn": {
+   "ecg": [
+    [
+     "Ventricular Hypertrophy",
+     0.995,
+     "detected"
+    ],
+    [
+     "ST/T-wave Changes",
+     0.975,
+     "detected"
+    ],
+    [
+     "Myocardial Infarction",
+     0.149,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ],
+   "xray": [
+    [
+     "Pneumothorax (Collapsed Lung)",
+     0.032,
+     "unlikely"
+    ],
+    [
+     "Pulmonary Infiltration",
+     0.029,
+     "unlikely"
+    ],
+    [
+     "Pulmonary Nodule",
+     0.024,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     null
+    ]
+   ],
+   "dermoscopy": [
+    [
+     "Melanocytic Nevus",
+     0.934,
+     "detected"
+    ],
+    [
+     "Benign Keratosis-like Lesion",
+     0.025,
+     "unlikely"
+    ],
+    [
+     "Basal Cell Carcinoma",
+     0.017,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ]
+  },
+  "verdict": "Ventricular Hypertrophy",
+  "confidence": 0.99,
+  "open_questions": [
+   "C2: Polycythemia may cause voltage overload mimicking LVH (based on CBC: High Hemoglobin 19.2 g/dL)"
+  ],
+  "secondary": [
+   "ECG: ST/T-wave Changes (97.5%) - recommend echocardiography for structural confirmation",
+   "XRAY: No Finding (87.9%) - no immediate follow‑up",
+   "DERMOSCOPY: Melanocytic Nevus (93.4%) - recommend dermatology review if change",
+   "CBC: Polycythemia (elevated Hb/RBC/Hct) - recommend plasma volume assessment and erythropoietin level"
+  ],
+  "metrics": {
+   "rounds_used": 1,
+   "max_rounds": 2,
+   "challenges_raised": 2,
+   "challenges_from_system": 1,
+   "challenges_from_skeptic": 1,
+   "challenge_types": {
+    "mimic": 1,
+    "own": 1
+   },
+   "accepted": 0,
+   "rejected": 1,
+   "rejected_by_system_rule": 0,
+   "passed_to_clinician": 1,
+   "reopened_by_system_rule": 0,
+   "not_ruled": 0,
+   "carried_to_next_round": 0,
+   "resolved_in_later_rounds": 0,
+   "unresolved_at_end": 1,
+   "new_challenges_ignored": 0,
+   "verdict_after_round1": "Ventricular Hypertrophy",
+   "verdict_changed_after_round1": false,
+   "quotes_checked": 6,
+   "quotes_verified": 5,
+   "quotes_paraphrased": 1,
+   "quotes_not_found": 0,
+   "quotes_direct": 5,
+   "quotes_related_only": 1,
+   "quotes_irrelevant": 0,
+   "citations_checked": 2,
+   "citations_matched": 2,
+   "llm_calls": 4,
+   "backup_model_calls": 0,
+   "tokens_used": 11255
+  },
+  "challenge_log": [
+   {
+    "id": "C1",
+    "challenge": "ECG ST/T-wave Changes (97.5%) is also a strong output of the ECG model, and hypertrophy causes secondary repolarisation (ST/T) changes, so both labels may describe one process: is Ventricular Hypertrophy (99.5%) reliable as the lead, or do both conditions coexist?",
+    "based_on": "ECG: ST/T-wave Changes 97.5%",
+    "about_lead": true,
+    "ruling": "rejected",
+    "reason": "Guideline support shows ST/T changes are secondary to LVH; both outputs are independent but LVH remains lead",
+    "backed": true,
+    "finding_probability": 0.9747,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "mimic",
+    "likelihood": "Similar (97.5% vs lead 99.5%); independent outputs",
+    "source": "system"
+   },
+   {
+    "id": "C2",
+    "challenge": "Polycythemia may cause voltage overload mimicking LVH",
+    "based_on": "CBC: High Hemoglobin 19.2 g/dL",
+    "about_lead": false,
+    "ruling": "open",
+    "reason": "Evidence check inconclusive; further hematologic evaluation needed [System: passed to the clinician; the proposed explanation is not a condition the models report, so another debate round cannot settle it.]",
+    "backed": true,
+    "finding_probability": 0.0,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": "for the clinician",
+    "type": "own",
+    "likelihood": "n/a (blood count)",
+    "source": "skeptic"
+   }
+  ],
+  "quote_checks": [
+   {
+    "round": 1,
+    "quote": "high amplitudes of R waves in leads I, aVL, V5, and V6",
+    "claim": "The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).",
+    "label": "direct"
+   },
+   {
+    "round": 1,
+    "quote": "and deep S waves in leads V1 and V2.",
+    "claim": "The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).",
+    "label": "direct"
+   },
+   {
+    "round": 1,
+    "quote": "QRS changes on the ECG include high amplitudes of R waves in leads I, aVL, V5, and V6",
+    "claim": "The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).",
+    "label": "direct"
+   },
+   {
+    "round": 1,
+    "quote": "and deep S waves in the leads",
+    "claim": "The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).",
+    "label": "direct"
+   },
+   {
+    "round": 1,
+    "quote": "ST- and T-wave changes associated with hypertrophy",
+    "claim": "The ECG also shows ST- and T-wave abnormalities (97.5%) that may represent secondary repolarisation changes rather than primary ischemia.",
+    "label": "direct"
+   },
+   {
+    "round": 1,
+    "quote": "can be attributed to one of these factors.",
+    "claim": "The ECG also shows ST- and T-wave abnormalities (97.5%) that may represent secondary repolarisation changes rather than primary ischemia.",
+    "label": "related"
+   }
+  ],
+  "audit": "ECG shows Ventricular Hypertrophy with 99.5% probability, strong evidence; ST/T changes are secondary. No referral flags. Lead diagnosis set to ECG Ventricular Hypertrophy. Secondary findings include ST/T changes, normal chest X-ray, benign nevus. Recommend echocardiography, cardiology review, and lab follow‑up for polycythemia.",
+  "transcript": [
+   "Advocate: - **ECG:** Ventricular Hypertrophy - probability **99.5%** (Tier 1, urgent); also ST/T-wave Changes - probability **97.5%** (Tier 1, suggests possible ischemia but not classified as MI). Normality score **0.1%** indicates clear abnormality.  \n- **Laboratory CBC:** 4 of 13 values abnormal - High Hemoglobin **19.2 g/dL**, High RBC **6.4 M/µL**, High Hematocrit **57 %**, High Eosinophils **9 %** (Tier 2, indicates polycythemia/dehydration and eosinophilia).  \n- **Chest X-ray:** No acute cardiopulmonary abnormality - primary \"No Finding\" probability **87.9%** (Tier 3, predominantly normal). Minor differentials (pneumothorax 3.2%, infiltration 2.9%, nodule 2.4%) are low-probability watchlist items.  \n- **Dermoscopic image:** Melanocytic Nevus - probability **93.4%** (Tier 3, benign). Malignancy score **3.5%** (low concern).  \n\n**Next diagnostic steps**  \n1. Echocardiography to quantify ventricular wall thickness, assess outflow obstruction, and correlate ECG hypertrophy.  \n2. Repeat CBC with plasma volume assessment and serum erythropoietin to differentiate true polycythemia from dehydration.  \n3. Serum IgE and stool ova/parasite panel to explore eosinophilia.  \n4. Consider cardiology referral for further risk stratification given concurrent ST/T-wave changes.  \n5. No immediate repeat chest imaging required unless symptoms evolve.  \n\nLead diagnosis: Ventricular Hypertrophy",
+   "Skeptic: Challenges C1-C1 were selected by the system from the model outputs; 'Likelihood vs lead' is computed from the calibrated probabilities, not by the Skeptic.\n\n| ID | Type | Challenge | Based on | Likelihood vs lead | Skeptic's argument |\n|---|---|---|---|---|---|\n| C1 | Mimic (same model) | ECG ST/T-wave Changes (97.5%) is also a strong output of the ECG model, and hypertrophy causes secondary repolarisation (ST/T) changes, so both labels may describe one process: is Ventricular Hypertrophy (99.5%) reliable as the lead, or do both conditions coexist? | ECG: ST/T-wave Changes 97.5% | Similar (97.5% vs lead 99.5%); independent outputs | The ECG model gives Ventricular Hypertrophy 99.5% and ST/T-wave Changes 97.5%; both are high-probability, independent outputs. Because hypertrophy can produce secondary repolarisation abnormalities, the two labels may describe a single process. An echocardiogram is required to confirm true structural hypertrophy versus isolated repolarisation disturbance. |\n| C2 | Skeptic's own | Polycythemia (Hemoglobin 19.2 g/dL, RBC 6.4 M/µL, Hematocrit 57 %) | CBC shows high hemoglobin, RBC, hematocrit | n/a (blood count) | Elevated red cell mass can increase QRS voltage, mimicking ventricular hypertrophy on ECG; repeat CBC with plasma volume assessment and serum erythropoietin would clarify true polycythemia versus dehydration. |\n\nConclusion: While the ECG strongly suggests ventricular hypertrophy, the concurrent high-probability ST/T changes and marked polycythemia raise the possibility of voltage overload rather than true myocardial thickening. Prioritize echocardiography and targeted laboratory work to resolve these competing explanations before anchoring on hypertrophy alone.",
+   "Evidence-Checker: **Evidence-Checker Verdict**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source | Key Takeaway |\n|-------|----------------------------|---------------------|------------------|--------------|\n| 1. **The ECG shows left ventricular hypertrophy (LVH) with high probability (99.5%).** | Advocate (ECG model) | **Supported** - The retrieved guideline states that LVH on ECG is identified by \"high amplitudes of R waves in leads I, aVL, V5, and V6 … and deep S waves in leads V1 and V2.\" These are the classic ECG criteria for LVH and match the model's label. | [ECG | StatPearls (Internet): Left Ventricular Hypertrophy, Evaluation] - \"QRS changes on the ECG include high amplitudes of R waves in leads I, aVL, V5, and V6 … and deep S waves in the leads … V1 and V2.\" | The ECG finding of LVH is consistent with established ECG criteria; the model's high-probability label is clinically plausible. |\n| 2. **The ECG also shows ST- and T-wave abnormalities (97.5%) that may represent secondary repolarisation changes rather than primary ischemia.** | Advocate (ECG model) & Skeptic (interpretation) | **Supported** - The guideline notes that \"ST- and T-wave changes associated with hypertrophy … can be attributed to one of these factors.\" Thus, ST/T abnormalities are expected in LVH and do not necessarily indicate myocardial ischemia. | [ECG | Rautaharju PM et al., AHA/ACCF/HRS ECG recommendations Part IV, 2009] - \"ST- and T-wave changes associated with hypertrophy … can be attributed to one of these factors.\" | ST/T-wave changes are likely secondary to the LVH identified in Claim 1; they do not alone confirm ischemia. |\n| 3. **The marked polycythemia (Hb 19.2 g/dL, RBC 6.4 M/µL, Hct 57 %) could produce increased QRS voltage that mimics LVH on ECG.** | Skeptic (CBC interpretation) | **Inconclusive / Not covered by retrieved guidelines** - The provided sources contain no guidance on the effect of polycythemia on ECG voltage. General hematology knowledge acknowledges that high red-cell mass can increase QRS amplitude, but this is not addressed in the extracted guideline text. | Not covered by retrieved guidelines | While physiologically plausible, the claim cannot be confirmed or refuted from the supplied guideline excerpts; further hematologic evaluation is still warranted. |\n\n**Overall Assessment**\n\n- Claims 1 and 2 are directly supported by the ECG guideline excerpts, confirming that the model's high-probability LVH label and accompanying ST/T-wave changes are consistent with recognized ECG patterns of hypertrophy.\n- Claim 3, although a reasonable clinical hypothesis, lacks specific support in the retrieved guideline material; it remains an open differential that should be investigated with the recommended laboratory follow-up.\n\n[System check: 5/6 guideline quotes found word-for-word in the retrieved passages; 2/2 cited sources match a retrieved passage. Paraphrased, not word for word (content matches a passage): \"and deep S waves in leads V1 and V2.\". Relevance of the real quotes to their claims: 5 bear directly on the claim, 1 only on its topic (background, not support), 0 off-topic (give no weight). Topic only: 'can be attributed to one of these factors.' for claim 'The ECG also shows ST- and T-wave abnormalities (97.5%) that'.]"
+  ],
+  "retrieved_context": "[ECG | StatPearls (Internet): Left Ventricular Hypertrophy. NCBI Bookshelf, section: Evaluation]:\nElectrocardiography Electrocardiography (ECG) is the least expensive and most readily available test for diagnosing LVH. This condition can be diagnosed in about 1% to 5% of the general population and about one-third of patients with hypertension. The low sensitivity of ECG somewhat limits its clinical utility, but its specificity is relatively high. QRS changes on the ECG include high amplitudes of R waves in leads I, aVL, V5, and V6, which face towards the LV, and deep S waves in the leads that lie on the opposite side of the heart, including V1 and V2. The changes are often associated with ...\n\n[ECG | Rautaharju PM et al. AHA/ACCF/HRS ECG recommendations Part IV. Circulation 2009;119:e241-e250, p. 4]:\nInterpreting isolated T-wave abnormalities is difficult and often the source of ambiguous and inaccurate statements. The inappropriate diagnoses of myocardial ischemia and infarction are common errors. As indicated above, ST- and T-wave abnormalities that are secondary to abnormalities in ventricular conduction should be labeled as such. ST- and T-wave changes associated with hypertrophy, hypokalemia, and drugs can be attributed to one of these factors. Giant T-wave inversion is usually limited to one of several entities, including hypertrophic cardiomyopathies, non–ST-segment elevation myocar...\n\n[XRAY]: No guideline passage was relevant enough for 'No Finding chest X-ray'.\n\n[SKIN | Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 3]:\nColors visible under dermoscopy depend on the quan tity and location of keratin, blood, collagen, and mela nin. Accordingly, colors visualized include yellow, red, and white for keratin, blood, and collagen, respectively. Colors for melanin range from black and brown to gray and blue, depending on the location of melanin, in terms of depth, within the skin layers.34 Structures visible under dermoscopy have histo pathologic correlates (Online Appendix). The pres ence of specific structures permits the classification of a lesion as a melanocytic tumor (i.e., melanocytic nevus or melanoma). Common structures visualized in melanocytic lesions are provided in Table 421,22,35-39 and Figure 2. When a lesion has been determined to be mela nocytic, the next step is to determine if it is a nevus or a melanoma. Melanocytic nevi tend to manifest one of the symmetric patterns depicted in Figure 3, and mela nomas reveal at least one of the 10 melanoma-specific structures provided in Table 5."
+ },
+ {
+  "case": "Sample 1",
+  "http": 200,
+  "seconds": 64,
+  "cnn": {
+   "ecg": [
+    [
+     "Myocardial Infarction",
+     0.978,
+     "detected"
+    ],
+    [
+     "Conduction Disturbance",
+     0.637,
+     "detected"
+    ],
+    [
+     "Ventricular Hypertrophy",
+     0.156,
+     "watchlist"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ],
+   "xray": [
+    [
+     "Cardiomegaly (Enlarged Heart)",
+     0.72,
+     "detected"
+    ],
+    [
+     "Atelectasis (Lung Collapse)",
+     0.03,
+     "unlikely"
+    ],
+    [
+     "Pulmonary Infiltration",
+     0.008,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     null
+    ]
+   ],
+   "dermoscopy": [
+    [
+     "Melanocytic Nevus",
+     0.987,
+     "detected"
+    ],
+    [
+     "Benign Keratosis-like Lesion",
+     0.004,
+     "unlikely"
+    ],
+    [
+     "Dermatofibroma",
+     0.004,
+     "unlikely"
+    ],
+    [
+     "abstain",
+     false
+    ]
+   ]
+  },
+  "verdict": "Myocardial Infarction",
+  "confidence": 0.97,
+  "open_questions": [],
+  "secondary": [
+   "XRAY: Cardiomegaly (72.0%) - recommended echocardiography",
+   "ECG: Conduction Disturbance (63.7%) - repeat ECG and echo",
+   "DERMOSCOPY: Melanocytic Nevus (98.7%) - dermatology review if change",
+   "ECG: Ventricular Hypertrophy (15.6%) - assess with echo",
+   "LABS: 3 CBC values out of range (High MCHC 35.7 %, Low Lymphocytes 18 %, Low Monocytes 1 %) - repeat CBC and interpret with the clinical picture"
+  ],
+  "metrics": {
+   "rounds_used": 1,
+   "max_rounds": 2,
+   "challenges_raised": 2,
+   "challenges_from_system": 2,
+   "challenges_from_skeptic": 0,
+   "challenge_types": {
+    "mimic": 1,
+    "watch-list": 1
+   },
+   "accepted": 2,
+   "rejected": 0,
+   "rejected_by_system_rule": 0,
+   "passed_to_clinician": 0,
+   "reopened_by_system_rule": 0,
+   "not_ruled": 0,
+   "carried_to_next_round": 0,
+   "resolved_in_later_rounds": 0,
+   "unresolved_at_end": 0,
+   "new_challenges_ignored": 0,
+   "verdict_after_round1": "Myocardial Infarction",
+   "verdict_changed_after_round1": false,
+   "quotes_checked": 1,
+   "quotes_verified": 1,
+   "quotes_paraphrased": 0,
+   "quotes_not_found": 0,
+   "quotes_direct": 0,
+   "quotes_related_only": 1,
+   "quotes_irrelevant": 0,
+   "citations_checked": 3,
+   "citations_matched": 3,
+   "llm_calls": 4,
+   "backup_model_calls": 0,
+   "tokens_used": 11482
+  },
+  "challenge_log": [
+   {
+    "id": "C1",
+    "challenge": "ECG Conduction Disturbance (63.7%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (97.8%) reliable as the lead, or do both conditions coexist?",
+    "based_on": "ECG: Conduction Disturbance 63.7%",
+    "about_lead": false,
+    "ruling": "accepted",
+    "reason": "probability 63.7% (moderate) and mimic concern",
+    "backed": true,
+    "finding_probability": 0.6367,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "mimic",
+    "likelihood": "Lower (63.7% vs lead 97.8%); independent outputs",
+    "source": "system"
+   },
+   {
+    "id": "C2",
+    "challenge": "ECG Ventricular Hypertrophy (15.6%) is on the watch-list (the model cannot rule it out): does it need its own diagnostic follow-up?",
+    "based_on": "ECG: Ventricular Hypertrophy 15.6%",
+    "about_lead": false,
+    "ruling": "accepted",
+    "reason": "watch‑list finding 15.6% (low confidence)",
+    "backed": true,
+    "finding_probability": 0.156,
+    "round_ruled": 1,
+    "carried": false,
+    "system_rule": null,
+    "type": "watch-list",
+    "likelihood": "Lower (15.6% vs lead 97.8%)",
+    "source": "system"
+   }
+  ],
+  "quote_checks": [
+   {
+    "round": 1,
+    "quote": "The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly.",
+    "claim": "An ECG showing Myocardial Infarction (97.8 % probability) is sufficient to label the patient as having an MI and to trigger urgent work-up.",
+    "label": "related"
+   }
+  ],
+  "audit": "ECG shows Myocardial Infarction with 97.8% probability, strong evidence for urgent cardiac evaluation. Conduction disturbance and possible hypertrophy may confound ECG interpretation, so echo and repeat ECG are recommended. Chest X-ray cardiomegaly and dermoscopic nevus are noted but not urgent.",
+  "transcript": [
+   "Advocate: - **ECG:** Myocardial Infarction - probability **97.8%** (Primary Diagnosis); Normality Score **0.2%** indicating clear abnormality.  \n  - Tier: Urgent.  \n  - Related finding: Conduction Disturbance (63.7%) may coexist but does not diminish the MI probability.  \n\n- **Chest X-ray:** Cardiomegaly (Enlarged Heart) - probability **72.0%** (Primary Diagnosis); Normality Score **26.1%** (borderline, warrants correlation).  \n  - Tier: Moderate.  \n  - May be secondary to chronic cardiac remodeling; independent of the acute ECG finding.  \n\n- **Dermoscopic image:** Melanocytic Nevus - probability **98.7%** (Primary Diagnosis); Malignancy score **0.4%**.  \n  - Tier: Benign.  \n  - Unrelated to cardiac findings.  \n\n- **Laboratory CBC:** 3 of 13 values abnormal:  \n  - High MCHC **35.7%** (ref 31.5-34.5) - possible spherocytosis or artefact.  \n  - Low Lymphocytes **18%** (ref 20-40) - lymphopenia.  \n  - Low Monocytes **1%** (ref 2-10) - monocytopenia.  \n  - Tier: Low clinical urgency; may reflect stress response to cardiac event.  \n\n**Next diagnostic steps**  \n- Immediate cardiology consultation with bedside echocardiography to assess wall motion, ejection fraction, and possible complications of MI.  \n- Serial high-sensitivity troponin measurements to confirm myocardial injury and determine timing.  \n- Repeat 12-lead ECG to evaluate for evolving changes or conduction abnormalities.  \n- Consider coronary CT angiography or invasive coronary angiography based on cardiology assessment.  \n- Review CBC abnormalities in context of acute stress; repeat CBC after stabilization if clinically indicated.  \n\nLead diagnosis: Myocardial Infarction",
+   "Skeptic: Challenges C1-C2 were selected by the system from the model outputs; 'Likelihood vs lead' is computed from the calibrated probabilities, not by the Skeptic.\n\n| ID | Type | Challenge | Based on | Likelihood vs lead | Skeptic's argument |\n|---|---|---|---|---|---|\n| C1 | Mimic (same model) | ECG Conduction Disturbance (63.7%) is also a strong output of the ECG model, and a conduction disturbance such as bundle branch block can mimic or mask infarction patterns: is Myocardial Infarction (97.8%) reliable as the lead, or do both conditions coexist? | ECG: Conduction Disturbance 63.7% | Lower (63.7% vs lead 97.8%); independent outputs | Conduction Disturbance 63.7% may mask MI ST-segment changes; a bundle branch block can produce pseudo-infarct patterns. A repeat ECG with right-precordial leads or a bedside echo is needed to separate them. |\n| C2 | Watch-list | ECG Ventricular Hypertrophy (15.6%) is on the watch-list (the model cannot rule it out): does it need its own diagnostic follow-up? | ECG: Ventricular Hypertrophy 15.6% | Lower (15.6% vs lead 97.8%) | Ventricular Hypertrophy 15.6% on watch-list could explain QRS widening and ST-segment shifts, influencing MI interpretation. An echocardiogram assessing wall thickness would clarify its presence and relevance. |\n\nConclusion: While the model strongly flags MI, the concurrent conduction disturbance and possible hypertrophy could confound ECG interpretation; targeted imaging (echo) and repeat ECG are essential before committing to an MI-focused pathway.",
+   "Evidence-Checker: **Evidence-Checker Summary**\n\n| Claim | Origin (Advocate / Skeptic) | Evidence Assessment | Guideline Source | Key Takeaway |\n|-------|----------------------------|---------------------|------------------|--------------|\n| 1. **An ECG showing Myocardial Infarction (97.8 % probability) is sufficient to label the patient as having an MI and to trigger urgent work-up.** | Advocate (primary diagnosis) | **Supported** - The Fourth Universal Definition of MI states that \"The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly.\" This confirms that a high-probability ECG finding of MI is a valid trigger for urgent evaluation. | [ECG | Thygesen K et al., Fourth Universal Definition of Myocardial Infarction (2018), p. 20] | The ECG alone can justify urgent cardiology referral, serial troponins and repeat ECG, as recommended. |\n| 2. **A concurrent Conduction Disturbance (63.7 %) may mask or mimic infarction patterns, so the MI diagnosis is unreliable without further testing.** | Skeptic (C1) | **Not covered by retrieved guidelines** - The provided ECG guidelines discuss the role of the ECG in MI detection but do not address the specific issue of bundle-branch block or other conduction disturbances masking MI. Therefore the claim cannot be confirmed or refuted from the cited sources. | Not covered by retrieved guidelines | Clinicians should be aware of this possibility, but the guideline excerpt does not provide explicit guidance; echo or repeat ECG remains prudent. |\n| 3. **Chest-X-ray evidence of Cardiomegaly (72 % probability) represents chronic cardiac remodeling and is independent of the acute ECG finding.** | Advocate (secondary diagnosis) | **Inconclusive / Not addressed** - The X-ray reference lists differential diagnoses for an enlarged cardiac silhouette (e.g., pericardial effusion, mediastinal mass, myocarditis) but does not state that cardiomegaly necessarily reflects chronic remodeling or that it is independent of an acute MI. No guideline statement links cardiomegaly to chronic remodeling in this context. | [XRAY | StatPearls, Cardiomegaly, section: Differential Diagnosis] | The finding warrants further evaluation (e.g., echocardiography) but the guideline does not confirm the claim of chronic remodeling or independence from the acute ECG result. |\n\n**Overall Assessment**\n\n- The **primary ECG claim** of MI is **supported** by the universal definition guideline and justifies urgent cardiac work-up.\n- The **skeptic's concern** about conduction disturbance masking MI is **not addressed** in the extracted guideline text; clinicians should consider it clinically, but the guideline does not confirm or deny the claim.\n- The **cardiomegaly interpretation** lacks specific guideline support; it remains an **inconclusive** observation that should be investigated further with imaging.\n\n[System check: 1/1 guideline quotes found word-for-word in the retrieved passages; 3/3 cited sources match a retrieved passage. Relevance of the real quotes to their claims: 0 bear directly on the claim, 1 only on its topic (background, not support), 0 off-topic (give no weight). Topic only: 'The ECG is an integral part of the diagnostic workup of patients with ' for claim 'An ECG showing Myocardial Infarction (97.8 % probability) is'.]"
+  ],
+  "retrieved_context": "[ECG | Thygesen K et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138:e618-e651, p. 20]:\n27. ELECTROCARDIOGRAPHIC DETECTION OF MYOCARDIAL INFARCTION The ECG is an integral part of the diagnostic workup of patients with suspected MI, and should be acquired and interpreted promptly (ie, target within 10 minutes) after first medical contact.47,147 Prehospital ECGs reduce the time to diagnosis and treatment, and can facilitate the triage of STEMI patients to hospitals with PCI capability if within the recommended time interval (120 minutes from STEMI diagnosis).46,148 Acute myocardial ischemia is often associated with dynamic changes in ECG waveform and serial ECG acquisition can prov...\n\n[ECG | Surawicz B et al. AHA/ACCF/HRS ECG recommendations Part III. Circulation 2009;119:e235-e240, p. 1]:\nAHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the Electrocardiogram Part III: Intraventricular Conduction Disturbances A Scientific Statement From the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society Endorsed by the International Society for Computerized Electrocardiology Borys Surawicz, MD, FAHA, FACC; Rory Childers, MD; Barbara J. Deal, MD, FACC; Leonard S. Gettes, MD, FAHA, FACC T he present article introduces the second part of “R...\n\n[XRAY | StatPearls (Internet): Cardiomegaly. NCBI Bookshelf, section: Differential Diagnosis]:\nDifferentials for cardiomegaly include disorders that can result in an enlarged cardiomediastinal silhouette on a frontal (posteroanterior) chest x-ray. These include: Pericardial effusion Anterior mediastinal mass Prominent epicardial fat pad Mediastinal widening secondary to pulmonary/aortic pathology Expiratory radiograph AP projection Thymus tumor [37] Cardiac neoplasms Myocarditis\n\n[SKIN | Marghoob AA, Usatine RP, Jaimes N. Dermoscopy for the Family Physician. Am Fam Physician 2013;88(7):441-450, p. 3]:\nColors visible under dermoscopy depend on the quan tity and location of keratin, blood, collagen, and mela nin. Accordingly, colors visualized include yellow, red, and white for keratin, blood, and collagen, respectively. Colors for melanin range from black and brown to gray and blue, depending on the location of melanin, in terms of depth, within the skin layers.34 Structures visible under dermoscopy have histo pathologic correlates (Online Appendix). The pres ence of specific structures permits the classification of a lesion as a melanocytic tumor (i.e., melanocytic nevus or melanoma). Common structures visualized in melanocytic lesions are provided in Table 421,22,35-39 and Figure 2. When a lesion has been determined to be mela nocytic, the next step is to determine if it is a nevus or a melanoma. Melanocytic nevi tend to manifest one of the symmetric patterns depicted in Figure 3, and mela nomas reveal at least one of the 10 melanoma-specific structures provided in Table 5."
+ }
+]

@@ -221,7 +221,9 @@ def evidence_checker_node(state: DiagnosticState):
             "3. Cite ONLY the passages inside <context>, using their bracketed source and page exactly as written "
             "(e.g. [NICE NG12 (2015, updated 2026), 1.7 Skin cancers, p. 29]). Never name a guideline, society, "
             "year or page that does not appear in <context>. Put guideline wording in double quotes only when it is "
-            "copied word for word from <context>: every quote is checked against the passages by the system. A line "
+            "copied word for word from <context> and bears on that claim: the system checks every quote against the "
+            "passages and for relevance to its claim, and a quote that is only about the topic is not support. "
+            "A line "
             "saying no relevant passage was found means there is no guideline text for that modality. If no passage "
             "addresses a claim, write 'Not covered by retrieved guidelines' in the source column and judge it from "
             "general clinical knowledge.")

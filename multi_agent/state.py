@@ -188,6 +188,8 @@ class ModeratorVerdict(ModeratorDecision):
     challenge_log: List[Dict[str, Any]] = Field(default_factory=list,
                                                 description="Every Skeptic challenge with its final ruling, set in code")
     debate_metrics: Dict[str, Any] = Field(default_factory=dict, description="Debate statistics, set in code")
+    quote_checks: List[Dict[str, Any]] = Field(default_factory=list,
+                                               description="Each guideline quote with its claim and relevance label")
 
 
 class DiagnosticState(TypedDict):
@@ -199,6 +201,10 @@ class DiagnosticState(TypedDict):
     verdict: Optional[ModeratorVerdict]
     # Every Skeptic challenge with its latest ruling (replaced by the Moderator each round), see nodes/moderator.py
     challenges: Optional[List[Dict[str, Any]]]
+    # Round-1 challenges: the system's candidates (challenges.py) plus the Skeptic's own, with type and likelihood
+    skeptic_challenges: Optional[List[Dict[str, Any]]]
+    # The finding the Advocate put forward as the lead diagnosis (label, p, modality), read in code
+    lead_finding: Optional[Dict[str, Any]]
     # Final verdict text after round 1, to report whether later rounds changed it
     round1_verdict: Optional[str]
     # One entry per LLM call: {agent, round, model, tokens}

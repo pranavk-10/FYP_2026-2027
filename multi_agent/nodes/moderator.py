@@ -3,10 +3,13 @@ Moderator: rules on every Skeptic challenge, decides in code whether another rou
 verdict.
 
 Debate protocol (the rules in code, not left to the LLM):
-1. Round 1: the Skeptic numbers its challenges (C1, C2, ...). The Moderator rules on each one: accepted, rejected
-   or open. 'Open' is only allowed for a challenge that rests on a finding the models reported (detected or
-   watch-list tier, probability >= 0.40, a referral flag, or an out-of-range blood count); a speculative open
-   challenge is rejected by the system rule.
+1. Round 1: the system builds the challenges from the model outputs (challenges.py: mimic, ranking, referral,
+   grounding, watch-list) with their likelihood; the Skeptic argues them and may add one of its own (C1, C2, ...).
+   The Moderator rules on each one: accepted, rejected or open. For system challenges the finding, type and
+   whether it concerns the lead come from code. 'Open' is only allowed for a challenge that rests on a finding the
+   models reported (detected or watch-list tier, probability >= 0.40, a referral flag, or an out-of-range blood
+   count); a speculative open challenge is rejected by the system rule. An open ranking or watch-list challenge
+   goes to the clinician (more debate cannot settle it); an open grounding challenge is accepted.
 2. Another round is held only if a challenge is open. At most MAX_CARRIED questions are carried, questions about
    the lead diagnosis first. In that round the agents may address only those questions; new challenges are
    ignored.
@@ -210,22 +213,60 @@ def _probability_only_rejection(c, verdict, input_data):
     return strong_alt and bool(_COMPARISON.search(reason)) and not _REAL_GROUND.search(reason)
 
 
-def _first_round_rulings(verdict, debate_history, input_data):
+def _raised(state):
+    """{ID: challenge dict} for round 1: the Skeptic node's list (system candidates + own), or for older transcripts
+    the IDs parsed from the Skeptic's text."""
+    listed = state.get("skeptic_challenges")
+    if listed is not None:
+        return {c["id"]: c for c in listed}
+    return {cid: {"id": cid, "challenge": text} for cid, text in _skeptic_challenges(state["debate_history"]).items()}
+
+
+# Open rulings that another round cannot settle, by challenge type (see challenges.py)
+NOT_FOR_ANOTHER_ROUND = {
+    "ranking": "which of two reported findings in different organ systems leads is an urgency judgement for the "
+               "clinician; both stay in the report",
+    "watch-list": "a watch-list finding is settled by its own diagnostic test, not by further debate",
+}
+
+
+def _first_round_rulings(verdict, raised, input_data):
     """Round 1: every Skeptic challenge with its ruling; speculative 'open' rulings rejected by rule; the strongest
-    open questions marked as carried into the next round."""
-    raised = _skeptic_challenges(debate_history)
+    open questions marked as carried into the next round. For challenges the system built (challenges.py) the
+    type, the finding it rests on, whether it concerns the lead, and the likelihood come from code, not the LLM."""
     challenges, seen = [], set()
     for r in verdict.challenge_rulings:
         cid = _norm_id(r.id)
-        if cid in seen:
-            continue
+        if cid in seen or (raised and cid not in raised):
+            continue                    # a duplicate, or an ID the Skeptic never raised
         seen.add(cid)
-        backed, p = _backing(r.based_on, input_data)
+        src = raised.get(cid) or {}
+        from_system = src.get("source") == "system"
+        based_on = src["based_on"] if from_system else (r.based_on or src.get("based_on") or "")
+        backed, p = _backing(based_on, input_data)
         text = re.sub(r"^\s*C\d+\s*[:.)-]\s*", "", r.challenge or "")
-        c = {"id": cid, "challenge": text, "based_on": r.based_on, "about_lead": bool(r.about_lead),
+        if from_system:
+            text = src["challenge"]
+        c = {"id": cid, "challenge": text, "based_on": based_on,
+             "about_lead": src["about_lead"] if from_system else bool(r.about_lead),
              "ruling": r.ruling, "reason": r.reason, "backed": backed, "finding_probability": round(p, 4),
-             "round_ruled": 1, "carried": False, "system_rule": None}
-        if c["ruling"] == "open" and not backed:
+             "round_ruled": 1, "carried": False, "system_rule": None, "type": src.get("type"),
+             "likelihood": src.get("likelihood"), "source": src.get("source")}
+        if c["type"] == "grounding" and c["ruling"] == "open":
+            # the grounding rule is not up for debate: wording the models do not support gets no weight
+            c["ruling"] = "accepted"
+            c["system_rule"] = "grounding rule"
+            c["reason"] += (" [System: accepted; features the models do not report are given no weight "
+                            "(grounding rule).]")
+        elif c["ruling"] == "open" and (c["type"] in NOT_FOR_ANOTHER_ROUND or
+                                        (c["type"] == "mimic" and not c["about_lead"])):
+            why = NOT_FOR_ANOTHER_ROUND.get(c["type"]) or (
+                "the alternative is a moderate (< 0.70) output that cannot overturn the strong lead; serial ECG or "
+                "imaging checks it, not further debate")
+            c["about_lead"] = False
+            c["system_rule"] = "for the clinician"
+            c["reason"] += f" [System: passed to the clinician; {why}.]"
+        elif c["ruling"] == "open" and not backed:
             c["ruling"] = "rejected"
             c["system_rule"] = "not backed by a reported model finding"
             c["reason"] = (f"{c['reason']} [System: rejected; an open question must rest on a reported model "
@@ -245,12 +286,14 @@ def _first_round_rulings(verdict, debate_history, input_data):
                            "condition the models report, so another debate round cannot settle it.]")
         challenges.append(c)
     # challenges the Skeptic raised but the Moderator did not rule on are reported, not silently dropped
-    for cid, text in raised.items():
+    for cid, src in raised.items():
         if cid not in seen:
-            challenges.append({"id": cid, "challenge": text, "based_on": "", "about_lead": False,
-                               "ruling": "not ruled", "reason": "The Moderator gave no ruling on this challenge.",
+            challenges.append({"id": cid, "challenge": src.get("challenge", ""), "based_on": src.get("based_on", ""),
+                               "about_lead": False, "ruling": "not ruled",
+                               "reason": "The Moderator gave no ruling on this challenge.",
                                "backed": False, "finding_probability": 0.0, "round_ruled": None, "carried": False,
-                               "system_rule": None})
+                               "system_rule": None, "type": src.get("type"), "likelihood": src.get("likelihood"),
+                               "source": src.get("source")})
     open_ = sorted((c for c in challenges if c["ruling"] == "open" and c["system_rule"] != "for the clinician"),
                    key=lambda c: (not c["about_lead"], -c["finding_probability"]))
     for i, c in enumerate(open_):
@@ -323,6 +366,10 @@ def _metrics(state, challenges, verdict, current_round, calls, ignored_total):
         "rounds_used": current_round,
         "max_rounds": state.get("max_rounds", 2),
         "challenges_raised": len(challenges),
+        "challenges_from_system": sum(c.get("source") == "system" for c in challenges),
+        "challenges_from_skeptic": sum(c.get("source") == "skeptic" for c in challenges),
+        "challenge_types": {t: sum(c.get("type") == t for c in challenges)
+                            for t in dict.fromkeys(c.get("type") for c in challenges if c.get("type"))},
         "accepted": count("accepted"),
         "rejected": count("rejected"),
         "rejected_by_system_rule": sum(c.get("system_rule") == "not backed by a reported model finding"
@@ -341,6 +388,9 @@ def _metrics(state, challenges, verdict, current_round, calls, ignored_total):
         "quotes_verified": sum(c.get("quotes_verified", 0) for c in checks),
         "quotes_paraphrased": sum(len(c.get("quotes_paraphrased", [])) for c in checks),
         "quotes_not_found": sum(len(c.get("quotes_not_found", [])) for c in checks),
+        "quotes_direct": sum(c.get("quotes_direct", 0) for c in checks),
+        "quotes_related_only": sum(c.get("quotes_related", 0) for c in checks),
+        "quotes_irrelevant": sum(c.get("quotes_irrelevant", 0) for c in checks),
         "citations_checked": sum(c.get("citations_checked", 0) for c in checks),
         "citations_matched": sum(c.get("citations_matched", 0) for c in checks),
         "llm_calls": len(calls),
@@ -445,6 +495,15 @@ def _ruling_rules(current_round, max_rounds, questions, raised_ids=()):
             "5. CHALLENGE RULINGS. The Skeptic numbered its challenges (C1, C2, ...). Return one challenge_rulings "
             "entry for EVERY ID" + (f" - exactly {len(raised_ids)}: {', '.join(raised_ids)}, including any bullet "
             "after the table" if raised_ids else "") + ":\n" + definitions +
+            "   The challenge types in the Skeptic's table were set by the system: Mimic (another output of the same "
+            "multi-label model): accepted if the lead stands but must be reported as possibly confounded (add the "
+            "finding and its confirmatory tests); rejected if the two are independent and both are reported; open "
+            "only if the doubt is strong enough that you would not name the lead without settling it. Ranking (a strong "
+            "finding in another organ system): decide it now - accepted if it should lead or be co-primary, "
+            "rejected if it stays a secondary finding (it is reported either way). Watch-list: accepted means its "
+            "diagnostic follow-up goes into secondary_findings. Referral flag: accepted means that finding is "
+            "treated as low-confidence. Grounding: accepted means the wording gets no weight. 'Likelihood vs lead' "
+            "was computed from the probabilities; use it, do not recompute it.\n"
             f"   The system holds another round only for open questions (at most {MAX_CARRIED}). If a question "
             f"about the lead diagnosis is still open at round {max_rounds}, the system refers the case to a "
             "specialist. So mark open only what another round of evidence could genuinely settle.")
@@ -462,6 +521,7 @@ def moderator_node(state):
     input_data = state.get("input_data", {})
     patient_summary = format_patient_summary(input_data)
     questions = carried_questions(state.get("challenges")) if current_round > 1 else []
+    raised = _raised(state) if not questions else {}
 
     system_prompt = f"""
     You are the Senior Clinical Moderator chairing a Multidisciplinary Medical Team.
@@ -491,10 +551,12 @@ def moderator_node(state):
     4. Set final_verdict to '{REFERRAL}' only when: the lead finding is below 0.70 or has a
        Model referral flag, or two strong findings give conflicting answers about the same organ system.
        Still fill secondary_findings in that case.
-    {_ruling_rules(current_round, max_rounds, questions, list(_skeptic_challenges(state["debate_history"])))}
+    {_ruling_rules(current_round, max_rounds, questions, list(raised))}
     6. confidence_score must not exceed the model's calibrated probability for the final_verdict diagnosis.
     7. Give no weight to arguments that rely on image features not listed in the patient summary, or to quotes and
-       citations that the '[System check: ...]' line marks as not found in the retrieved passages.
+       citations that the '[System check: ...]' line marks as not found in the retrieved passages or off-topic.
+       Count a guideline quote as support for a claim only if the check says it bears directly on the claim; a
+       quote marked 'topic only' is background and does not make the claim 'Supported'.
        Provide an articulate audit_trail: clinical rationale, which arguments prevailed, and recommended next steps.
 
     {GROUNDING_RULE}
@@ -517,7 +579,7 @@ def moderator_node(state):
     if questions:
         challenges, ignored = _later_round_rulings(verdict, state.get("challenges"), current_round)
     else:
-        challenges, _ = _first_round_rulings(verdict, state["debate_history"], input_data)
+        challenges, _ = _first_round_rulings(verdict, raised, input_data)
         ignored = 0
     ignored_total = (state.get("ignored_challenges") or 0) + ignored
 
@@ -538,4 +600,6 @@ def moderator_node(state):
     state_for_metrics = dict(state, round1_verdict=update.get("round1_verdict", state.get("round1_verdict")))
     verdict.debate_metrics = _metrics(state_for_metrics, challenges, verdict, current_round, calls, ignored_total)
     verdict.challenge_log = challenges
+    verdict.quote_checks = [{"round": c.get("round"), "quote": d["quote"], "claim": d["claim"], "label": d["label"]}
+                            for c in state.get("evidence_checks") or [] for d in c.get("quote_relevance") or []]
     return update

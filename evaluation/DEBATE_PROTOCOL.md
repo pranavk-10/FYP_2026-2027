@@ -114,3 +114,94 @@ resolved in round 2, unresolved at the end, new challenges ignored, whether the 
 quotes checked / verified / paraphrased / not found, citations checked / matched, LLM calls, backup-model calls and
 tokens used. `challenge_log` lists every challenge with its ruling, reason, the finding it rests on and the round
 it was decided in.
+
+## Version 3 (2026-12-06, third session): challenges built in code, quote relevance
+
+Code: `multi_agent/challenges.py` (new), `nodes/skeptic.py`, `nodes/moderator.py`, `nodes/advocate.py`,
+`verification.py`. Raw output: `evaluation/results/debate_v3_tests.json`.
+
+### 1. The system chooses the Skeptic's challenges
+
+**Problem.** The Skeptic chose its own challenges and rated their likelihood itself. On the random case it rated
+an MI at 39.7% "Higher" than the 92.7% lead and never asked whether a melanoma at 73.2% should lead.
+
+**Now.** Before the Skeptic runs, `challenges.py` reads the model outputs and the Advocate's lead (the Advocate
+ends with a `Lead diagnosis:` line) and builds up to 4 challenges, in this priority order:
+
+| Type | When | Concerns the lead? | If left open |
+|---|---|---|---|
+| Referral flag | a model raised its referral flag | yes, if it is the lead's model | normal rules |
+| Mimic | another detected or >= 0.70 output of the same multi-label model (ECG, X-ray), with the known reason one can mimic or mask the other | only if the alternative is >= 0.70 | strong: round 2; moderate: passed to the clinician |
+| Ranking | a strong (>= 0.70), non-benign finding in a different organ system | yes | passed to the clinician (an urgency judgement) |
+| Grounding | the Advocate stated image features the models do not output, called the MI acute, or named a treatment | no | accepted (wording gets no weight) |
+| Watch-list | a finding in the model's watch-list tier (at most 2) | no | passed to the clinician (settled by a test) |
+
+"Likelihood vs lead" is computed in code from the calibrated probabilities (Higher / Similar / Lower, 10-point
+margin), e.g. "Lower (39.7% vs lead 92.7%)". The Skeptic LLM argues each challenge in one line (it may say "Weak:")
+and may add one of its own, which must rest on a reported finding (two if the system found nothing). The system
+writes the Skeptic's table. For system challenges, the Moderator's ruling is combined with the type, the finding
+and the lead flag set in code; rulings on IDs the Skeptic never raised are ignored.
+
+### 2. Quote relevance
+
+**Problem.** The quote check confirmed that a quote exists in the retrieved passages, not that it supports the claim:
+"Dermatoscopy should always be used in the clinical assessment of skin tumors" counted as support for "the lesion
+is a melanoma and warrants biopsy".
+
+**Now.** Every real quote (verified or paraphrased) is paired with its claim (same table row) and labelled:
+
+| Label | Rule (`verification.relevance_label`) | Effect |
+|---|---|---|
+| direct | claim only states a model result: the quote names the method (ECG, radiograph, dermoscopy, QRS/leads); claim links two conditions: the quote names the same two; other claims: the quote contains >= 20% of the claim's key terms | counts as guideline support |
+| related | same topic but does not address the claim, or a document title | background only; the Moderator is told it does not make a claim "Supported" |
+| irrelevant | the quote names only other conditions than the claim | no weight |
+
+**Evaluation** (`evaluation/quote_relevance_eval.py`, labels in `evaluation/quote_relevance_labels.json`, labelled
+by the team with Claude, not by a clinician):
+
+| Test | Pairs | 3-class accuracy | Direct vs not | Precision of "direct" |
+|---|---|---|---|---|
+| Real pairs from saved debates, leave-one-out | 84 | 88.1% | 91.7% | 100% |
+| Constructed mismatches (claim and quote about different conditions) | 20 | 100% | 100% | - |
+| Fresh pairs from today's live runs, labelled before scoring | 20 | 95% | 95% | 100% |
+| Baseline: e5 embedding similarity alone (leave-one-out) | 104 | - | 72.1% (majority class 54.8%, AUROC 0.775) | - |
+
+Every error leaves out support rather than adding it (a direct quote called "related"); no unrelated quote was
+counted as support. The knowledge base's embedding did not separate the labels (its scores are compressed), so the
+rule makes no embedding call. Caveat: the rule's word lists were written while reading the 84 pairs, which is why
+the fresh test matters; it is small (20 pairs) and many of its quotes repeat earlier ones.
+
+**Finding on the saved debates (v2 runs):** of 48 distinct quote-claim pairs, only 18 bear directly on their claim;
+29 are topic-only and 1 is off-topic. In the live runs below, the random case's quotes were all topic-only
+(including the dermatoscopy quote), while Sample 3's ECG-criteria quotes were mostly direct. (The live-run counts
+in the table were recorded before a fix found in the app check: a fragment of a longer quote cited for the same
+claim is now counted once. In the app run of Sample 1 the list showed one guideline sentence three times, whole and
+as two fragments; after the fix that run counts 2 topic-only quotes instead of 4.)
+
+### Live runs (gpt-oss-120b)
+
+| Case | Rounds | Challenges (system / own) | Verdict | Quotes word-for-word | Quotes direct / topic / off | Citations | Tokens |
+|---|---|---|---|---|---|---|---|
+| Random: 2:1 AV block, lobar pneumonia, melanoma, iron deficiency | 1 | ranking, 2 watch-list (3 / 0) | Conduction Disturbance 0.92; melanoma + biopsy in secondary findings | 5/5 | 0 / 4 / 0 | 4/4 | 12.6k |
+| STEMI + referred skin | 2 | mimic, referral (2 / 0) | Refer to Specialist (LEAD HYPOTHESIS: MI 0.96, open C1) | 3/5 | 0 / 3 / 0 | 5/5 | 20.9k |
+| Sample 2 | 1 | ranking (1 / 1) | Conduction Disturbance 0.99 | - | - | 3/3 | 10.6k |
+| Sample 3 | 1 | mimic (1 / 1) | Ventricular Hypertrophy 0.99 | 5/6 | 5 / 1 / 0 | 2/2 | 11.3k |
+| Sample 1, before the fix below | 2 | mimic, watch-list (2 / 0) | Refer to Specialist (MI 0.97) | 5/6 | 3 / 0 / 0 | 5/5 | 23.1k |
+| Sample 1, after the fix | 1 | mimic, watch-list (2 / 0) | Myocardial Infarction 0.97 | 1/1 | 0 / 1 / 0 | 3/3 | 11.5k |
+
+Observations:
+- The random case now raises the melanoma ranking question (C1, "Lower (73.2% vs lead 92.7%)"); the Moderator
+  kept the conduction disturbance as lead and listed melanoma with excisional biopsy. MI at 39.7% is now "Lower".
+- Every challenge in every run got a ruling (no "not ruled"). The Skeptic's own challenges (sepsis from the white
+  count, polycythaemia mimicking LVH) were passed to the clinician by the existing rule.
+- **Fix made:** in the first Sample 1 run every mimic counted as "about the lead", so the moderate conduction
+  disturbance (63.7%) went to round 2 and the case was referred, although the Moderator's own audit said MI stands.
+  Now only a strong (>= 0.70) same-model alternative concerns the lead (as in Moderator rule 4), an open moderate
+  mimic goes to the clinician without another round, and the prompt tells the Moderator to accept a mimic when the
+  lead stands but must be reported as possibly confounded. Sample 1 then ran in 1 round (MI 0.97).
+- The STEMI case (conduction disturbance 80.4%, a strong alternative) is now referred consistently when the mimic
+  question stays open, with "LEAD HYPOTHESIS (unresolved): Myocardial Infarction (0.96)" stated, as rule 4 requires.
+- The quote check caught the Evidence-Checker quoting the system's own challenge wording ("conduction disturbances
+  can mimic or mask infarction patterns") as if it were guideline text; it was marked not found and given no weight.
+- Offline checks: 25 unit checks of the candidate builder, Skeptic parsing and Moderator rules pass
+  (`evaluation/test_debate_v3_logic.py`); quote and citation counts on all saved v2 runs are unchanged (citations 70/70).
